@@ -42,6 +42,10 @@ For the first local model experiment, MLX-LM's compatible server is the optional
 - `detect_high_latency` uses a rolling prior-window median and median absolute deviation (MAD); it is a baseline, not an ML detector.
 - Forecasting functions compare a last-value forecast with a 24-hour seasonal-naive forecast on a separate generated, time-ordered synthetic dataset.
 
+## Quality evaluation
+
+The separate quality-evaluation runner reads a labeled synthetic JSONL set, sends one request at a time through the same API/backend boundary, and computes aggregate accuracy, macro-F1, per-class accuracy, and confusion counts. It writes no prompts or raw model responses. This keeps quality evaluation outside telemetry storage while allowing it to share the configured model path.
+
 ## Storage and boundaries
 
 The application keeps the existing 10,000-record process-local store. It resets on restart and is not shared across workers. PostgreSQL is not added: this stage has no persistent telemetry requirement or multi-process benchmark, and the local learning path benefits from no database service. Revisit when persistence, multi-worker aggregation, or long-running experiments become necessary.

@@ -1,0 +1,24 @@
+{"id":"bill-001","label":"billing","prompt":"I was charged twice for my monthly subscription. Please help me correct the duplicate charge."}
+{"id":"bill-002","label":"billing","prompt":"Where can I download the receipt for last month's payment?"}
+{"id":"bill-003","label":"billing","prompt":"My invoice lists a plan fee that is higher than the price I agreed to."}
+{"id":"bill-004","label":"billing","prompt":"Can you explain why a refund has not appeared on my card statement?"}
+{"id":"bill-005","label":"billing","prompt":"I need to change the credit card used for future subscription payments."}
+{"id":"bill-006","label":"billing","prompt":"Please cancel the extra seat charge on the latest invoice."}
+{"id":"tech-001","label":"technical_support","prompt":"The application shows a blank screen whenever I open the project page."}
+{"id":"tech-002","label":"technical_support","prompt":"The API returns an internal server error when I submit a valid request."}
+{"id":"tech-003","label":"technical_support","prompt":"File uploads stop at 80 percent and never finish."}
+{"id":"tech-004","label":"technical_support","prompt":"The dashboard is loading very slowly after the latest update."}
+{"id":"tech-005","label":"technical_support","prompt":"I receive a timeout when connecting our integration to the service."}
+{"id":"tech-006","label":"technical_support","prompt":"The export button does nothing when I click it."}
+{"id":"access-001","label":"account_access","prompt":"I forgot my password and the password reset email has not arrived."}
+{"id":"access-002","label":"account_access","prompt":"My account is locked and I cannot sign in."}
+{"id":"access-003","label":"account_access","prompt":"I lost access to the phone used for two-factor authentication."}
+{"id":"access-004","label":"account_access","prompt":"Please help me update the email address I use to log in."}
+{"id":"access-005","label":"account_access","prompt":"The login page says my username does not exist, although I used it yesterday."}
+{"id":"access-006","label":"account_access","prompt":"How do I recover access after changing my authentication device?"}
+{"id":"general-001","label":"general","prompt":"What features are included in the standard subscription plan?"}
+{"id":"general-002","label":"general","prompt":"What are the support team's business hours?"}
+{"id":"general-003","label":"general","prompt":"Where can I read the service's privacy policy?"}
+{"id":"general-004","label":"general","prompt":"Does the product provide a mobile application?"}
+{"id":"general-005","label":"general","prompt":"How long is the standard data retention period?"}
+{"id":"general-006","label":"general","prompt":"Can you describe the difference between the basic and premium plans?"}

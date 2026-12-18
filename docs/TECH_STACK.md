@@ -16,4 +16,4 @@
 | LangGraph / agents | Future orchestration milestone | Not installed or implemented. |
 | Docker / Kubernetes | Deployment | Docker unavailable on host; no deployment manifests. |
 
-`pyproject.toml` lists FastAPI, HTTPX, Pydantic, and Uvicorn as runtime dependencies. `uv.lock` pins the resolved tree; pytest and HTTPX2 are development dependencies. No ML, Prometheus, database, or GPU package was added.
+`pyproject.toml` lists FastAPI, HTTPX, Pydantic, and Uvicorn as core runtime dependencies, with MLX-LM in the optional `mlx` extra. `uv.lock` pins the resolved tree; pytest and HTTPX2 are development dependencies. No Prometheus client, database, or GPU-metrics package was added.

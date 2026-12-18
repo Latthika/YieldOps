@@ -1,0 +1,24 @@
+{
+  "host": "Apple M4, 16 GB unified memory, macOS 15.6.1",
+  "runtime_versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2"
+  },
+  "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "model_weights_size_mb": 278,
+  "warmup_requests": 1,
+  "requests_per_trial": 30,
+  "concurrency_limits": [
+    1,
+    2,
+    4
+  ],
+  "repetitions": 3,
+  "pattern": "classification",
+  "seed": 42,
+  "max_output_tokens": 32,
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "status": "executed; 3 trials \u00d7 30 requests at concurrency 1, 2, and 4; all 270 successful"
+}

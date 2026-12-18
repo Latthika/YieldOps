@@ -34,6 +34,10 @@ A controlled local experiment used the same seeded 30-request classification wor
 
 These are measurements for one Apple M4, one small 4-bit model, and a synthetic workload. There is no user-defined SLO or quality gate, so the experiment does not justify a default concurrency setting.
 
+## Quality gate smoke test
+
+The fixed synthetic label set has 24 balanced examples. The Qwen checkpoint returned 4 correct labels (accuracy 0.167; macro-F1 0.122), with two invalid label outputs. This is an aggregate diagnostic, not a representative quality benchmark. The result is a reason to withhold classification-use recommendations for this model. An optimization objective must include a minimum quality threshold alongside throughput/latency constraints; we have not selected a threshold because representative data and a target use case are missing.
+
 ## Not implemented
 
 There is no search/optimization engine, candidate selection under quality constraints, GPU allocation policy, real billing data, or cost-saving claim. Agents remain reserved for the later agent-engineering milestone.

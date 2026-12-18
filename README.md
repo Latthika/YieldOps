@@ -10,9 +10,10 @@ YieldOps is an early-stage inference operations prototype for studying backend b
 - In-memory summary, per-minute/model/workload profile, anomaly, and user-rate-card cost-estimate endpoints.
 - Standard-library Prometheus text endpoint at `/metrics`.
 - Synthetic workload runner and reproducible synthetic forecasting/anomaly experiments.
-- 21 automated unit and integration tests covering the simulator, adapter boundary, telemetry, and analysis code.
+- Aggregate-only fixed-label model-quality smoke test; current small-model score is poor and the synthetic set is not a representative benchmark.
+- 28 automated unit and integration tests covering the simulator, adapter boundary, telemetry, forecasting/anomaly analysis, and classification-quality metrics.
 
-This is an early prototype, not a production monitoring service. A small local model has been exercised on synthetic prompts; model quality, GPU utilization, cloud costs, Grafana, OpenTelemetry, agents, optimizer, and deployment remain unimplemented. The concurrency experiment demonstrates a measured throughput/latency tradeoff, not production capacity. The test and experiment evidence is explicitly labeled in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+This is an early prototype, not a production monitoring service. A small local model has been exercised on synthetic prompts; representative model-quality validation, GPU utilization, cloud costs, Grafana, OpenTelemetry, agents, optimizer, and deployment remain unimplemented. The concurrency experiment demonstrates a measured throughput/latency tradeoff, not production capacity. The test and experiment evidence is explicitly labeled in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
 ## Run locally
 
@@ -73,5 +74,7 @@ The optional MLX runtime and small model checkpoint are present only in the loca
 - [Data provenance](docs/DATASETS_AND_DATA_PROVENANCE.md)
 - [Experiment results](docs/EXPERIMENTS.md)
 - [Cost and workload evaluation](docs/OPTIMIZATION_AND_EVALUATION.md)
+
+To reproduce the small local model quality smoke test, start the compatible server and API as above, then run `PYTHONPATH=src .venv/bin/python scripts/evaluate_model_quality.py`. The recorded Qwen 0.5B score is poor (4/24 correct on a small synthetic set); see [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md). This test is a caution against equating successful requests with good answers.
 
 Internal learning materials are maintained separately and are not part of the public repository.

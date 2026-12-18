@@ -1,0 +1,20 @@
+{
+  "runtime": "MLX-LM OpenAI-compatible server",
+  "model_id": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_license": "Apache-2.0",
+  "model_weights_size_mb_reported_by_model_card": 278,
+  "warmup_requests": 1,
+  "measured_requests": 30,
+  "concurrency": 1,
+  "pattern": "classification",
+  "seed": 42,
+  "max_output_tokens": 32,
+  "status": "executed; 30 measured requests, 30 successful; see experiments/results/milestone_2_mlx_local_benchmark.json",
+  "runtime_versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2"
+  },
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "temperature": 0.2,
+  "top_p": 1.0
+}

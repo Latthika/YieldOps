@@ -9,7 +9,7 @@
 
 ## Remaining gaps
 
-1. **Real model evaluation:** local Qwen 0.5B inference is verified with synthetic prompts and measured token/timing usage. There is no task-quality evaluation, representative workload, or independent tokenizer validation.
+1. **Real model evaluation:** local Qwen 0.5B inference is verified. A 24-example synthetic quality check scored 0.167 accuracy and 0.122 macro-F1, which is poor and not representative. There is no labeled production workload, human review, or independent tokenizer validation.
 2. **GPU hardware metrics:** no NVIDIA/CUDA device on this Mac. Apple Metal utilization has not been instrumented. Never publish fake GPU metrics.
 3. **Remote benchmark:** no remote GPU server. A loopback Uvicorn socket benchmark was run locally, but it is a single-host experiment, not remote or production capacity evidence.
 4. **Persistent telemetry:** memory-only, capped at 10,000 records, reset on restart, and not shared by worker processes. PostgreSQL is deferred pending a demonstrated need.

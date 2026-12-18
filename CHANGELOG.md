@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-19 — Add a synthetic model-quality baseline
+
+- Added `src/yieldops/evaluation/classification.py` with deterministic label parsing, accuracy, macro-F1, per-class accuracy, and confusion counts; added `scripts/evaluate_model_quality.py` to call the configured YieldOps API and save aggregate-only reports to `experiments/results/model_quality_synthetic.json` and `.md`.
+- Added `datasets/synthetic/classification_quality_eval.jsonl`: 24 manually authored examples, balanced across four labels. Tests cover output parsing, invalid/ambiguous predictions, metrics, and input validation in `tests/unit/test_classification_evaluation.py`.
+- Real local result for Qwen 0.5B 4-bit at temperature 0: 4/24 correct (accuracy 0.167; macro-F1 0.122), 2 invalid labels, 0 request errors. This fails to support a classification-use claim and is only a small synthetic smoke test.
+- Updated `PROJECT_STATUS.md`, `PLAN.md`, `DECISIONS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DATASETS_AND_DATA_PROVENANCE.md`, `docs/ENGINEERING_GAPS.md`, `docs/EXPERIMENTS.md`, `docs/LEARNING_GUIDE_MILESTONES_2_3.md`, `docs/MODELS_AND_ML.md`, `docs/OPTIMIZATION_AND_EVALUATION.md`, `docs/TECH_STACK.md`, and the local learning package. No prompts or generated responses are stored in results.
+- Verification: full suite → **28 passed in 0.17s**; lock check → **53 packages resolved**; CLI help and dataset balance/uniqueness check passed.
+
 ## 2026-11-19 — Run real local inference and concurrency study
 
 - **Added/updated:** `experiments/configs/milestone_2_mlx_local.json`, `experiments/configs/milestone_4_concurrency.json`, `experiments/results/milestone_2_mlx_local_benchmark.json`, `experiments/results/milestone_2_mlx_local_benchmark.md`, `experiments/results/milestone_4_concurrency.json`, and `experiments/results/milestone_4_concurrency.md` record a 30-request real model baseline and 270-request concurrency comparison.

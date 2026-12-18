@@ -26,7 +26,7 @@ HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
   --host 127.0.0.1 --port 8080
 ```
 
-Verified run: one warmup followed by 30 measured classification requests, 30/30 successful. All timing and token usage samples were measured. Results and limits are in `docs/EXPERIMENTS.md`. This is Apple Metal evidence only; no quality, CUDA, or production-capacity claim follows.
+Verified latency run: one warmup followed by 30 measured classification requests, 30/30 successful. All timing and token usage samples were measured. A separate 24-example synthetic quality smoke test scored 4/24 correct (accuracy 0.167, macro-F1 0.122), with two invalid labels. That low score means this checkpoint is a latency/integration smoke-test model, not a suitable classification candidate. The small hand-authored dataset is not representative user data. See `docs/EXPERIMENTS.md` for both results. This is Apple Metal evidence only; no CUDA or production-capacity claim follows.
 
 ## Forecast and anomaly methods
 
@@ -34,4 +34,4 @@ The project now has two deterministic forecast baselines: last value and 24-hour
 
 ## Not implemented
 
-No agents or orchestration, actual forecast training, model quality evaluation, LLM evaluation set, tokenizer library, GPU telemetry, optimization, or evidence-backed savings claim exists.
+No agents or orchestration, actual forecast training, representative model-quality evaluation set, separate tokenizer library, GPU telemetry, optimization, or evidence-backed savings claim exists. A small synthetic quality smoke test is implemented but does not validate real-world usefulness.
