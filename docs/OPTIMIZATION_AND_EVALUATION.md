@@ -28,6 +28,12 @@ The forecast experiment uses 504 earlier synthetic hourly values for history and
 
 PostgreSQL was evaluated and not introduced. The current project is a single-process learning prototype, the retained 10,000-record sample is enough for endpoint demonstrations, and adding a database would create migration/service/credential work without improving the synthetic experiments. The tradeoff is explicit: restart loses records and workers do not share telemetry. Revisit PostgreSQL before long-running experiments, multi-worker service use, or historical production profiling.
 
+## First real serving comparison
+
+A controlled local experiment used the same seeded 30-request classification workload in three trials at each concurrency limit (1, 2, 4), totaling 270 successful local model requests. The median throughput values were 4.665, 4.593, and 11.160 requests/s; median client P95 latency was 311.89, 557.00, and 551.81 ms. Concurrency 4 produced about 2.39× the throughput of concurrency 1, with about 77% higher P95. Concurrency 2 was slower in throughput and had the highest median P95. See `experiments/results/milestone_4_concurrency.md` for details.
+
+These are measurements for one Apple M4, one small 4-bit model, and a synthetic workload. There is no user-defined SLO or quality gate, so the experiment does not justify a default concurrency setting.
+
 ## Not implemented
 
-There is no search/optimization engine, candidate comparison, quality constraint, GPU allocation policy, real billing data, or cost-saving claim. Agents remain reserved for the later agent-engineering milestone.
+There is no search/optimization engine, candidate selection under quality constraints, GPU allocation policy, real billing data, or cost-saving claim. Agents remain reserved for the later agent-engineering milestone.

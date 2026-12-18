@@ -2,7 +2,7 @@
 
 ## Implemented and selected
 
-There is still no model downloaded, loaded, fine-tuned, or served. `SimulatedInferenceBackend` is deterministic Python logic and not an ML model. `model_name` in simulation is a label only.
+`SimulatedInferenceBackend` remains the default and is deterministic Python logic, not an ML model. A separate optional MLX-LM server and the small Qwen checkpoint were downloaded locally and used for verified inference; weights are excluded from version control and the learning package.
 
 A backend boundary and an optional OpenAI-compatible streaming adapter are implemented. Adapter unit tests use `httpx.MockTransport`; they prove payload parsing and telemetry behavior, not model quality or execution. Model name, max output tokens, temperature, and top-p are passed to a compatible serving endpoint. Actual server token counts are used only when returned; there is no whitespace fallback for real inference.
 
@@ -18,7 +18,7 @@ So real small-model inference is technically plausible on this Mac through MLX/M
 
 Use the existing `OpenAICompatibleBackend` with MLX-LM's OpenAI-compatible server. The official MLX installation guide lists native Apple silicon, Python 3.11+, and macOS 15+ as requirements, which match the recorded host. The model card for [`mlx-community/Qwen2.5-0.5B-Instruct-4bit`](https://huggingface.co/mlx-community/Qwen2.5-0.5B-Instruct-4bit) reports Apache-2.0 licensing and 278 MB of MLX weights. It is a small smoke-test model, not a production recommendation or model-quality benchmark.
 
-The remaining real-inference step needs approval to install the optional `mlx-lm` runtime and download the 278 MB checkpoint into the workspace-local ignored cache. No paid service is involved. Planned command:
+The optional `mlx-lm` runtime and 278 MB checkpoint were installed/downloaded locally after authorization; no paid service was used. The environment uses a workspace-local ignored cache. Reproduce with:
 
 ```bash
 HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
@@ -26,7 +26,7 @@ HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
   --host 127.0.0.1 --port 8080
 ```
 
-The runtime and weights have **not** been installed or downloaded. A genuine model request, measured token counts/TTFT/TPOT, and a socket benchmark remain pending.
+Verified run: one warmup followed by 30 measured classification requests, 30/30 successful. All timing and token usage samples were measured. Results and limits are in `docs/EXPERIMENTS.md`. This is Apple Metal evidence only; no quality, CUDA, or production-capacity claim follows.
 
 ## Forecast and anomaly methods
 

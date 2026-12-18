@@ -7,7 +7,7 @@
 | TPOT | `(end-to-end - TTFT) / (completion_tokens - 1)` when output count > 1 | Measured only when server returns completion token count; simulator uses its deterministic formula. |
 | End-to-end latency | Backend formula or elapsed wall time around streaming request | `simulated` or `measured`; measured adapter time includes transport and queue overhead. |
 | Output tokens/second | Output-token count / end-to-end latency | Same provenance limitations as count and latency. |
-| Client HTTP latency | `perf_counter` around workload HTTP request | Measured client-side; separate from backend-reported metrics. TestClient benchmark is an in-process path and has no socket. |
+| Client HTTP latency | `perf_counter` around workload HTTP request | Measured client-side; distinct from backend latency. Both TestClient in-process runs and Uvicorn loopback model runs are reported separately. |
 | Cost per request / token | Configurable input/output USD per 1,000 tokens | Always `estimated`; based only on user-supplied rate cards and known token usage. |
 | Prometheus request count | API process increments for successful and failed backend responses | Process-local; labels include controlled provenance and outcome values. |
 | Prometheus latency histogram | Backend timing values | Buckets are separated by provenance; not a measurement of GPU-only execution. |

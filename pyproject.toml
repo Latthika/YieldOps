@@ -16,6 +16,11 @@ dependencies = [
     "uvicorn>=0.38,<0.39",
 ]
 
+[project.optional-dependencies]
+mlx = [
+    "mlx-lm>=0.32.2",
+]
+
 [dependency-groups]
 dev = [
     "httpx2>=2.16.0",

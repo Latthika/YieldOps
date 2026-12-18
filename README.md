@@ -5,14 +5,14 @@ YieldOps is an early-stage inference operations prototype for studying backend b
 ## Current implementation
 
 - FastAPI request API with a deterministic simulator as the default backend.
-- Typed inference backend interface and optional OpenAI-compatible streaming adapter. The adapter is mock-tested; no live model server or model weights are included.
+- Typed inference backend interface and optional OpenAI-compatible streaming adapter. The adapter is mock-tested and verified against a local MLX-LM model; model weights stay in a local ignored cache and are not included here.
 - Prompt-free request telemetry with separate timing and token-count provenance.
 - In-memory summary, per-minute/model/workload profile, anomaly, and user-rate-card cost-estimate endpoints.
 - Standard-library Prometheus text endpoint at `/metrics`.
 - Synthetic workload runner and reproducible synthetic forecasting/anomaly experiments.
-- 20 automated unit and integration tests covering the simulator, adapter boundary, telemetry, and analysis code.
+- 21 automated unit and integration tests covering the simulator, adapter boundary, telemetry, and analysis code.
 
-This is not yet an LLM platform or production monitoring service. No real model inference, GPU metrics, database, Grafana dashboard, OpenTelemetry tracing, actual cloud costs, agents, optimizer, or deployment stack is configured. The test and experiment evidence is explicitly labeled in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+This is an early prototype, not a production monitoring service. A small local model has been exercised on synthetic prompts; model quality, GPU utilization, cloud costs, Grafana, OpenTelemetry, agents, optimizer, and deployment remain unimplemented. The concurrency experiment demonstrates a measured throughput/latency tradeoff, not production capacity. The test and experiment evidence is explicitly labeled in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
 ## Run locally
 
@@ -54,7 +54,7 @@ export YIELDOPS_INFERENCE_API_KEY=   # only if required
 PYTHONPATH=src uv run --frozen uvicorn yieldops.api.main:app --reload
 ```
 
-On the Apple Silicon development host, MLX-LM provides an OpenAI-compatible local server. After the optional runtime and model are approved and installed, start it in one terminal:
+On the Apple Silicon development host, MLX-LM provides an OpenAI-compatible local server. Start the optional locally installed runtime in one terminal:
 
 ```bash
 HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
@@ -62,9 +62,9 @@ HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
   --host 127.0.0.1 --port 8080
 ```
 
-Set `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1` in the YieldOps API terminal. Then run the workload with `--model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`. The code path is prepared, but real model execution is still pending. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md).
+Set `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1` in the YieldOps API terminal. Then run the workload with `--model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`. Real local execution is recorded in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md); weights are excluded from this repository. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md).
 
-The Apple M4 host may support a small MLX-backed experiment, but no large inference package or model was installed or downloaded. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md) before setting up a runtime.
+The optional MLX runtime and small model checkpoint are present only in the local workspace environment/cache. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md) for scope and limitations.
 
 ## Learn the implementation
 

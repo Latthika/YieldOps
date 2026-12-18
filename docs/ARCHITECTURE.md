@@ -17,7 +17,7 @@ flowchart LR
     STORE -. synthetic experiment .-> FORECAST[Forecast baselines]
 ```
 
-The OpenAI-compatible adapter is implemented and tested against a mock HTTP server. It has **not** been run against model weights. The simulator remains the default. Prometheus output is a small standard-library text exporter; no Prometheus server or Grafana dashboard is deployed.
+The OpenAI-compatible adapter is tested against a mock HTTP server and has been exercised against local MLX-LM model weights. The simulator remains the default. Prometheus output is a small standard-library text exporter; no Prometheus server or Grafana dashboard is deployed.
 
 For the first local model experiment, MLX-LM's compatible server is the optional serving process and the existing adapter remains the YieldOps integration boundary. The workload CLI takes an explicit served model ID and generation limit, then summarizes client HTTP measurements separately from backend TTFT, TPOT, end-to-end latency, and output throughput. Its synthetic prompts are not a representative production workload.
 
@@ -25,7 +25,7 @@ For the first local model experiment, MLX-LM's compatible server is the optional
 
 1. `InferenceRequest` validates prompt length, model label, task category, token limit, temperature, and top-p.
 2. FastAPI runs the synchronous backend through `asyncio.to_thread`, so a blocking model-server call does not block the event loop.
-3. The simulator emits deterministic output and simulated timings/counts. The optional streaming backend posts to an OpenAI-compatible `/chat/completions` endpoint, measures first content and end-to-end wall time, and reads tokenizer usage only when the server returns it. MLX-LM's current server returns usage when requested with `stream_options.include_usage`; this pairing remains unverified by a live request.
+3. The simulator emits deterministic output and simulated timings/counts. The optional streaming backend posts to an OpenAI-compatible `/chat/completions` endpoint, measures first content and end-to-end wall time, and reads tokenizer usage only when the server returns it. The tested MLX-LM pairing returned usage counts during live requests; 30/30 baseline samples included measured input/output token counts.
 4. The API retains metadata only. Prompt and completion content are not part of telemetry or exception records.
 5. In-memory summary, profile, anomaly, and cost functions operate on the most recent bounded telemetry sample. `/metrics` exposes per-process request counters and latency histogram buckets.
 

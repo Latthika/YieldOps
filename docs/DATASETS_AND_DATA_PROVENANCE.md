@@ -6,7 +6,7 @@
 - `src/yieldops/workload/generator.py` contains four short synthetic prompt templates. The workload runner also creates indexed synthetic prompts at runtime; it does not save prompt data.
 - Unit/integration tests create small synthetic telemetry records. The anomaly experiment creates synthetic latency points and injected anomaly labels in memory; these are not a real operational dataset.
 
-There is no external or collected user dataset, no training corpus, no production traffic, no provider billing data, and no real model output dataset. Prompt and completion contents are excluded from retained telemetry.
+There is no external or collected user dataset, no training corpus, no production traffic, no provider billing data, and no saved model-output dataset. Synthetic classification prompts were sent to the local model for latency/usage experiments; prompt and completion contents were not retained in telemetry or benchmark output.
 
 ## Forecast experiment use
 

@@ -23,7 +23,7 @@ The experiment scripts generate their CSV, configuration JSON, and result JSON/M
 
 A separate Uvicorn socket run was attempted but the local sandbox denied binding to `127.0.0.1:8000` (`operation not permitted`). The HTTP workload runner is unit-tested using HTTPX MockTransport. No network permission was granted to bypass the sandbox.
 
-## EXP-M2-REAL: MLX-LM local model (prepared, not executed)
+## EXP-M2-REAL: MLX-LM local model (executed)
 
 - **Configuration:** `experiments/configs/milestone_2_mlx_local.json`.
 - **Runtime/model proposal:** MLX-LM OpenAI-compatible server with `mlx-community/Qwen2.5-0.5B-Instruct-4bit` (Apache-2.0; model card reports 278 MB of weights).
@@ -31,7 +31,17 @@ A separate Uvicorn socket run was attempted but the local sandbox denied binding
 - **YieldOps API:** set `YIELDOPS_INFERENCE_BACKEND=openai_compatible` and `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1`.
 - **Workload:** `PYTHONPATH=src ./.venv/bin/python scripts/run_synthetic_workload.py --base-url http://127.0.0.1:8000 --requests 30 --concurrency 1 --pattern classification --seed 42 --model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`.
 - **Reported fields:** client HTTP latency; server TTFT, TPOT, end-to-end latency, and output throughput; timing provenance and token-count provenance.
-- **Status:** not executed. Runtime/model download approval and a loopback-enabled environment are still required. No performance result should be quoted until actual JSON output is recorded.
+- **Runtime/model:** MLX 0.33.0 / MLX-LM 0.32.2; `mlx-community/Qwen2.5-0.5B-Instruct-4bit`, revision `a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3`. Weights (278 MB per model card) remain only in the local ignored cache.
+- **Outcome:** one warmup was excluded, then 30/30 requests succeeded. All 30 timing and usage token samples have measured provenance. Client P50/P95/P99 233.87/372.29/414.39 ms; TTFT 47.52/60.89/62.60 ms; TPOT 8.35/12.31/12.46 ms; backend end-to-end 231.68/369.94/411.79 ms; output throughput 94.55/134.99/145.61 tokens/s. Exact output: `experiments/results/milestone_2_mlx_local_benchmark.json` and `.md`.
+- **Limits:** synthetic classification prompts, no model quality evaluation, one host/model/runtime, Apple Metal only. These values are not GPU-kernel timings, CUDA evidence, or production capacity.
+
+## EXP-M4: Local model concurrency comparison (executed)
+
+- **Configuration:** `experiments/configs/milestone_4_concurrency.json`; 30 requests/trial, three repetitions, concurrency 1/2/4, same seed/model/prompt family.
+- **Host/runtime/model:** same Apple M4 and MLX configuration as EXP-M2-REAL.
+- **Results:** 270/270 successful requests. Median throughput for concurrency 1/2/4: 4.665/4.593/11.160 requests/s. Median client P95 latency: 311.89/557.00/551.81 ms. At concurrency 4, throughput was about 2.39× concurrency 1 while P95 latency was about 77% higher. Concurrency 2 did not improve throughput.
+- **Interpretation:** one-factor experiment shows a throughput/tail-latency tradeoff. There is no agreed SLO or quality constraint, so no default is selected and no optimizer is claimed.
+- **Limits:** single host/model, small synthetic classification prompts, no quality evaluation, no CUDA, no cost/savings evidence. Summary values are medians across three trial-level results. Raw JSON and generated report are `experiments/results/milestone_4_concurrency.{json,md}`.
 
 ## EXP-M3: Synthetic workload intelligence baselines
 
@@ -44,4 +54,4 @@ A separate Uvicorn socket run was attempted but the local sandbox denied binding
 
 ## General limits
 
-No real inference request was sent to a model runtime. No CUDA or GPU metrics, model quality, cost savings, infrastructure bill, or optimizer improvement has been measured. The cost module is formula-tested with hypothetical rates; no price card is presented as current provider pricing. All reports preserve measured, simulated, and synthetic distinctions.
+The real-model runs above establish measured local inference timing and usage only. No CUDA or GPU-utilization metrics, model quality, cost savings, infrastructure bill, or optimizer improvement has been measured. The cost module is formula-tested with hypothetical rates; no price card is presented as current provider pricing. All reports preserve measured, simulated, and synthetic distinctions.

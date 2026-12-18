@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-19 — Run real local inference and concurrency study
+
+- **Added/updated:** `experiments/configs/milestone_2_mlx_local.json`, `experiments/configs/milestone_4_concurrency.json`, `experiments/results/milestone_2_mlx_local_benchmark.json`, `experiments/results/milestone_2_mlx_local_benchmark.md`, `experiments/results/milestone_4_concurrency.json`, and `experiments/results/milestone_4_concurrency.md` record a 30-request real model baseline and 270-request concurrency comparison.
+- **Updated:** `PROJECT_STATUS.md`, `PLAN.md`, `DECISIONS.md`, `README.md`, and docs covering architecture, inference, models, data provenance, metrics, experiments, evaluation, stack, engineering gaps, and the study guide now distinguish measured local inference from synthetic/estimated results.
+- **No model weights or runtime cache** were copied into the study package or prepared for publication.
+- **Verification:** 30/30 baseline requests and 270/270 concurrency-study requests succeeded; all baseline timing and token usage samples had measured provenance. Latest automated suite before documentation sync: 21 passed; lock check: 53 packages resolved. Full verification after documentation sync: `./.venv/bin/python -m pytest -q` → **21 passed in 0.19s**; `uv lock --check --offline --cache-dir .cache/uv` → **53 packages resolved**; both benchmark JSON artifacts parse successfully. The learning package and ZIP were refreshed; 90 files are included, with `.venv`, `.cache`, `*.egg-info`, and model weights excluded.
+- **Key finding:** concurrency 4 reached median 11.160 requests/s versus 4.665 at concurrency 1 with median client P95 551.81 versus 311.89 ms; no default change because no SLO or quality gate exists.
+
 ## 2026-11-19 — Prepare a local model benchmark path
 
 - Extended `run_workload` and its CLI to accept an explicit model ID and output-token limit for a compatible real model server.

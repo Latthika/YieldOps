@@ -9,7 +9,7 @@
 | pytest / HTTPX2 | Unit and TestClient/in-process integration tests | Development dependencies. |
 | Python standard library | Async dispatch, threading, timing, percentiles, median/MAD, synthetic data, forecasting, JSON/CSV | Used directly. |
 | Prometheus text exposition | `/metrics` counters and histogram | Implemented with a small standard-library exporter; no Prometheus service deployed. |
-| MLX / MLX-LM / vLLM-Metal | Possible Apple Silicon real-model runtime | Researched but not installed; waiting for approval to add large packages and download model files. |
+| MLX / MLX-LM | Optional Apple Silicon real-model runtime | MLX 0.33.0 / MLX-LM 0.32.2 installed in workspace environment; model cached locally and excluded from package/public repo; live run verified. |
 | NVIDIA CUDA / vLLM | NVIDIA GPU inference | Not available on this Apple Silicon host; remote GPU host not provisioned. |
 | PostgreSQL | Durable telemetry | Evaluated and deferred for this single-process milestone. |
 | Grafana / OpenTelemetry | Dashboard and distributed tracing | Not configured. |

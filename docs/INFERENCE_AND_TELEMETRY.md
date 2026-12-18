@@ -21,7 +21,7 @@ The API key should be provided through a local shell secret mechanism, never com
 
 ### MLX-LM local server path
 
-MLX-LM exposes an OpenAI-compatible server on Apple Silicon, so YieldOps reuses this adapter instead of maintaining a second MLX-specific implementation. Start `mlx_lm.server` on loopback (default port 8080), set the API base URL to `http://127.0.0.1:8080/v1`, and pass the model ID in each workload request. The runner reports client HTTP percentiles separately from backend TTFT, TPOT, end-to-end latency, and output throughput, with per-metric timing provenance and separate token-count provenance. The proposed real model experiment is documented in `docs/EXPERIMENTS.md`; it has not run yet.
+MLX-LM exposes an OpenAI-compatible server on Apple Silicon, so YieldOps reuses this adapter instead of maintaining a second MLX-specific implementation. Start `mlx_lm.server` on loopback (default port 8080), set the API base URL to `http://127.0.0.1:8080/v1`, and pass the model ID in each workload request. The runner reports client HTTP percentiles separately from backend TTFT, TPOT, end-to-end latency, and output throughput, with per-metric timing provenance and separate token-count provenance. A real MLX-LM model run is recorded in `experiments/results/milestone_2_mlx_local_benchmark.json`; all 30 timing and token-count samples were measured.
 
 ## API routes
 
@@ -47,6 +47,6 @@ Telemetry fields exclude prompt and completion contents. The in-memory store ret
 
 ## Tested boundaries and remaining work
 
-The OpenAI-compatible request/stream parser is tested with an HTTPX mock server, including token usage and failure handling. No real model endpoint, tokenizer, GPU, Prometheus server, Grafana dashboard, or OpenTelemetry exporter has been configured. A local TestClient benchmark measures ASGI application overhead only; no socket-based workload ran because the sandbox denied binding a local server port.
+The OpenAI-compatible request/stream parser is tested with an HTTPX mock server, including token usage and failure handling, and has also been exercised against a local MLX-LM server. A loopback Uvicorn workload succeeded. No Prometheus server, Grafana dashboard, OpenTelemetry exporter, or GPU utilization integration is configured. The model server reports usage token counts; these are measured for the recorded run, but no separate tokenizer accuracy or model quality evaluation was done.
 
 OpenTelemetry tracing was evaluated and deferred: the current request path is a single API process with no queue or downstream service graph, and there is no collector endpoint to receive exported spans. Add trace context propagation and exporter configuration when real model-service calls are deployed and can be observed end to end.

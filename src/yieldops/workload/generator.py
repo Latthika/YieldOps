@@ -38,6 +38,8 @@ async def run_workload(
     seed: int = 42,
     model_name: str = "yieldops-simulator",
     max_output_tokens: int = 16,
+    temperature: float = 0.2,
+    top_p: float = 1.0,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> dict[str, object]:
     """Run controlled synthetic traffic and separate client from backend timing."""
@@ -45,6 +47,8 @@ async def run_workload(
         raise ValueError(
             "request_count, concurrency, and max_output_tokens must be positive"
         )
+    if not 0 <= temperature <= 2 or not 0 < top_p <= 1:
+        raise ValueError("temperature must be in [0, 2] and top_p must be in (0, 1]")
     if pattern not in {"mixed", "classification", "bursty"}:
         raise ValueError("pattern must be mixed, classification, or bursty")
 
@@ -53,6 +57,8 @@ async def run_workload(
     client_latencies: list[float] = []
     server_latencies: list[float] = []
     server_metric_samples: dict[str, list[float]] = {
+        "input_tokens": [],
+        "output_tokens": [],
         "ttft_ms": [],
         "tpot_ms": [],
         "end_to_end_latency_ms": [],
@@ -81,6 +87,8 @@ async def run_workload(
                 "model_name": model_name,
                 "task_category": category,
                 "max_output_tokens": max_output_tokens,
+                "temperature": temperature,
+                "top_p": top_p,
             }
             async with semaphore:
                 started = time.perf_counter()
@@ -117,6 +125,8 @@ async def run_workload(
         "seed": seed,
         "model_name": model_name,
         "max_output_tokens": max_output_tokens,
+        "temperature": temperature,
+        "top_p": top_p,
         "concurrency_limit": concurrency,
         "elapsed_seconds": elapsed_seconds,
         "successful_http_requests": success_count,
