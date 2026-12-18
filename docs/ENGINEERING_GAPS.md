@@ -24,4 +24,4 @@
 
 The model-server adapter forwards prompt content to the configured backend because that is required for inference. Telemetry retains neither prompt nor generated content; error responses are generic and error records retain only exception class. This is a data-minimization property, not an authentication or privacy guarantee.
 
-Do not claim a real model is served, GPU optimized, lower cost, production-ready, or agentic. Safe description: a tested FastAPI inference-monitoring prototype with an optional compatible-backend adapter, deterministic simulation, prompt-free telemetry, and synthetic workload intelligence baselines.
+Do not claim production model serving, GPU utilization/optimization, lower cost, production readiness, or agent orchestration. A small model has been served locally for measured synthetic experiments. Safe description: a tested FastAPI inference-monitoring prototype with a verified local compatible-backend path, deterministic simulation, prompt-free telemetry, and synthetic workload-intelligence baselines.

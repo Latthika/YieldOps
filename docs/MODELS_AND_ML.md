@@ -12,7 +12,7 @@ The inspected host is an Apple M4 MacBook Air with 16 GB unified memory, macOS 1
 
 The official [MLX installation guide](https://github.com/ml-explore/mlx/blob/main/docs/src/install.rst) lists native Apple silicon, Python 3.11+, and macOS 15+ for current MLX wheels, which matches this host. The official [MLX-LM project](https://github.com/ml-explore/mlx-lm) provides generation and an OpenAI-compatible server on Apple Silicon and notes that large models relative to RAM can be slow. Official [vLLM installation guidance](https://docs.vllm.ai/en/latest/getting_started/installation/cpu/) describes macOS Apple Silicon CPU support as experimental and source-build based; the separate [vLLM-Metal documentation](https://docs.vllm.ai/projects/vllm-metal/en/latest/) describes its MLX-backed Apple GPU plugin.
 
-So real small-model inference is technically plausible on this Mac through MLX/MLX-LM or vLLM-Metal, as a separate Apple Metal experiment. It is not evidence of NVIDIA/CUDA performance. No large inference packages or model files were installed or downloaded because explicit approval is required. The OpenAI-compatible adapter is the integration boundary pending an approved serving runtime and model.
+So real small-model inference is supported on this Mac through MLX/MLX-LM. The local experiment is Apple Metal evidence only, not NVIDIA/CUDA performance. The optional runtime and small checkpoint were subsequently installed after approval; the OpenAI-compatible adapter is the integration boundary and the simulator remains the default.
 
 ## Local model experiment proposal
 
