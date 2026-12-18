@@ -36,11 +36,15 @@ async def run_workload(
     *,
     pattern: str = "mixed",
     seed: int = 42,
+    model_name: str = "yieldops-simulator",
+    max_output_tokens: int = 16,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> dict[str, object]:
     """Run controlled synthetic traffic and separate client from backend timing."""
-    if request_count < 1 or concurrency < 1:
-        raise ValueError("request_count and concurrency must both be positive")
+    if request_count < 1 or concurrency < 1 or max_output_tokens < 1:
+        raise ValueError(
+            "request_count, concurrency, and max_output_tokens must be positive"
+        )
     if pattern not in {"mixed", "classification", "bursty"}:
         raise ValueError("pattern must be mixed, classification, or bursty")
 
@@ -48,6 +52,12 @@ async def run_workload(
     rng = random.Random(seed)
     client_latencies: list[float] = []
     server_latencies: list[float] = []
+    server_metric_samples: dict[str, list[float]] = {
+        "ttft_ms": [],
+        "tpot_ms": [],
+        "end_to_end_latency_ms": [],
+        "output_tokens_per_second": [],
+    }
     server_telemetry: list[dict[str, object]] = []
     task_categories: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
@@ -68,9 +78,9 @@ async def run_workload(
                 await asyncio.sleep((index // concurrency) * 0.25)
             payload = {
                 "prompt": f"Synthetic request {index}: {prompt}",
-                "model_name": "yieldops-simulator",
+                "model_name": model_name,
                 "task_category": category,
-                "max_output_tokens": 16,
+                "max_output_tokens": max_output_tokens,
             }
             async with semaphore:
                 started = time.perf_counter()
@@ -83,10 +93,13 @@ async def run_workload(
                         if isinstance(telemetry, dict):
                             server_telemetry.append(telemetry)
                             task_categories[str(telemetry.get("task_category", "unknown"))] += 1
-                        latency = telemetry.get("end_to_end_latency_ms")
-                        latency = telemetry.get("end_to_end_latency_ms")
-                        if isinstance(latency, (int, float)):
-                            server_latencies.append(float(latency))
+                            latency = telemetry.get("end_to_end_latency_ms")
+                            if isinstance(latency, (int, float)):
+                                server_latencies.append(float(latency))
+                            for metric_name, samples in server_metric_samples.items():
+                                value = telemetry.get(metric_name)
+                                if isinstance(value, (int, float)):
+                                    samples.append(float(value))
                 except httpx.HTTPError:
                     transport_errors += 1
 
@@ -102,6 +115,8 @@ async def run_workload(
         "requested": request_count,
         "pattern": pattern,
         "seed": seed,
+        "model_name": model_name,
+        "max_output_tokens": max_output_tokens,
         "concurrency_limit": concurrency,
         "elapsed_seconds": elapsed_seconds,
         "successful_http_requests": success_count,
@@ -125,5 +140,30 @@ async def run_workload(
             "p95": nearest_rank(server_latencies, 0.95),
             "p99": nearest_rank(server_latencies, 0.99),
         },
+        "server_inference_metrics": {
+            metric_name: {
+                "provenance_counts": dict(
+                    Counter(
+                        item.get("provenance", "unknown")
+                        for item in server_telemetry
+                        if isinstance(item.get(metric_name), (int, float))
+                    )
+                ),
+                "sample_count": len(samples),
+                "p50": nearest_rank(samples, 0.50),
+                "p95": nearest_rank(samples, 0.95),
+                "p99": nearest_rank(samples, 0.99),
+            }
+            for metric_name, samples in server_metric_samples.items()
+        },
+        "token_count_provenance_counts": dict(
+            Counter(
+                item.get("token_count_provenance") or "unavailable"
+                for item in server_telemetry
+            )
+        ),
+        "served_models": dict(
+            Counter(str(item.get("model_name", "unknown")) for item in server_telemetry)
+        ),
         "process_sample_summary": summary,
     }

@@ -54,6 +54,16 @@ export YIELDOPS_INFERENCE_API_KEY=   # only if required
 PYTHONPATH=src uv run --frozen uvicorn yieldops.api.main:app --reload
 ```
 
+On the Apple Silicon development host, MLX-LM provides an OpenAI-compatible local server. After the optional runtime and model are approved and installed, start it in one terminal:
+
+```bash
+HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
+  --model mlx-community/Qwen2.5-0.5B-Instruct-4bit \
+  --host 127.0.0.1 --port 8080
+```
+
+Set `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1` in the YieldOps API terminal. Then run the workload with `--model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`. The code path is prepared, but real model execution is still pending. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md).
+
 The Apple M4 host may support a small MLX-backed experiment, but no large inference package or model was installed or downloaded. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md) before setting up a runtime.
 
 ## Learn the implementation

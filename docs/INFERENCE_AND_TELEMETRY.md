@@ -19,6 +19,10 @@ PYTHONPATH=src ./.venv/bin/uvicorn yieldops.api.main:app --host 127.0.0.1 --port
 
 The API key should be provided through a local shell secret mechanism, never committed. The adapter expects an OpenAI-compatible streaming endpoint; server-specific support for `stream_options.include_usage` must be verified. Tests use an in-process mock transport and do not demonstrate model execution.
 
+### MLX-LM local server path
+
+MLX-LM exposes an OpenAI-compatible server on Apple Silicon, so YieldOps reuses this adapter instead of maintaining a second MLX-specific implementation. Start `mlx_lm.server` on loopback (default port 8080), set the API base URL to `http://127.0.0.1:8080/v1`, and pass the model ID in each workload request. The runner reports client HTTP percentiles separately from backend TTFT, TPOT, end-to-end latency, and output throughput, with per-metric timing provenance and separate token-count provenance. The proposed real model experiment is documented in `docs/EXPERIMENTS.md`; it has not run yet.
+
 ## API routes
 
 - `GET /health`: confirms the API process responds.

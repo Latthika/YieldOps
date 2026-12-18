@@ -23,6 +23,16 @@ The experiment scripts generate their CSV, configuration JSON, and result JSON/M
 
 A separate Uvicorn socket run was attempted but the local sandbox denied binding to `127.0.0.1:8000` (`operation not permitted`). The HTTP workload runner is unit-tested using HTTPX MockTransport. No network permission was granted to bypass the sandbox.
 
+## EXP-M2-REAL: MLX-LM local model (prepared, not executed)
+
+- **Configuration:** `experiments/configs/milestone_2_mlx_local.json`.
+- **Runtime/model proposal:** MLX-LM OpenAI-compatible server with `mlx-community/Qwen2.5-0.5B-Instruct-4bit` (Apache-2.0; model card reports 278 MB of weights).
+- **Local server:** `HF_HOME="$PWD/.cache/huggingface" mlx_lm.server --model mlx-community/Qwen2.5-0.5B-Instruct-4bit --host 127.0.0.1 --port 8080`.
+- **YieldOps API:** set `YIELDOPS_INFERENCE_BACKEND=openai_compatible` and `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1`.
+- **Workload:** `PYTHONPATH=src ./.venv/bin/python scripts/run_synthetic_workload.py --base-url http://127.0.0.1:8000 --requests 30 --concurrency 1 --pattern classification --seed 42 --model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`.
+- **Reported fields:** client HTTP latency; server TTFT, TPOT, end-to-end latency, and output throughput; timing provenance and token-count provenance.
+- **Status:** not executed. Runtime/model download approval and a loopback-enabled environment are still required. No performance result should be quoted until actual JSON output is recorded.
+
 ## EXP-M3: Synthetic workload intelligence baselines
 
 - **Configuration:** `experiments/configs/milestone_3_baselines.json` (seed 42).

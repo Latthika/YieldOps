@@ -1,6 +1,7 @@
 """Tests for synthetic workload helpers."""
 
 import asyncio
+import json
 
 import httpx
 import pytest
@@ -20,16 +21,24 @@ def test_nearest_rank_handles_empty_samples_and_invalid_percentiles() -> None:
 
 
 def test_workload_runner_reports_client_and_backend_measurements_separately() -> None:
+    submitted_payloads = []
+
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/v1/telemetry/summary":
             return httpx.Response(200, json={"request_count": 3, "provenance": "simulated"})
+        submitted_payloads.append(json.loads(request.content))
         return httpx.Response(
             200,
             json={
                 "telemetry": {
                     "end_to_end_latency_ms": 35.0,
+                    "ttft_ms": 20.0,
+                    "tpot_ms": 10.0,
+                    "output_tokens_per_second": 57.0,
                     "provenance": "simulated",
+                    "token_count_provenance": "simulated",
                     "task_category": "classification",
+                    "model_name": "yieldops-simulator",
                 }
             },
         )
@@ -41,6 +50,8 @@ def test_workload_runner_reports_client_and_backend_measurements_separately() ->
             concurrency=2,
             pattern="classification",
             seed=3,
+            model_name="mlx-community/demo-4bit",
+            max_output_tokens=7,
             transport=httpx.MockTransport(handler),
         )
     )
@@ -48,6 +59,17 @@ def test_workload_runner_reports_client_and_backend_measurements_separately() ->
     assert report["successful_http_requests"] == 3
     assert report["success_rate"] == 1
     assert report["task_category_counts"] == {"classification": 3}
+    assert report["model_name"] == "mlx-community/demo-4bit"
+    assert report["server_inference_metrics"]["ttft_ms"]["sample_count"] == 3
+    assert report["server_inference_metrics"]["ttft_ms"]["provenance_counts"] == {
+        "simulated": 3
+    }
+    assert report["token_count_provenance_counts"] == {"simulated": 3}
+    assert len(submitted_payloads) == 3
+    assert {payload["model_name"] for payload in submitted_payloads} == {
+        "mlx-community/demo-4bit"
+    }
+    assert {payload["max_output_tokens"] for payload in submitted_payloads} == {7}
     assert report["client_http_latency_ms"]["provenance"] == "measured"
     assert report["server_inference_latency_ms"]["provenance_counts"] == {"simulated": 3}
     assert report["server_inference_latency_ms"]["p50"] == 35

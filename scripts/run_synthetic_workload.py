@@ -16,9 +16,11 @@ def main() -> None:
         "--pattern", choices=("mixed", "classification", "bursty"), default="mixed"
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--model-name", default="yieldops-simulator")
+    parser.add_argument("--max-output-tokens", type=int, default=16)
     args = parser.parse_args()
-    if args.requests < 1 or args.concurrency < 1:
-        parser.error("--requests and --concurrency must both be positive")
+    if args.requests < 1 or args.concurrency < 1 or args.max_output_tokens < 1:
+        parser.error("--requests, --concurrency, and --max-output-tokens must be positive")
 
     report = asyncio.run(
         run_workload(
@@ -27,6 +29,8 @@ def main() -> None:
             args.concurrency,
             pattern=args.pattern,
             seed=args.seed,
+            model_name=args.model_name,
+            max_output_tokens=args.max_output_tokens,
         )
     )
     print(json.dumps(report, indent=2, sort_keys=True))
