@@ -43,10 +43,10 @@ MLX-LM exposes an OpenAI-compatible server on Apple Silicon, so YieldOps reuses 
 - `output_tokens_per_second` is server-reported output count divided by measured or simulated end-to-end time. It is null when the count is unavailable.
 - Client HTTP round-trip time in the workload runner is separate from backend timing.
 
-Telemetry fields exclude prompt and completion contents. The in-memory store retains up to 10,000 recent records, loses them at restart, and is not shared between workers. The cost estimator does not use inference latency to infer GPU cost.
+Telemetry fields exclude prompt and completion contents. The default in-memory store retains up to 10,000 recent records and loses them at restart. Set `YIELDOPS_TELEMETRY_DB_PATH` for bounded SQLite persistence; the Compose setup uses a named volume. SQLite is single-host storage with serialized writes, not a distributed or network-filesystem database. The cost estimator does not use inference latency to infer GPU cost.
 
 ## Tested boundaries and remaining work
 
-The OpenAI-compatible request/stream parser is tested with an HTTPX mock server, including token usage and failure handling, and has also been exercised against a local MLX-LM server. A loopback Uvicorn workload succeeded. No Prometheus server, Grafana dashboard, OpenTelemetry exporter, or GPU utilization integration is configured. The model server reports usage token counts; these are measured for the recorded run, but no separate tokenizer accuracy or model quality evaluation was done.
+The OpenAI-compatible request/stream parser is tested with an HTTPX mock server, including token usage and failure handling, and has also been exercised against a local MLX-LM server. A loopback Uvicorn workload succeeded. Optional Prometheus, Grafana and OpenTelemetry configuration is included. Native local verification passed. DCGM and vLLM readers are fixture-tested. The model server reports usage token counts; these are measured for the recorded run, but no separate tokenizer accuracy or model quality evaluation was done.
 
-OpenTelemetry tracing was evaluated and deferred: the current request path is a single API process with no queue or downstream service graph, and there is no collector endpoint to receive exported spans. Add trace context propagation and exporter configuration when real model-service calls are deployed and can be observed end to end.
+Optional OTLP HTTP tracing is implemented. Native Jaeger verification retrieved request and inference spans. Compose networking and remote model trace propagation remain unverified. See `docs/VLLM_OBSERVABILITY.md` for native server metric ingestion.

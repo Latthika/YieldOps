@@ -1,0 +1,1127 @@
+{
+  "configuration": {
+    "concurrency_limits": [
+      1,
+      2,
+      4
+    ],
+    "max_output_tokens": 32,
+    "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "pattern": "classification",
+    "repetitions": 3,
+    "requests_per_trial": 30,
+    "seed": 42,
+    "temperature": 0.2,
+    "top_p": 1.0
+  },
+  "experiment": "local model concurrency comparison",
+  "host": "Apple M4, 16 GB unified memory, macOS 15.6.1",
+  "limits": [
+    "Workload prompts are synthetic and do not measure task quality.",
+    "This is one local Apple Silicon model/server configuration, not CUDA or production capacity evidence.",
+    "Summary values are medians of each trial's percentile/throughput values."
+  ],
+  "runtime_versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2"
+  },
+  "summary": [
+    {
+      "concurrency_limit": 1,
+      "median_client_p50_ms": 219.37529199931305,
+      "median_client_p95_ms": 311.89220899977954,
+      "median_end_to_end_p50_ms": 217.39083400098025,
+      "median_end_to_end_p95_ms": 309.98558400096954,
+      "median_requests_per_second": 4.665083120995667,
+      "median_tpot_p50_ms": 7.428035931047032,
+      "median_ttft_p50_ms": 41.947499999878346,
+      "median_ttft_p95_ms": 53.02875000052154,
+      "requested_requests": 90,
+      "successful_requests": 90,
+      "trial_count": 3
+    },
+    {
+      "concurrency_limit": 2,
+      "median_client_p50_ms": 429.3497500002559,
+      "median_client_p95_ms": 556.9951249999576,
+      "median_end_to_end_p50_ms": 427.32150000119873,
+      "median_end_to_end_p95_ms": 554.4027499981894,
+      "median_requests_per_second": 4.592502969567546,
+      "median_tpot_p50_ms": 7.402485107117433,
+      "median_ttft_p50_ms": 258.3800419997715,
+      "median_ttft_p95_ms": 342.3598329991364,
+      "requested_requests": 90,
+      "successful_requests": 90,
+      "trial_count": 3
+    },
+    {
+      "concurrency_limit": 4,
+      "median_client_p50_ms": 300.31412499920407,
+      "median_client_p95_ms": 551.8121669992979,
+      "median_end_to_end_p50_ms": 298.6079169986624,
+      "median_end_to_end_p95_ms": 550.4340830011643,
+      "median_requests_per_second": 11.159777387531628,
+      "median_tpot_p50_ms": 7.901737833359827,
+      "median_ttft_p50_ms": 107.5481249990844,
+      "median_ttft_p95_ms": 347.0028749998164,
+      "requested_requests": 90,
+      "successful_requests": 90,
+      "trial_count": 3
+    }
+  ],
+  "trials": [
+    {
+      "concurrency_limit": 1,
+      "repetition": 1,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 219.37529199931305,
+          "p95": 277.8569999991305,
+          "p99": 311.9517499999347,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 1,
+        "elapsed_seconds": 6.409120582999094,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 60,
+          "p50_end_to_end_latency_ms": 239.11329200018372,
+          "p95_end_to_end_latency_ms": 326.10441699944204,
+          "p99_end_to_end_latency_ms": 431.4900409990514,
+          "provenance": "measured",
+          "request_count": 60,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 60,
+          "total_input_tokens": 2680,
+          "total_output_tokens": 1430
+        },
+        "requested": 30,
+        "requests_per_second": 4.6808293917231545,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 217.39083400098025,
+          "p95": 275.84104200104775,
+          "p99": 309.6869999990304,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 217.39083400098025,
+            "p95": 275.84104200104775,
+            "p99": 309.6869999990304,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 110.00155516543083,
+            "p95": 135.04781577287682,
+            "p99": 138.1601577644157,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.428035931047032,
+            "p95": 9.289794117648853,
+            "p99": 11.384492647052598,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 41.82537499946193,
+            "p95": 57.62470799891162,
+            "p99": 59.811166998770204,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 1,
+      "repetition": 2,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 207.36745899921516,
+          "p95": 311.89220899977954,
+          "p99": 319.9357079993206,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 1,
+        "elapsed_seconds": 6.430753583999831,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 90,
+          "p50_end_to_end_latency_ms": 228.89041700000234,
+          "p95_end_to_end_latency_ms": 321.08966700070596,
+          "p99_end_to_end_latency_ms": 431.4900409990514,
+          "provenance": "measured",
+          "request_count": 90,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 90,
+          "total_input_tokens": 4020,
+          "total_output_tokens": 2141
+        },
+        "requested": 30,
+        "requests_per_second": 4.665083120995667,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 205.5645000000368,
+          "p95": 309.98558400096954,
+          "p99": 317.74774999939837,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 205.5645000000368,
+            "p95": 309.98558400096954,
+            "p99": 317.74774999939837,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 110.76914556253885,
+            "p95": 133.71462754695938,
+            "p99": 141.07494241464266,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.360853190437497,
+            "p95": 9.102334821428874,
+            "p99": 9.340087620675432,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 41.947499999878346,
+            "p95": 51.6755419994297,
+            "p99": 55.12020900096104,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 1,
+      "repetition": 3,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 232.95383399999992,
+          "p95": 320.5920830005198,
+          "p99": 339.8890840016975,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 1,
+        "elapsed_seconds": 6.939455166999323,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 120,
+          "p50_end_to_end_latency_ms": 230.02483300115273,
+          "p95_end_to_end_latency_ms": 318.5098329995526,
+          "p99_end_to_end_latency_ms": 353.32937499879336,
+          "provenance": "measured",
+          "request_count": 120,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 120,
+          "total_input_tokens": 5360,
+          "total_output_tokens": 2881
+        },
+        "requested": 30,
+        "requests_per_second": 4.323105961209379,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 230.8202079984767,
+          "p95": 318.5098329995526,
+          "p99": 337.0408339997084,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 230.8202079984767,
+            "p95": 318.5098329995526,
+            "p99": 337.0408339997084,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 106.73635364577802,
+            "p95": 128.49745057000752,
+            "p99": 138.64057172193822,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.782864583380918,
+            "p95": 9.781562500014237,
+            "p99": 9.922285714245456,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 44.31991699857463,
+            "p95": 53.02875000052154,
+            "p99": 57.42599999939557,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 2,
+      "repetition": 1,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 408.8361670001177,
+          "p95": 553.5548330008169,
+          "p99": 577.4109590001899,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 2,
+        "elapsed_seconds": 6.399269292000099,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 150,
+          "p50_end_to_end_latency_ms": 242.76791600095748,
+          "p95_end_to_end_latency_ms": 483.234999999695,
+          "p99_end_to_end_latency_ms": 551.335416999791,
+          "provenance": "measured",
+          "request_count": 150,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 150,
+          "total_input_tokens": 6700,
+          "total_output_tokens": 3643
+        },
+        "requested": 30,
+        "requests_per_second": 4.68803524763426,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 407.2897500009276,
+          "p95": 551.335416999791,
+          "p99": 574.8523330003081,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 407.2897500009276,
+            "p95": 551.335416999791,
+            "p99": 574.8523330003081,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 29.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 60.55721832590051,
+            "p95": 82.20194927057236,
+            "p99": 128.27672385666708,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.246145074060661,
+            "p95": 9.478636482714952,
+            "p99": 9.549944964289482,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 254.19795800007705,
+            "p95": 332.75783299905015,
+            "p99": 336.07704099995317,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 2,
+      "repetition": 2,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 430.8007500003441,
+          "p95": 585.3995829984342,
+          "p99": 637.653333000344,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 2,
+        "elapsed_seconds": 6.61367912499918,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 180,
+          "p50_end_to_end_latency_ms": 257.70099999863305,
+          "p95_end_to_end_latency_ms": 521.8824170005973,
+          "p99_end_to_end_latency_ms": 583.4238330007793,
+          "provenance": "measured",
+          "request_count": 180,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 180,
+          "total_input_tokens": 8040,
+          "total_output_tokens": 4400
+        },
+        "requested": 30,
+        "requests_per_second": 4.536053145760034,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 428.51833299937425,
+          "p95": 583.4238330007793,
+          "p99": 635.568207999313,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 428.51833299937425,
+            "p95": 583.4238330007793,
+            "p99": 635.568207999313,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 29.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 57.42075082737064,
+            "p95": 99.90766866275662,
+            "p99": 134.204369195738,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.646107882358003,
+            "p95": 10.332841999949474,
+            "p99": 10.599474714256628,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 267.03516599991417,
+            "p95": 346.81833300055587,
+            "p99": 387.5800000005256,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 2,
+      "repetition": 3,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 429.3497500002559,
+          "p95": 556.9951249999576,
+          "p99": 580.0422499996785,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 2,
+        "elapsed_seconds": 6.532385542001066,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 210,
+          "p50_end_to_end_latency_ms": 275.84104200104775,
+          "p95_end_to_end_latency_ms": 542.3409590002848,
+          "p99_end_to_end_latency_ms": 580.0287909987674,
+          "provenance": "measured",
+          "request_count": 210,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 210,
+          "total_input_tokens": 9380,
+          "total_output_tokens": 5162
+        },
+        "requested": 30,
+        "requests_per_second": 4.592502969567546,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 427.32150000119873,
+          "p95": 554.4027499981894,
+          "p99": 578.0376659986359,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 427.32150000119873,
+            "p95": 554.4027499981894,
+            "p99": 578.0376659986359,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 29.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 57.447883475213544,
+            "p95": 91.54067552209742,
+            "p99": 126.85441361139533,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.402485107117433,
+            "p95": 9.729322892910984,
+            "p99": 10.226151041630752,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 258.3800419997715,
+            "p95": 342.3598329991364,
+            "p99": 363.1866669984447,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 4,
+      "repetition": 1,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 382.6101250015199,
+          "p95": 612.2615830008726,
+          "p99": 612.6417499999661,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 4,
+        "elapsed_seconds": 3.0805447089987865,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 240,
+          "p50_end_to_end_latency_ms": 284.51562500049477,
+          "p95_end_to_end_latency_ms": 562.8926669996872,
+          "p99_end_to_end_latency_ms": 608.5225839997292,
+          "provenance": "measured",
+          "request_count": 240,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 240,
+          "total_input_tokens": 10720,
+          "total_output_tokens": 5888
+        },
+        "requested": 30,
+        "requests_per_second": 9.738537445135915,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 380.7333330005349,
+          "p95": 608.5225839997292,
+          "p99": 610.0848330006556,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 380.7333330005349,
+            "p95": 608.5225839997292,
+            "p99": 610.0848330006556,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 31.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 61.866441050569954,
+            "p95": 104.67850384253333,
+            "p99": 114.38439680439033,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 8.253547413789482,
+            "p95": 14.719663714263984,
+            "p99": 15.258815958304695,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 166.72512500008452,
+            "p95": 374.63662499976635,
+            "p99": 376.8887080004788,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 4,
+      "repetition": 2,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 300.31412499920407,
+          "p95": 490.47333400085336,
+          "p99": 524.8392089997651,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 4,
+        "elapsed_seconds": 2.684450791999552,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 270,
+          "p50_end_to_end_latency_ms": 288.1002089998219,
+          "p95_end_to_end_latency_ms": 554.4027499981894,
+          "p99_end_to_end_latency_ms": 608.5225839997292,
+          "provenance": "measured",
+          "request_count": 270,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 270,
+          "total_input_tokens": 12060,
+          "total_output_tokens": 6603
+        },
+        "requested": 30,
+        "requests_per_second": 11.175470263567046,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 298.6079169986624,
+          "p95": 488.8071659988782,
+          "p99": 523.082333000275,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 298.6079169986624,
+            "p95": 488.8071659988782,
+            "p99": 523.082333000275,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 30.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 77.30422648236409,
+            "p95": 107.91927853786493,
+            "p99": 108.0103149851938,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.499595238100266,
+            "p95": 9.141340291686598,
+            "p99": 9.156250000059016,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 107.5481249990844,
+            "p95": 307.8442919995723,
+            "p99": 333.94645800035505,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    },
+    {
+      "concurrency_limit": 4,
+      "repetition": 3,
+      "workload": {
+        "client_http_latency_ms": {
+          "p50": 297.22929199851933,
+          "p95": 551.8121669992979,
+          "p99": 582.6480419982545,
+          "provenance": "measured"
+        },
+        "concurrency_limit": 4,
+        "elapsed_seconds": 2.688225665999198,
+        "http_status_counts": {
+          "200": 30
+        },
+        "max_output_tokens": 32,
+        "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "pattern": "classification",
+        "process_sample_summary": {
+          "estimated_request_count": 0,
+          "failed_request_count": 0,
+          "measured_request_count": 300,
+          "p50_end_to_end_latency_ms": 292.2847919999185,
+          "p95_end_to_end_latency_ms": 552.7292499991745,
+          "p99_end_to_end_latency_ms": 607.9167500010954,
+          "provenance": "measured",
+          "request_count": 300,
+          "requests_without_token_counts": 0,
+          "simulated_request_count": 0,
+          "successful_request_count": 300,
+          "total_input_tokens": 13400,
+          "total_output_tokens": 7340
+        },
+        "requested": 30,
+        "requests_per_second": 11.159777387531628,
+        "seed": 42,
+        "served_models": {
+          "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 30
+        },
+        "server_inference_latency_ms": {
+          "p50": 295.7696670000587,
+          "p95": 550.4340830011643,
+          "p99": 580.9996660009347,
+          "provenance_counts": {
+            "measured": 30
+          },
+          "request_count_in_this_run": 30
+        },
+        "server_inference_metrics": {
+          "end_to_end_latency_ms": {
+            "p50": 295.7696670000587,
+            "p95": 550.4340830011643,
+            "p99": 580.9996660009347,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "input_tokens": {
+            "p50": 45.0,
+            "p95": 45.0,
+            "p99": 45.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens": {
+            "p50": 25.0,
+            "p95": 30.0,
+            "p99": 32.0,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "output_tokens_per_second": {
+            "p50": 82.4293863507652,
+            "p95": 109.5092930873737,
+            "p99": 113.66512866420722,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "tpot_ms": {
+            "p50": 7.901737833359827,
+            "p95": 8.791123047644977,
+            "p99": 9.199458384710642,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          },
+          "ttft_ms": {
+            "p50": 103.7233750012092,
+            "p95": 347.0028749998164,
+            "p99": 359.5602079985838,
+            "provenance_counts": {
+              "measured": 30
+            },
+            "sample_count": 30
+          }
+        },
+        "success_rate": 1.0,
+        "successful_http_requests": 30,
+        "task_category_counts": {
+          "classification": 30
+        },
+        "temperature": 0.2,
+        "token_count_provenance_counts": {
+          "measured": 30
+        },
+        "top_p": 1.0,
+        "transport_errors": 0
+      }
+    }
+  ]
+}

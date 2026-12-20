@@ -23,12 +23,18 @@ def seasonal_naive_forecast(
 
 def mean_absolute_error(actual: Sequence[float], predicted: Sequence[float]) -> float:
     _validate_pair(actual, predicted)
-    return sum(abs(left - right) for left, right in zip(actual, predicted)) / len(actual)
+    return sum(abs(left - right) for left, right in zip(actual, predicted)) / len(
+        actual
+    )
 
 
-def root_mean_squared_error(actual: Sequence[float], predicted: Sequence[float]) -> float:
+def root_mean_squared_error(
+    actual: Sequence[float], predicted: Sequence[float]
+) -> float:
     _validate_pair(actual, predicted)
-    return sqrt(sum((left - right) ** 2 for left, right in zip(actual, predicted)) / len(actual))
+    return sqrt(
+        sum((left - right) ** 2 for left, right in zip(actual, predicted)) / len(actual)
+    )
 
 
 def _validate(history: Sequence[float], horizon: int) -> None:
@@ -41,4 +47,3 @@ def _validate(history: Sequence[float], horizon: int) -> None:
 def _validate_pair(actual: Sequence[float], predicted: Sequence[float]) -> None:
     if not actual or len(actual) != len(predicted):
         raise ValueError("actual and predicted must have the same non-zero length")
-

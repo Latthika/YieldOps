@@ -48,7 +48,8 @@ def test_streaming_adapter_records_failure_without_response_body() -> None:
         return httpx.Response(503, text="private backend error body")
 
     backend = OpenAICompatibleBackend(
-        "http://model-server/v1", client=httpx.Client(transport=httpx.MockTransport(fail))
+        "http://model-server/v1",
+        client=httpx.Client(transport=httpx.MockTransport(fail)),
     )
     with pytest.raises(InferenceBackendError) as raised:
         backend.infer(InferenceRequest(prompt="private prompt"))
@@ -58,4 +59,3 @@ def test_streaming_adapter_records_failure_without_response_body() -> None:
     assert telemetry.provenance == MetricProvenance.MEASURED
     assert telemetry.error_type == "HTTPStatusError"
     assert "private" not in str(telemetry.model_dump())
-

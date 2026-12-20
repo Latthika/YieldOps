@@ -1,0 +1,17 @@
+services:
+  yieldops-api:
+    environment:
+      YIELDOPS_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    restart: unless-stopped
+    command: ["--config", "/etc/jaeger/yieldops.yaml"]
+    environment:
+      YIELDOPS_JAEGER_LISTEN_HOST: "0.0.0.0"
+    volumes:
+      - ./monitoring/jaeger.yaml:/etc/jaeger/yieldops.yaml:ro
+    ports:
+      - "127.0.0.1:16686:16686"

@@ -1,0 +1,20 @@
+{
+  "cheap_model": "default_model",
+  "difficulty_threshold": 0.35,
+  "max_p95_latency_ms": 2000,
+  "min_accuracy": 0.8,
+  "rate_card": {
+    "pricing_source": "hypothetical token rates for demonstration",
+    "rates_by_model": {
+      "default_model": {
+        "input_usd_per_1k_tokens": 0.001,
+        "output_usd_per_1k_tokens": 0.002
+      },
+      "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+        "input_usd_per_1k_tokens": 0.002,
+        "output_usd_per_1k_tokens": 0.004
+      }
+    }
+  },
+  "strong_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit"
+}

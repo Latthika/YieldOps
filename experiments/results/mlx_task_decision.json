@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "concurrency": 1,
+    "error_rate": 0.0,
+    "estimated_cost_per_correct_task_usd": null,
+    "median_p95_ms": 168.0359999954817,
+    "task_accuracy": {
+      "question_answering": 0.0,
+      "structured_extraction": 0.0,
+      "summarization": 0.0
+    },
+    "trial_count": 3
+  },
+  "candidate": {
+    "concurrency": 4,
+    "error_rate": 0.0,
+    "estimated_cost_per_correct_task_usd": null,
+    "median_p95_ms": 410.6206659998861,
+    "task_accuracy": {
+      "question_answering": 0.0,
+      "structured_extraction": 0.0,
+      "summarization": 0.0
+    },
+    "trial_count": 3
+  },
+  "estimated_cost_reduction": null,
+  "execution_performed": false,
+  "limits": {
+    "allow_synthetic": true,
+    "max_error_rate": 0.02,
+    "max_p95_ms": 600.0,
+    "min_cost_reduction": 0.1,
+    "min_task_accuracy": 0.8
+  },
+  "limits_of_evidence": "Rates and model revision are operator supplied. Synthetic results are exploratory.",
+  "recommendation": null,
+  "rejection_reasons": [
+    "baseline task accuracy below minimum",
+    "candidate task accuracy below minimum",
+    "cost reduction is unavailable or below minimum"
+  ]
+}

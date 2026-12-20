@@ -1,0 +1,44 @@
+{
+  "uid": "yieldops-vllm",
+  "title": "YieldOps vLLM serving",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "title": "Running and waiting requests",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 8},
+      "targets": [
+        {"refId": "A", "expr": "vllm:num_requests_running{job=\"vllm\"}", "legendFormat": "running {{model_name}}"},
+        {"refId": "B", "expr": "vllm:num_requests_waiting{job=\"vllm\"}", "legendFormat": "waiting {{model_name}}"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "KV cache utilization",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "percentunit", "min": 0, "max": 1}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "vllm:kv_cache_usage_perc{job=\"vllm\"}", "legendFormat": "{{model_name}}"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Server TTFT and TPOT p95",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 8},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:time_to_first_token_seconds_bucket{job=\"vllm\"}[5m])))", "legendFormat": "TTFT {{model_name}}"},
+        {"refId": "B", "expr": "histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:request_time_per_output_token_seconds_bucket{job=\"vllm\"}[5m])))", "legendFormat": "TPOT {{model_name}}"}
+      ]
+    }
+  ]
+}

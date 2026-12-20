@@ -1,0 +1,742 @@
+{
+  "provenance": "synthetic",
+  "cheap_model": "small",
+  "strong_model": "large",
+  "difficulty_threshold": 0.6,
+  "min_accuracy": 0.95,
+  "max_p95_latency_ms": 180,
+  "rate_card": {
+    "rates_by_model": {
+      "small": {
+        "input_usd_per_1k_tokens": 0.001,
+        "output_usd_per_1k_tokens": 0.002
+      },
+      "large": {
+        "input_usd_per_1k_tokens": 0.01,
+        "output_usd_per_1k_tokens": 0.02
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "synthetic-00",
+      "difficulty": 0.0,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-01",
+      "difficulty": 0.1,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-02",
+      "difficulty": 0.2,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-03",
+      "difficulty": 0.3,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-04",
+      "difficulty": 0.4,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-05",
+      "difficulty": 0.5,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-06",
+      "difficulty": 0.6,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-07",
+      "difficulty": 0.7,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 25,
+          "correct": false,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-08",
+      "difficulty": 0.8,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": false,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-09",
+      "difficulty": 0.9,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-10",
+      "difficulty": 0.0,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-11",
+      "difficulty": 0.1,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-12",
+      "difficulty": 0.2,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-13",
+      "difficulty": 0.3,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-14",
+      "difficulty": 0.4,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-15",
+      "difficulty": 0.5,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-16",
+      "difficulty": 0.6,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 25,
+          "correct": false,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-17",
+      "difficulty": 0.7,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": false,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-18",
+      "difficulty": 0.8,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-19",
+      "difficulty": 0.9,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 25,
+          "correct": false,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-20",
+      "difficulty": 0.0,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-21",
+      "difficulty": 0.1,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-22",
+      "difficulty": 0.2,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-23",
+      "difficulty": 0.3,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-24",
+      "difficulty": 0.4,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-25",
+      "difficulty": 0.5,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-26",
+      "difficulty": 0.6,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": false,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-27",
+      "difficulty": 0.7,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-28",
+      "difficulty": 0.8,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 25,
+          "correct": false,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-29",
+      "difficulty": 0.9,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": false,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-30",
+      "difficulty": 0.0,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-31",
+      "difficulty": 0.1,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-32",
+      "difficulty": 0.2,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-33",
+      "difficulty": 0.3,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 20,
+          "correct": true,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-34",
+      "difficulty": 0.4,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 25,
+          "correct": true,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-35",
+      "difficulty": 0.5,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-36",
+      "difficulty": 0.6,
+      "outcomes": {
+        "small": {
+          "input_tokens": 100,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 60
+        },
+        "large": {
+          "input_tokens": 100,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 140
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-37",
+      "difficulty": 0.7,
+      "outcomes": {
+        "small": {
+          "input_tokens": 110,
+          "output_tokens": 25,
+          "correct": false,
+          "latency_ms": 65
+        },
+        "large": {
+          "input_tokens": 110,
+          "output_tokens": 35,
+          "correct": true,
+          "latency_ms": 150
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-38",
+      "difficulty": 0.8,
+      "outcomes": {
+        "small": {
+          "input_tokens": 120,
+          "output_tokens": 30,
+          "correct": false,
+          "latency_ms": 70
+        },
+        "large": {
+          "input_tokens": 120,
+          "output_tokens": 40,
+          "correct": true,
+          "latency_ms": 160
+        }
+      }
+    },
+    {
+      "task_id": "synthetic-39",
+      "difficulty": 0.9,
+      "outcomes": {
+        "small": {
+          "input_tokens": 130,
+          "output_tokens": 20,
+          "correct": false,
+          "latency_ms": 75
+        },
+        "large": {
+          "input_tokens": 130,
+          "output_tokens": 30,
+          "correct": true,
+          "latency_ms": 170
+        }
+      }
+    }
+  ]
+}

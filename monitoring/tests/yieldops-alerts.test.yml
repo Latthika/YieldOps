@@ -1,0 +1,46 @@
+rule_files:
+  - ../yieldops-alerts.yml
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="yieldops-api",instance="fixture"}'
+        values: '0+0x30'
+      - series: 'yieldops_inference_requests_total{provenance="measured",outcome="failure"}'
+        values: '0+2x30'
+      - series: 'yieldops_inference_requests_total{provenance="measured",outcome="success"}'
+        values: '0+8x30'
+      - series: 'yieldops_inference_latency_seconds_bucket{provenance="measured",le="2.5"}'
+        values: '0+0x30'
+      - series: 'yieldops_inference_latency_seconds_bucket{provenance="measured",le="5"}'
+        values: '0+10x30'
+      - series: 'yieldops_inference_latency_seconds_bucket{provenance="measured",le="+Inf"}'
+        values: '0+10x30'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: YieldOpsTargetDown
+        exp_alerts:
+          - exp_labels:
+              job: yieldops-api
+              instance: fixture
+              severity: warning
+            exp_annotations:
+              summary: YieldOps metrics target is unavailable
+      - eval_time: 6m
+        alertname: YieldOpsInferenceFailures
+        exp_alerts:
+          - exp_labels:
+              provenance: measured
+              severity: warning
+            exp_annotations:
+              summary: YieldOps inference failure ratio exceeds the example threshold
+      - eval_time: 6m
+        alertname: YieldOpsMeasuredLatencyHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: Measured inference P95 exceeds the example threshold
+      - eval_time: 1m
+        alertname: YieldOpsTargetDown
+        exp_alerts: []

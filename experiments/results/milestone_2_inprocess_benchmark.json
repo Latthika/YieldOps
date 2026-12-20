@@ -1,0 +1,75 @@
+{
+  "benchmark": "FastAPI TestClient in-process request-path smoke benchmark",
+  "configuration": {
+    "repetitions": 3,
+    "requests_per_repetition": 100
+  },
+  "host": "Apple M4, 16 GB RAM, macOS 15.6.1, Python 3.12.16",
+  "limitations": [
+    "No socket or network path is included; TestClient invokes the ASGI app in-process.",
+    "Inference output and backend latency remain deterministic simulation.",
+    "This measures local application-path overhead, not production capacity or model speed."
+  ],
+  "trials": [
+    {
+      "backend_inference_latency_ms": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "p99": 32.0,
+        "provenance": "simulated"
+      },
+      "client_testclient_latency_ms": {
+        "p50": 0.9577079999871785,
+        "p95": 1.086334001229261,
+        "p99": 1.1408330010453938,
+        "provenance": "measured"
+      },
+      "elapsed_seconds": 0.09760595800071314,
+      "errors": 0,
+      "repetition": 1,
+      "requested": 100,
+      "requests_per_second": 1024.5276215543047,
+      "successful": 100
+    },
+    {
+      "backend_inference_latency_ms": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "p99": 32.0,
+        "provenance": "simulated"
+      },
+      "client_testclient_latency_ms": {
+        "p50": 0.9039159995154478,
+        "p95": 1.0481249992153607,
+        "p99": 1.1691660001815762,
+        "provenance": "measured"
+      },
+      "elapsed_seconds": 0.09143116700033715,
+      "errors": 0,
+      "repetition": 2,
+      "requested": 100,
+      "requests_per_second": 1093.718950340328,
+      "successful": 100
+    },
+    {
+      "backend_inference_latency_ms": {
+        "p50": 32.0,
+        "p95": 32.0,
+        "p99": 32.0,
+        "provenance": "simulated"
+      },
+      "client_testclient_latency_ms": {
+        "p50": 0.8078749997366685,
+        "p95": 0.8915409998735413,
+        "p99": 1.2142499999754364,
+        "provenance": "measured"
+      },
+      "elapsed_seconds": 0.08327891699991596,
+      "errors": 0,
+      "repetition": 3,
+      "requested": 100,
+      "requests_per_second": 1200.7841072200893,
+      "successful": 100
+    }
+  ]
+}

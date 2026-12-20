@@ -1,13 +1,14 @@
 """Integration coverage for inference telemetry flow through the API."""
 
-from fastapi.testclient import TestClient
 from datetime import datetime, timezone
 from uuid import uuid4
+
+from fastapi.testclient import TestClient
 
 from yieldops.api import main
 from yieldops.common.schemas import InferenceTelemetry, MetricProvenance, TaskCategory
 from yieldops.inference.openai_compatible import InferenceBackendError
-from yieldops.telemetry.store import InMemoryTelemetryStore
+from yieldops.telemetry.store import InMemoryTelemetryStore, SQLiteTelemetryStore
 
 
 def test_inference_request_flows_into_prompt_free_summary(monkeypatch) -> None:
@@ -88,7 +89,10 @@ def test_telemetry_profile_cost_estimate_and_prometheus_export(monkeypatch) -> N
     assert metrics.status_code == 200
     assert "yieldops_inference_requests_total" in metrics.text
     assert "# TYPE yieldops_inference_latency_seconds histogram" in metrics.text
-    assert 'yieldops_inference_latency_seconds_bucket{provenance="simulated",le="+Inf"}' in metrics.text
+    assert (
+        'yieldops_inference_latency_seconds_bucket{provenance="simulated",le="+Inf"}'
+        in metrics.text
+    )
     assert "yieldops_inference_latency_seconds_count" in metrics.text
 
 
@@ -127,3 +131,102 @@ def test_backend_failure_is_recorded_and_api_error_is_generic(monkeypatch) -> No
     assert summary["failed_request_count"] == 1
     assert summary["measured_request_count"] == 1
     assert summary["requests_without_token_counts"] == 1
+
+
+def test_configured_sqlite_store_persists_api_telemetry(tmp_path, monkeypatch) -> None:
+    database = tmp_path / "durable" / "telemetry.sqlite3"
+    monkeypatch.setenv("YIELDOPS_TELEMETRY_DB_PATH", str(database))
+    store = main._configured_telemetry_store()
+    assert isinstance(store, SQLiteTelemetryStore)
+    monkeypatch.setattr(main, "telemetry_store", store)
+    response = TestClient(main.app).post(
+        "/v1/inference",
+        json={"prompt": "ephemeral prompt", "model_name": "durability-check"},
+    )
+    assert response.status_code == 200
+    store.close()
+
+    reopened = SQLiteTelemetryStore(database)
+    assert reopened.summary().request_count == 1
+    record = reopened.snapshot()[0]
+    assert record.model_name == "durability-check"
+    assert not hasattr(record, "prompt")
+    reopened.close()
+
+
+def test_bearer_auth_protects_api_but_keeps_health_probe_open(monkeypatch) -> None:
+    from yieldops.api.security import load_api_access
+
+    monkeypatch.setattr(
+        main, "api_access", load_api_access({"YIELDOPS_API_KEY": "k" * 40})
+    )
+    client = TestClient(main.app)
+    assert client.get("/health").status_code == 200
+    assert client.get("/v1/telemetry/summary").status_code == 401
+    assert (
+        client.get(
+            "/v1/telemetry/summary", headers={"Authorization": "Bearer wrong"}
+        ).status_code
+        == 401
+    )
+    authorized = client.get(
+        "/v1/telemetry/summary", headers={"Authorization": "Bearer " + "k" * 40}
+    )
+    assert authorized.status_code == 200
+    assert "bearer" in str(
+        client.get("/openapi.json").json()["components"]["securitySchemes"]
+    )
+
+
+def test_role_scoped_keys_restrict_metrics_and_inference(monkeypatch) -> None:
+    import json
+
+    from yieldops.api.security import load_api_access
+
+    policy = load_api_access(
+        {
+            "YIELDOPS_ENV": "production",
+            "YIELDOPS_API_KEYS_JSON": json.dumps(
+                [
+                    {"subject": "reader", "token": "r" * 40, "roles": ["telemetry"]},
+                    {"subject": "metrics", "token": "m" * 40, "roles": ["metrics"]},
+                    {"subject": "ingest", "token": "i" * 40, "roles": ["inference"]},
+                ]
+            ),
+        }
+    )
+    monkeypatch.setattr(main, "api_access", policy)
+    client = TestClient(main.app)
+
+    assert (
+        client.get(
+            "/v1/telemetry/summary", headers={"Authorization": "Bearer " + "r" * 40}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.get(
+            "/metrics", headers={"Authorization": "Bearer " + "m" * 40}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.get(
+            "/metrics", headers={"Authorization": "Bearer " + "r" * 40}
+        ).status_code
+        == 403
+    )
+    assert (
+        client.get(
+            "/v1/telemetry/summary", headers={"Authorization": "Bearer " + "m" * 40}
+        ).status_code
+        == 403
+    )
+    assert (
+        client.post(
+            "/v1/inference",
+            headers={"Authorization": "Bearer " + "i" * 40},
+            json={"prompt": "role check", "model_name": "role-test"},
+        ).status_code
+        == 200
+    )

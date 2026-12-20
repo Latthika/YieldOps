@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yieldops-api
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: yieldops-api
+  template:
+    metadata:
+      labels:
+        app: yieldops-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: yieldops:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: YIELDOPS_ENV
+              value: production
+            - name: YIELDOPS_API_KEYS_JSON_FILE
+              value: /run/secrets/yieldops/api-keys-json
+            - name: YIELDOPS_POSTGRES_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: yieldops-runtime
+                  key: postgres-dsn
+            - name: YIELDOPS_AGENT_POSTGRES_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: yieldops-runtime
+                  key: postgres-dsn
+            - name: YIELDOPS_RATE_LIMIT_REQUESTS
+              value: "120"
+            - name: YIELDOPS_RATE_LIMIT_POSTGRES_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: yieldops-runtime
+                  key: postgres-dsn
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: api-credentials
+              mountPath: /run/secrets/yieldops
+              readOnly: true
+      volumes:
+        - name: api-credentials
+          secret:
+            secretName: yieldops-runtime
+            defaultMode: 0444
+            items:
+              - key: api-keys-json
+                path: api-keys-json
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: yieldops-api
+spec:
+  type: ClusterIP
+  selector:
+    app: yieldops-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

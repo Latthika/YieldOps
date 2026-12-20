@@ -1,0 +1,11 @@
+{
+  "model_name": "example-model",
+  "quantizations": ["none", "awq"],
+  "supported_quantizations": ["none"],
+  "concurrency": [1, 2, 4],
+  "max_batched_tokens": [128, 512],
+  "context_lengths": [1024, 2048],
+  "prefix_caching": [false, true],
+  "supported_prefix_caching": false,
+  "max_candidates": 100
+}

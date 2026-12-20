@@ -1,0 +1,90 @@
+services:
+  yieldops-api:
+    build:
+      context: .
+      target: runtime
+    image: yieldops:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      YIELDOPS_ENV: ${YIELDOPS_ENV:-development}
+      YIELDOPS_API_KEY: ${YIELDOPS_API_KEY:-}
+      YIELDOPS_API_KEYS_JSON: ${YIELDOPS_API_KEYS_JSON:-}
+      YIELDOPS_METRICS_API_KEY: ${YIELDOPS_METRICS_API_KEY:-}
+      YIELDOPS_RATE_LIMIT_REQUESTS: ${YIELDOPS_RATE_LIMIT_REQUESTS:-120}
+      YIELDOPS_RATE_LIMIT_WINDOW_SECONDS: ${YIELDOPS_RATE_LIMIT_WINDOW_SECONDS:-60}
+      YIELDOPS_AGENT_CHECKPOINT_DB_PATH: /var/lib/yieldops/agents.sqlite3
+      YIELDOPS_INFERENCE_BACKEND: simulated
+      YIELDOPS_TELEMETRY_DB_PATH: /var/lib/yieldops/telemetry.sqlite3
+    volumes:
+      - yieldops-data:/var/lib/yieldops
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    profiles: [observability]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/yieldops-alerts.yml:/etc/prometheus/yieldops-alerts.yml:ro
+      - prometheus-data:/prometheus
+    secrets:
+      - yieldops_api_key
+    depends_on:
+      yieldops-api:
+        condition: service_healthy
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    profiles: [observability]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+    secrets:
+      - grafana_admin_password
+    depends_on:
+      - prometheus
+
+volumes:
+  yieldops-data:
+  prometheus-data:
+  grafana-data:
+
+secrets:
+  yieldops_api_key:
+    environment: YIELDOPS_METRICS_API_KEY
+  grafana_admin_password:
+    environment: GRAFANA_ADMIN_PASSWORD

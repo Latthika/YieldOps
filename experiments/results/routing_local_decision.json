@@ -1,0 +1,56 @@
+{
+  "baseline_meets_constraints": false,
+  "cost_provenance": "estimated_from_supplied_token_rates",
+  "difficulty_threshold": 0.35,
+  "estimated_fractional_savings_vs_always_strong": null,
+  "execution_performed": false,
+  "max_cost_per_correct_task_usd": null,
+  "max_p95_latency_ms": 2000.0,
+  "min_accuracy": 0.8,
+  "min_cost_reduction_vs_strong": null,
+  "outcome_provenance": "measured",
+  "policies": {
+    "always_cheap": {
+      "accuracy": 0.041666666666666664,
+      "correct_tasks": 1,
+      "cost_constraint_passed": true,
+      "estimated_cost_per_correct_task_usd": 0.002232,
+      "estimated_reduction_vs_strong": -1.447368421,
+      "estimated_total_cost_usd": 0.002232,
+      "feasible": false,
+      "p95_latency_ms": 223.99666599812917,
+      "routes": {
+        "default_model": 24
+      }
+    },
+    "always_strong": {
+      "accuracy": 0.16666666666666666,
+      "correct_tasks": 4,
+      "cost_constraint_passed": true,
+      "estimated_cost_per_correct_task_usd": 0.000912,
+      "estimated_reduction_vs_strong": 0.0,
+      "estimated_total_cost_usd": 0.003648,
+      "feasible": false,
+      "p95_latency_ms": 146.39962500223191,
+      "routes": {
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 24
+      }
+    },
+    "threshold": {
+      "accuracy": 0.041666666666666664,
+      "correct_tasks": 1,
+      "cost_constraint_passed": true,
+      "estimated_cost_per_correct_task_usd": 0.002404,
+      "estimated_reduction_vs_strong": -1.635964912,
+      "estimated_total_cost_usd": 0.002404,
+      "feasible": false,
+      "p95_latency_ms": 223.99666599812917,
+      "routes": {
+        "default_model": 21,
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": 3
+      }
+    }
+  },
+  "selected_policy": null,
+  "task_count": 24
+}

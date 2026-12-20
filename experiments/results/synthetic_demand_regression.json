@@ -1,0 +1,24 @@
+{
+  "dataset": "workload_demand_hourly.csv",
+  "limits": "One time split; hyperparameters are fixed in advance. No production validation.",
+  "metrics": {
+    "last_value": {
+      "mae": 16.428571428571427,
+      "rmse": 19.175877703883224
+    },
+    "ridge_autoregression": {
+      "mae": 14.449265169015352,
+      "rmse": 17.026088652463073
+    },
+    "seasonal_naive": {
+      "mae": 8.380952380952381,
+      "rmse": 10.496598088360411
+    }
+  },
+  "penalty": 1,
+  "period": 24,
+  "provenance": "synthetic",
+  "recursive_holdout": true,
+  "test_rows": 168,
+  "train_rows": 504
+}

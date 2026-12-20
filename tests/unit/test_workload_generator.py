@@ -25,7 +25,11 @@ def test_workload_runner_reports_client_and_backend_measurements_separately() ->
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/v1/telemetry/summary":
-            return httpx.Response(200, json={"request_count": 3, "provenance": "simulated"})
+            assert request.headers["Authorization"] == "Bearer telemetry-key"
+            return httpx.Response(
+                200, json={"request_count": 3, "provenance": "simulated"}
+            )
+        assert request.headers["Authorization"] == "Bearer test-client-key"
         submitted_payloads.append(json.loads(request.content))
         return httpx.Response(
             200,
@@ -57,6 +61,8 @@ def test_workload_runner_reports_client_and_backend_measurements_separately() ->
             temperature=0.0,
             top_p=0.8,
             transport=httpx.MockTransport(handler),
+            api_key="test-client-key",
+            telemetry_api_key="telemetry-key",
         )
     )
 
@@ -79,5 +85,7 @@ def test_workload_runner_reports_client_and_backend_measurements_separately() ->
     assert {payload["temperature"] for payload in submitted_payloads} == {0.0}
     assert {payload["top_p"] for payload in submitted_payloads} == {0.8}
     assert report["client_http_latency_ms"]["provenance"] == "measured"
-    assert report["server_inference_latency_ms"]["provenance_counts"] == {"simulated": 3}
+    assert report["server_inference_latency_ms"]["provenance_counts"] == {
+        "simulated": 3
+    }
     assert report["server_inference_latency_ms"]["p50"] == 35

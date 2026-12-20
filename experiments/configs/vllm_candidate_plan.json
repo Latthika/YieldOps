@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "candidate_id": "serving-example",
+    "model_name": "example/model",
+    "quantization": "none",
+    "concurrency": 4,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 1024,
+    "enable_prefix_caching": false
+  },
+  "max_num_seqs": 8,
+  "supported_quantizations": ["none"],
+  "supports_prefix_caching": false,
+  "model_revision": "0000000000000000000000000000000000000000"
+}

@@ -1,0 +1,68 @@
+{
+  "anomaly": {
+    "rolling_mean_plus_3_sigma": {
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positives": 3
+    },
+    "rolling_median_mad": {
+      "false_negatives": 0,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "true_positives": 3
+    },
+    "synthetic_anomalies": 3
+  },
+  "config": {
+    "anomaly": {
+      "baseline_window": 24,
+      "comparison": "rolling mean + 3 sample standard deviations",
+      "injected_anomaly_indexes": [
+        60,
+        140,
+        210
+      ],
+      "mad_threshold": 3.5,
+      "records": 240
+    },
+    "forecast": {
+      "candidates": [
+        "last value",
+        "24-hour seasonal naive"
+      ],
+      "frequency": "hourly",
+      "periods": 672,
+      "seasonal_period": 24,
+      "target": "synthetic request count",
+      "test_periods": 168,
+      "train_periods": 504
+    },
+    "provenance": "synthetic",
+    "seed": 42
+  },
+  "dataset": "datasets/synthetic/workload_demand_hourly.csv",
+  "dataset_rows": 672,
+  "forecast": {
+    "last_value": {
+      "mae_requests": 16.428571428571427,
+      "rmse_requests": 19.175877703883224
+    },
+    "seasonal_naive_24": {
+      "mae_requests": 8.380952380952381,
+      "rmse_requests": 10.496598088360411
+    }
+  },
+  "limitations": [
+    "All generated demand and latency records are synthetic.",
+    "Forecast scores do not establish production usefulness.",
+    "The detector is a simple baseline evaluated on injected anomalies."
+  ],
+  "time_aware_split": {
+    "test_rows": 168,
+    "train_before_test": true,
+    "train_rows": 504
+  }
+}

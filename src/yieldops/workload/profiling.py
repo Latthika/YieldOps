@@ -9,6 +9,7 @@ from yieldops.common.schemas import (
     WorkloadGroupSummary,
     WorkloadProfile,
 )
+from yieldops.workload.patterns import classify_minute_counts
 
 
 def profile_telemetry(records: Iterable[InferenceTelemetry]) -> WorkloadProfile:
@@ -29,6 +30,7 @@ def profile_telemetry(records: Iterable[InferenceTelemetry]) -> WorkloadProfile:
         else (None, 0)
     )
     return WorkloadProfile(
+        traffic_pattern=classify_minute_counts(minute_counts),
         provenance_counts=_counts(record.provenance.value for record in sample),
         request_count=len(sample),
         successful_request_count=sum(record.success for record in sample),
@@ -36,7 +38,8 @@ def profile_telemetry(records: Iterable[InferenceTelemetry]) -> WorkloadProfile:
         input_tokens=input_tokens,
         output_tokens=output_tokens,
         requests_without_token_counts=sum(
-            record.input_tokens is None or record.output_tokens is None for record in sample
+            record.input_tokens is None or record.output_tokens is None
+            for record in sample
         ),
         traffic_span_seconds=span,
         requests_per_second=(len(sample) / span if span and span > 0 else None),
@@ -81,7 +84,9 @@ def _summarize_groups(records, key_fn) -> list[WorkloadGroupSummary]:
                 p50_latency_ms=_nearest_rank(latencies, 0.50),
                 p95_latency_ms=_nearest_rank(latencies, 0.95),
                 p99_latency_ms=_nearest_rank(latencies, 0.99),
-                output_tokens_per_second=(outputs / span if span and span > 0 else None),
+                output_tokens_per_second=(
+                    outputs / span if span and span > 0 else None
+                ),
             )
         )
     return result
@@ -107,4 +112,3 @@ def _nearest_rank(values: list[float], percentile: float) -> float | None:
         return None
     rank = max(1, int((len(values) * percentile) + 0.999999999))
     return values[rank - 1]
-
