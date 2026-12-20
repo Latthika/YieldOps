@@ -91,4 +91,4 @@ jobs:
       - name: Verify Prometheus alert rules
         run: |
           docker run --rm --network none --read-only -v "$PWD/monitoring:/work:ro" -w /work --entrypoint /bin/promtool prom/prometheus:v3.17.0 check rules yieldops-alerts.yml
-          docker run --rm --network none --read-only -v "$PWD/monitoring:/work:ro" -w /work --entrypoint /bin/promtool prom/prometheus:v3.17.0 test rules tests/yieldops-alerts.test.yml
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid -v "$PWD/monitoring:/work:ro" -w /work --entrypoint /bin/promtool prom/prometheus:v3.17.0 test rules tests/yieldops-alerts.test.yml
