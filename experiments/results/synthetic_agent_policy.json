@@ -1,0 +1,38 @@
+{
+  "case_count": 5,
+  "cases": [
+    {
+      "actual": "approved_for_future_execution",
+      "case": "approve",
+      "expected": "approved_for_future_execution",
+      "passed": true
+    },
+    {
+      "actual": "rejected",
+      "case": "reject",
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "actual": "blocked_no_feasible_candidate",
+      "case": "latency",
+      "expected": "blocked_no_feasible_candidate",
+      "passed": true
+    },
+    {
+      "actual": "blocked_no_feasible_candidate",
+      "case": "quality",
+      "expected": "blocked_no_feasible_candidate",
+      "passed": true
+    },
+    {
+      "actual": "blocked_no_feasible_candidate",
+      "case": "synthetic_quality",
+      "expected": "blocked_no_feasible_candidate",
+      "passed": true
+    }
+  ],
+  "fixture_provenance": "synthetic",
+  "note": "Evidence provenance fields are test inputs and do not describe measured benchmarks.",
+  "passed_count": 5
+}

@@ -1,0 +1,6 @@
+{"id":"extract-1","task":"structured_extraction","prompt":"Extract item and quantity as JSON from: order for 3 notebooks.","reference":{"item":"notebooks","quantity":3}}
+{"id":"extract-2","task":"structured_extraction","prompt":"Extract item and quantity as JSON from: order for 2 pencils.","reference":{"item":"pencils","quantity":2}}
+{"id":"summary-1","task":"summarization","prompt":"Summarize in one sentence: The release moved to Friday after the team found a login bug.","reference":"The team moved the release to Friday because of a login bug."}
+{"id":"summary-2","task":"summarization","prompt":"Summarize in one sentence: The library opens at nine on weekdays and closes at six.","reference":"The library is open from nine to six on weekdays."}
+{"id":"qa-1","task":"question_answering","prompt":"Answer briefly. A box has 4 red and 3 blue balls. How many balls are there?","reference":"7"}
+{"id":"qa-2","task":"question_answering","prompt":"Answer briefly. Mira leaves at 8 and arrives at 9. How many hours pass?","reference":"1"}

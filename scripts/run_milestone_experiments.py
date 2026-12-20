@@ -75,7 +75,9 @@ def evaluate_anomalies(seed: int = SEED, count: int = 240) -> dict[str, object]:
         )
         for index, value in enumerate(latencies)
     ]
-    mad_ids = {record.request_id for record in detect_high_latency(records, window_size=24)}
+    mad_ids = {
+        record.request_id for record in detect_high_latency(records, window_size=24)
+    }
     mad_predictions = [record.request_id in mad_ids for record in records]
     mean_predictions = [False] * count
     for index in range(24, count):
@@ -88,7 +90,9 @@ def evaluate_anomalies(seed: int = SEED, count: int = 240) -> dict[str, object]:
     }
 
 
-def _classification_metrics(labels: list[bool], predictions: list[bool]) -> dict[str, float | int]:
+def _classification_metrics(
+    labels: list[bool], predictions: list[bool]
+) -> dict[str, float | int]:
     tp = sum(label and prediction for label, prediction in zip(labels, predictions))
     fp = sum(not label and prediction for label, prediction in zip(labels, predictions))
     fn = sum(label and not prediction for label, prediction in zip(labels, predictions))
@@ -146,9 +150,7 @@ def run(output_root: Path = ROOT) -> dict[str, object]:
     train, test = values[:-HORIZON], values[-HORIZON:]
     forecasts = {
         "last_value": last_value_forecast(train, HORIZON),
-        "seasonal_naive_24": seasonal_naive_forecast(
-            train, period=24, horizon=HORIZON
-        ),
+        "seasonal_naive_24": seasonal_naive_forecast(train, period=24, horizon=HORIZON),
     }
     forecast_results = {
         name: {

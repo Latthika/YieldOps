@@ -1,0 +1,30 @@
+groups:
+  - name: yieldops-api
+    rules:
+      - alert: YieldOpsTargetDown
+        expr: up{job="yieldops-api"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: YieldOps metrics target is unavailable
+      - alert: YieldOpsInferenceFailures
+        expr: |
+          sum by (provenance) (rate(yieldops_inference_requests_total{outcome="failure"}[5m]))
+          /
+          sum by (provenance) (rate(yieldops_inference_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: YieldOps inference failure ratio exceeds the example threshold
+      - alert: YieldOpsMeasuredLatencyHigh
+        expr: |
+          histogram_quantile(0.95, sum by (le) (
+            rate(yieldops_inference_latency_seconds_bucket{provenance="measured"}[5m])
+          )) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Measured inference P95 exceeds the example threshold

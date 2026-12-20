@@ -64,3 +64,61 @@ A separate Uvicorn socket run was attempted but the local sandbox denied binding
 ## General limits
 
 The latency/concurrency runs establish measured local inference timing and usage. The separate quality smoke test is a measured score on synthetic labels, not representative model-quality evidence. No CUDA or GPU-utilization metrics, cost savings, infrastructure bill, or optimizer improvement has been measured. The cost module is formula-tested with hypothetical rates; no price card is presented as current provider pricing. All reports preserve measured, simulated, estimated, and synthetic distinctions.
+
+## Quality evaluation metadata
+
+New runs can specify temperature, top-p, output limit, concurrency, dataset identity and model revision. Reports record observed backend provenance and served model names. Dataset provenance and revision are operator declarations. The historical quality result remains unchanged and cannot qualify the saved concurrency sweep. Use separate output paths for new runs.
+
+## General-purpose quality evaluation
+
+Run `uv run python -m scripts.evaluate_task_quality --base-url http://127.0.0.1:8000 --model MODEL --output NEW_REPORT.json` against a configured API. The evaluator reports extraction field precision/recall/F1, summary token and LCS overlap, and normalized QA exact match/token F1. The bundled six examples are synthetic. Metrics cannot establish semantic correctness or production quality. The API contract is mock-tested; no new live model result is claimed.
+
+## Demand regression comparison
+
+`uv run python -m scripts.evaluate_demand_regression` compares a ridge autoregression against last-value and seasonal-naive baselines using a recursive 168-hour holdout. On the synthetic series, MAE was 14.449, 16.429 and 8.381 requests respectively. See `experiments/results/synthetic_demand_regression.json`. The fixed regression did not beat the seasonal baseline.
+
+## Current in-process smoke benchmark
+
+The saved `current_inprocess_smoke` report records three trials of 100 simulated requests. Client timings measure the in-process ASGI path. The benchmark prints JSON by default. Supply `--output <new-file>.json` to create JSON and a companion Markdown report without overwriting existing files.
+
+## Matched live quality and latency
+
+The local MLX study ran 216 successful requests across concurrency 1, 2 and 4. Each trial scored 5/24 correct on synthetic labels. See [study](../experiments/results/matched_quality_study.md). No quality-constrained recommendation is supported.
+
+The [matched quality analysis](../experiments/results/matched_quality_analysis.json) rejected all candidates under illustrative limits of 0.8 accuracy, 300 ms P95 and 0.02 error rate. Synthetic evidence was explicitly allowed for this diagnostic run. No configuration was changed.
+
+## Verified-response provenance run
+
+The cached Qwen 0.5B MLX model completed 24/24 requests across two trials each at concurrency 1 and 4. All 24 responses had measured backend provenance. No task passed the strict correctness rules. The comparison withheld a recommendation; no hourly rate was supplied. The dataset is synthetic and the limits are illustrative. See `experiments/results/mlx_task_provenance_verified.json` and `experiments/results/mlx_task_provenance_decision.json`.
+
+## Local requantization experiment
+
+The cached Qwen 0.5B 4-bit MLX checkpoint was dequantized and requantized to affine 2-bit with group size 64. This introduces additional quantization error and differs from quantizing original full-precision weights. The derived weights SHA-256 is `f67d942d32b9ce5683f93c1cc80fc249858ac288871b21b956ac6b648ce57a19` and config SHA-256 is `401598a8c3f83f05d4f8bbf16788b33e0e8e347c4d5313b0915378e0cde4efea`. Weights remain local and are excluded from packages.
+
+Both variants completed 12/12 requests in two trials at concurrency 1 on the same Apple M4 and six synthetic tasks. Neither passed any strict task correctness checks. Median trial P95 was 196.48 ms for 4-bit and 1271.51 ms for derived 2-bit. The second variant was tested after the first, without randomized ordering or a separate warmup. These exploratory timings include potential cold-start effects. No rate was supplied and no cost reduction is established.
+
+See [baseline](../experiments/results/mlx_quant_base.json), [derived](../experiments/results/mlx_quant_derived.json) and [decision](../experiments/results/mlx_quant_decision.json). The gate withheld selection under illustrative limits.
+
+### Warmup-controlled repeat
+
+A second study excluded one verified warmup request per variant. Each variant completed 12/12 measured requests over two trials. Median trial P95 was 178.08 ms for 4-bit and 1344.30 ms for the derived 2-bit checkpoint. Both scored 0/12 strict task successes. The comparison withheld selection for quality, latency and missing cost evidence. The study used fixed variant order and a tiny synthetic dataset, so its timing does not establish general quantization performance.
+
+The runner defaults to one warmup request. Use `--warmup-requests` to set the count, including zero for cold-start studies. Comparisons reject differing counts. See `experiments/results/mlx_warm_quant_base.json`, `mlx_warm_quant_derived.json` and `mlx_warm_quant_decision.json`.
+
+To reproduce the derived checkpoint with the optional MLX extra, point
+`python -m scripts.derive_mlx_quantization --source <local-4bit-snapshot> --destination <new-local-directory>`
+at an existing local model. The script disables Hub access, refuses existing
+destinations and prints SHA-256 hashes. The verified conversion reproduced the
+hashes above with the recorded MLX-LM version.
+
+### Interleaved concurrency trials
+
+The latest study used two rounds of concurrency 1 and 2 in seeded shuffled order within each model. Each variant completed 24/24 measured requests after one warmup, with zero strict task successes. Median trial P95 at concurrency 1/2 was 254.19/266.69 ms for 4-bit and 1556.29/1674.86 ms for derived 2-bit. The comparison withheld selection. Model variants still ran in fixed order and the dataset is tiny and synthetic.
+
+The runner defaults to interleaved trial order with seed 42. Set `--trial-order sequential` for a fixed sequence. Each trial records its execution sequence. Interleaving reduces within-model time-order bias. It does not randomize model loading or remove hardware contention. See `experiments/results/mlx_interleaved_quant_{base,derived,decision}.json`.
+
+### Paired model trials
+
+The paired runner alternates two already-running endpoints using seeded, balanced rounds. Each endpoint receives one excluded warmup. A local run completed 24/24 measured requests per variant across four rounds at concurrency 1. Both scored zero strict task successes. Median trial P95 was 216.82 ms for 4-bit and 1521.11 ms for derived 2-bit. Both model servers were resident on the same Apple M4, so memory pressure and shared hardware may affect timings. No cost rate was supplied. The decision withheld selection.
+
+See the [baseline](../experiments/results/mlx_paired_baseline.json), [candidate](../experiments/results/mlx_paired_candidate.json) and [decision](../experiments/results/mlx_paired_decision.json). Run `python -m scripts.run_paired_model_trials --help` for the required endpoint and provenance arguments. The runner does not start or change servers.

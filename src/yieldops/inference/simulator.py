@@ -14,6 +14,8 @@ from yieldops.common.schemas import (
 class SimulatedInferenceBackend:
     """Return synthetic outputs and timing values without loading a model."""
 
+    name = "simulated"
+
     def __init__(
         self,
         *,

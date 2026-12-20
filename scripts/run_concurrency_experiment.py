@@ -35,7 +35,9 @@ async def run_experiment(
 ) -> dict[str, object]:
     """Run identical seeded workloads at each concurrency limit."""
     if requests_per_trial < 1 or repetitions < 1 or not concurrency_limits:
-        raise ValueError("requests, repetitions, and concurrency limits must be positive")
+        raise ValueError(
+            "requests, repetitions, and concurrency limits must be positive"
+        )
     if any(limit < 1 for limit in concurrency_limits):
         raise ValueError("concurrency limits must be positive")
 
@@ -83,19 +85,42 @@ async def run_experiment(
                     [float(item["client_http_latency_ms"]["p95"]) for item in group]
                 ),
                 "median_ttft_p50_ms": _median(
-                    [float(item["server_inference_metrics"]["ttft_ms"]["p50"]) for item in group]
+                    [
+                        float(item["server_inference_metrics"]["ttft_ms"]["p50"])
+                        for item in group
+                    ]
                 ),
                 "median_ttft_p95_ms": _median(
-                    [float(item["server_inference_metrics"]["ttft_ms"]["p95"]) for item in group]
+                    [
+                        float(item["server_inference_metrics"]["ttft_ms"]["p95"])
+                        for item in group
+                    ]
                 ),
                 "median_tpot_p50_ms": _median(
-                    [float(item["server_inference_metrics"]["tpot_ms"]["p50"]) for item in group]
+                    [
+                        float(item["server_inference_metrics"]["tpot_ms"]["p50"])
+                        for item in group
+                    ]
                 ),
                 "median_end_to_end_p50_ms": _median(
-                    [float(item["server_inference_metrics"]["end_to_end_latency_ms"]["p50"]) for item in group]
+                    [
+                        float(
+                            item["server_inference_metrics"]["end_to_end_latency_ms"][
+                                "p50"
+                            ]
+                        )
+                        for item in group
+                    ]
                 ),
                 "median_end_to_end_p95_ms": _median(
-                    [float(item["server_inference_metrics"]["end_to_end_latency_ms"]["p95"]) for item in group]
+                    [
+                        float(
+                            item["server_inference_metrics"]["end_to_end_latency_ms"][
+                                "p95"
+                            ]
+                        )
+                        for item in group
+                    ]
                 ),
                 "successful_requests": sum(
                     int(item["successful_http_requests"]) for item in group

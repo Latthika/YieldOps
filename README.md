@@ -1,80 +1,72 @@
 # YieldOps
 
-YieldOps is an early-stage inference operations prototype for studying backend boundaries, request telemetry, workload profiling, transparent token-cost estimates, and simple forecasting/anomaly baselines.
+YieldOps is a local AI inference operations prototype. It compares serving configurations against latency, reliability, quality and cost constraints, and records a human decision before any future action. It helps explain why a faster configuration may still be unsuitable.
 
-## Current implementation
+## Architecture
 
-- FastAPI request API with a deterministic simulator as the default backend.
-- Typed inference backend interface and optional OpenAI-compatible streaming adapter. The adapter is mock-tested and verified against a local MLX-LM model; model weights stay in a local ignored cache and are not included here.
-- Prompt-free request telemetry with separate timing and token-count provenance.
-- In-memory summary, per-minute/model/workload profile, anomaly, and user-rate-card cost-estimate endpoints.
-- Standard-library Prometheus text endpoint at `/metrics`.
-- Synthetic workload runner and reproducible synthetic forecasting/anomaly experiments.
-- Aggregate-only fixed-label model-quality smoke test; current small-model score is poor and the synthetic set is not a representative benchmark.
-- 28 automated unit and integration tests covering the simulator, adapter boundary, telemetry, forecasting/anomaly analysis, and classification-quality metrics.
-
-This is an early prototype, not a production monitoring service. A small local model has been exercised on synthetic prompts; representative model-quality validation, GPU utilization, cloud costs, Grafana, OpenTelemetry, agents, optimizer, and deployment remain unimplemented. The concurrency experiment demonstrates a measured throughput/latency tradeoff, not production capacity. The test and experiment evidence is explicitly labeled in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
-
-## Run locally
-
-The project targets Python 3.12. Start with the isolated workspace environment:
-
-```bash
-uv sync --python 3.12 --group dev
-PYTHONPATH=src uv run --frozen uvicorn yieldops.api.main:app --reload
+```mermaid
+flowchart LR
+  C[Client] --> A[FastAPI and role checks]
+  A --> B[Simulator or streaming adapter]
+  B --> T[Provenance-labeled telemetry]
+  T --> S[Memory / SQLite / PostgreSQL]
+  S --> W[Workload and cost analysis]
+  W --> G[LangGraph policy review]
+  E[Candidate and benchmark evidence] --> G
+  G --> H[Human decision record]
+  T --> O[Prometheus / optional tracing]
 ```
 
-Try simulated inference and the telemetry endpoints at `http://127.0.0.1:8000/docs`. Metrics are exposed at `/metrics`.
+## Implemented capabilities
 
-Run the synthetic HTTP workload in another terminal:
+- FastAPI inference with a deterministic simulator and optional OpenAI-compatible streaming adapter.
+- Prompt-free latency, token and workload telemetry with explicit provenance. SQLite and PostgreSQL persistence, backup and recovery.
+- Cost allocation from supplied rates, synthetic forecasting and anomaly baselines, constrained candidate evaluation and routing studies.
+- LangGraph review with durable checkpoints and role-scoped approval. Approval records intent and cannot execute infrastructure changes.
+- Prometheus metrics, optional OpenTelemetry tracing, dashboards, container and Kubernetes templates. Runtime deployment acceptance remains open.
 
-```bash
-PYTHONPATH=src uv run --frozen python scripts/run_synthetic_workload.py \
-  --base-url http://127.0.0.1:8000 --requests 100 --concurrency 4 \
-  --pattern mixed --seed 42
-```
+## Local setup
 
-Patterns are `mixed`, `classification`, and `bursty`. Client HTTP round-trip measurements and backend telemetry are reported separately.
-
-Run tests and offline synthetic experiments:
+Install Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root run
 
 ```bash
-./.venv/bin/python -m pytest -q
-PYTHONPATH=src ./.venv/bin/python scripts/run_inprocess_benchmark.py --requests 100 --repetitions 3
-PYTHONPATH=src ./.venv/bin/python scripts/run_milestone_experiments.py
+uv sync --locked --all-groups --extra agents --extra tracing --extra postgres --extra shared-agents
+uv run --locked --extra agents uvicorn yieldops.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-## Optional compatible model server
+Open http://127.0.0.1:8000/docs for the API. The default backend simulates timings. Stop the server with Ctrl+C.
 
-A server must implement the OpenAI-compatible streaming chat completion endpoint expected by this adapter. Configure the API in its environment, then start it. Never commit an API key.
+## Portfolio demonstration
 
 ```bash
-export YIELDOPS_INFERENCE_BACKEND=openai_compatible
-export YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8001/v1
-export YIELDOPS_INFERENCE_API_KEY=   # only if required
-PYTHONPATH=src uv run --frozen uvicorn yieldops.api.main:app --reload
+uv run --locked --extra agents python -m scripts.run_release_demo
+uv run --locked --extra agents --extra tracing python -m scripts.run_portfolio_demo
 ```
 
-On the Apple Silicon development host, MLX-LM provides an OpenAI-compatible local server. Start the optional locally installed runtime in one terminal:
+The first command starts a temporary loopback API, sends an inference request, reports latency and token telemetry, profiles the workload and estimates cost from example rates. It shows a blocked assessment, then explicitly opts into a synthetic policy fixture to show a recommendation and human rejection. Candidate evidence labels in this fixture are test inputs. No real model measurements or infrastructure changes occur. The second command reviews saved benchmarks and exercises recovery. Both stop their temporary services.
+
+## Benchmark evidence
+
+A historical local Apple M4 MLX-LM study completed 270 synthetic requests. Median trial throughput increased from 4.665 to 11.160 requests/s between concurrency 1 and 4, while median trial client P95 increased from 311.89 to 551.81 ms. A saved agent smoke run completed 8 requests with 2 correct and blocked approval. These results do not establish production capacity or savings. Both successful and unsuccessful reports and configurations are retained in [experiments](experiments/).
+
+## Testing and reliability
 
 ```bash
-HF_HOME="$PWD/.cache/huggingface" mlx_lm.server \
-  --model mlx-community/Qwen2.5-0.5B-Instruct-4bit \
-  --host 127.0.0.1 --port 8080
+uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents pytest -q
+uv run --locked ruff check src tests scripts
+uv run --locked ruff format --check src tests scripts
 ```
 
-Set `YIELDOPS_INFERENCE_BASE_URL=http://127.0.0.1:8080/v1` in the YieldOps API terminal. Then run the workload with `--model-name mlx-community/Qwen2.5-0.5B-Instruct-4bit --max-output-tokens 32`. Real local execution is recorded in [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md); weights are excluded from this repository. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md).
+PostgreSQL integration tests require a disposable database DSN in `YIELDOPS_TEST_POSTGRES_DSN`; otherwise those tests skip. Local tests cover API contracts, policy gates, checkpoint recovery and storage. See [acceptance review](docs/FINAL_ACCEPTANCE_REVIEW.md) for scope.
 
-The optional MLX runtime and small model checkpoint are present only in the local workspace environment/cache. See [`docs/MODELS_AND_ML.md`](docs/MODELS_AND_ML.md) for scope and limitations.
+## Security
 
-## Learn the implementation
+The development default can allow anonymous access. Bind locally. Configure named bearer principals and roles for protected routes, use TLS and managed identity for deployment, and protect checkpoint databases and mounted secrets. See [security guidance](docs/SECURITY.md).
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Inference and telemetry](docs/INFERENCE_AND_TELEMETRY.md)
-- [Data provenance](docs/DATASETS_AND_DATA_PROVENANCE.md)
-- [Experiment results](docs/EXPERIMENTS.md)
-- [Cost and workload evaluation](docs/OPTIMIZATION_AND_EVALUATION.md)
+## Limitations and roadmap
 
-To reproduce the small local model quality smoke test, start the compatible server and API as above, then run `PYTHONPATH=src .venv/bin/python scripts/evaluate_model_quality.py`. The recorded Qwen 0.5B score is poor (4/24 correct on a small synthetic set); see [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md). This test is a caution against equating successful requests with good answers.
+Synthetic datasets and hypothetical rates are not representative production evidence. Docker, Kubernetes and NVIDIA runtime acceptance remain unverified. Real billing, managed identity and production operations require separate validation. Future milestones include runtime validation, provider integration, representative evaluation, GPU benchmarking and an authorized deployment.
 
-Internal learning materials are maintained separately and are not part of the public repository.
+## Technical references
+
+[Architecture](docs/ARCHITECTURE.md) · [Agent design](docs/AGENT_DESIGN.md) · [Data provenance](docs/DATASETS_AND_DATA_PROVENANCE.md) · [Models](docs/MODELS_AND_ML.md) · [Experiments](docs/EXPERIMENTS.md) · [Runbook](docs/RUNBOOK.md) · [Résumé evidence](docs/RESUME_EVIDENCE.md)

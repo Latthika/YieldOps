@@ -18,8 +18,8 @@ Percentiles use nearest rank: sort `n` values and select one-based rank `ceil(p*
 
 ## Prometheus endpoint
 
-`GET /metrics` emits Prometheus text exposition with request counters and a cumulative latency histogram (`_bucket`, `_sum`, `_count`). It uses only the standard library and supports local scraping; no Prometheus server, alert rules, Grafana dashboards, or multi-process aggregation are configured. Validate the endpoint against a deployed Prometheus server before treating it as production observability.
+`GET /metrics` emits Prometheus text exposition with request counters and a cumulative latency histogram (`_bucket`, `_sum`, `_count`). It uses only the standard library and supports local scraping; optional Prometheus and Grafana configurations are included. Native local scrape and dashboard queries passed. The API counters remain process-local.
 
 ## Never infer
 
-No GPU utilization, VRAM, power, temperature, KV-cache, cloud bill, or infrastructure allocation is collected. The simulator's fixed latency formulas are not elapsed inference times. Estimated token charges are not invoices or cost savings.
+Optional DCGM and vLLM readers ingest supplied GPU and cache metrics. Their fixtures do not establish live hardware measurements. No cloud bill is collected. The simulator's fixed latency formulas are not elapsed inference times. Estimated token charges are not invoices or cost savings.

@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "accuracy": 0.20833333333333334,
+      "concurrency": 1,
+      "error_rate": 0.0,
+      "median_client_p95_ms": 203.64695899843355,
+      "median_requests_per_second": 16.195970334056376,
+      "rejection_reasons": [
+        "accuracy below minimum"
+      ]
+    },
+    {
+      "accuracy": 0.20833333333333334,
+      "concurrency": 2,
+      "error_rate": 0.0,
+      "median_client_p95_ms": 261.2781659991015,
+      "median_requests_per_second": 17.402712784473763,
+      "rejection_reasons": [
+        "accuracy below minimum"
+      ]
+    },
+    {
+      "accuracy": 0.20833333333333334,
+      "concurrency": 4,
+      "error_rate": 0.0,
+      "median_client_p95_ms": 285.598292000941,
+      "median_requests_per_second": 24.577663170804847,
+      "rejection_reasons": [
+        "accuracy below minimum"
+      ]
+    }
+  ],
+  "constraints": {
+    "allow_synthetic": true,
+    "max_client_p95_ms": 300.0,
+    "max_error_rate": 0.02,
+    "min_accuracy": 0.8
+  },
+  "dataset_provenance": "synthetic",
+  "execution_performed": false,
+  "limits": "Report provenance and representativeness are operator declarations. No cost or GPU evidence is inferred.",
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "selected_candidate": null
+}

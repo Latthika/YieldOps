@@ -1,0 +1,171 @@
+{
+  "correctness_rules": {
+    "question_answering": "normalized exact match",
+    "structured_extraction": "exact fields",
+    "summarization_min_lcs_f1": 0.7
+  },
+  "cost_assumptions": {
+    "hourly_usd": null,
+    "method": "elapsed wall time times supplied hourly rate; excludes idle time outside trial",
+    "provenance": "estimated"
+  },
+  "dataset_provenance": "synthetic",
+  "dataset_sha256": "d1eee65b93d1e3a65c0498596d12698737f301d19c64c79cf4a01c9d0b039bcc",
+  "generation_settings": {
+    "max_output_tokens": 128,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "limits": "Fixed trial order and reference overlap are exploratory. No production recommendation.",
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "prompt_format": "task_instructions",
+  "results": [
+    {
+      "concurrency": 1,
+      "median_client_p95_ms": 159.99166700203205,
+      "median_requests_per_second": 9.701114059978812,
+      "trials": [
+        {
+          "client_p95_ms": 166.04320799888228,
+          "concurrency": 1,
+          "correct_tasks": 0,
+          "elapsed_seconds": 0.6184856669970031,
+          "estimated_cost_per_correct_task_usd": null,
+          "repetition": 1,
+          "requests": 6,
+          "requests_per_second": 9.701114059978812,
+          "successful_requests": 6,
+          "tasks": {
+            "question_answering": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_match": 0.0,
+                "token_f1": 0.39285714285714285
+              }
+            },
+            "structured_extraction": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_fields": 0.0,
+                "fence_tolerant_exact_fields": 0.0,
+                "fence_tolerant_field_f1": 0.5,
+                "field_f1": 0.0,
+                "field_precision": 0.0,
+                "field_recall": 0.0,
+                "json_object_valid": 0.0,
+                "reference_shape_valid": 0.0
+              }
+            },
+            "summarization": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "lcs_f1": 0.5180952380952382,
+                "token_f1": 0.6457142857142857
+              }
+            }
+          }
+        },
+        {
+          "client_p95_ms": 119.083583002066,
+          "concurrency": 1,
+          "correct_tasks": 0,
+          "elapsed_seconds": 0.49452279199977056,
+          "estimated_cost_per_correct_task_usd": null,
+          "repetition": 2,
+          "requests": 6,
+          "requests_per_second": 12.132908931733896,
+          "successful_requests": 6,
+          "tasks": {
+            "question_answering": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_match": 0.0,
+                "token_f1": 0.39285714285714285
+              }
+            },
+            "structured_extraction": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_fields": 0.0,
+                "fence_tolerant_exact_fields": 0.0,
+                "fence_tolerant_field_f1": 0.5,
+                "field_f1": 0.0,
+                "field_precision": 0.0,
+                "field_recall": 0.0,
+                "json_object_valid": 0.0,
+                "reference_shape_valid": 0.0
+              }
+            },
+            "summarization": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "lcs_f1": 0.5180952380952382,
+                "token_f1": 0.6457142857142857
+              }
+            }
+          }
+        },
+        {
+          "client_p95_ms": 159.99166700203205,
+          "concurrency": 1,
+          "correct_tasks": 0,
+          "elapsed_seconds": 0.7729830409989518,
+          "estimated_cost_per_correct_task_usd": null,
+          "repetition": 3,
+          "requests": 6,
+          "requests_per_second": 7.762136659875487,
+          "successful_requests": 6,
+          "tasks": {
+            "question_answering": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_match": 0.0,
+                "token_f1": 0.39285714285714285
+              }
+            },
+            "structured_extraction": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "exact_fields": 0.0,
+                "fence_tolerant_exact_fields": 0.0,
+                "fence_tolerant_field_f1": 0.5,
+                "field_f1": 0.0,
+                "field_precision": 0.0,
+                "field_recall": 0.0,
+                "json_object_valid": 0.0,
+                "reference_shape_valid": 0.0
+              }
+            },
+            "summarization": {
+              "correct": 0,
+              "count": 2,
+              "failed": 0,
+              "mean_metrics_on_success": {
+                "lcs_f1": 0.5180952380952382,
+                "token_f1": 0.6457142857142857
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "timing_scope": "client request time after semaphore acquisition; throughput includes all attempts"
+}

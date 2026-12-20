@@ -5,16 +5,16 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import platform
 import time
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 from yieldops.api import main as api
+from yieldops.inference.simulator import SimulatedInferenceBackend
 from yieldops.telemetry.prometheus import PrometheusMetrics
 from yieldops.telemetry.store import InMemoryTelemetryStore
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def _percentile(values: list[float], percentile: float) -> float | None:
@@ -27,6 +27,19 @@ def _percentile(values: list[float], percentile: float) -> float | None:
 def run(*, requests: int, repetitions: int) -> dict[str, object]:
     if requests < 1 or repetitions < 1:
         raise ValueError("requests and repetitions must be positive")
+    previous_store = api.telemetry_store
+    previous_metrics = api.prometheus_metrics
+    previous_backend = api.inference_backend
+    try:
+        api.inference_backend = SimulatedInferenceBackend()
+        return _run_trials(requests=requests, repetitions=repetitions)
+    finally:
+        api.telemetry_store = previous_store
+        api.prometheus_metrics = previous_metrics
+        api.inference_backend = previous_backend
+
+
+def _run_trials(*, requests: int, repetitions: int) -> dict[str, object]:
     trials = []
     for repetition in range(repetitions):
         api.telemetry_store = InMemoryTelemetryStore()
@@ -86,8 +99,11 @@ def run(*, requests: int, repetitions: int) -> dict[str, object]:
 
     result = {
         "benchmark": "FastAPI TestClient in-process request-path smoke benchmark",
-        "host": "Apple M4, 16 GB RAM, macOS 15.6.1, Python 3.12.16",
-        "configuration": {"requests_per_repetition": requests, "repetitions": repetitions},
+        "host": f"{platform.system()} {platform.release()}, {platform.machine()}, Python {platform.python_version()}",
+        "configuration": {
+            "requests_per_repetition": requests,
+            "repetitions": repetitions,
+        },
         "limitations": [
             "No socket or network path is included; TestClient invokes the ASGI app in-process.",
             "Inference output and backend latency remain deterministic simulation.",
@@ -95,16 +111,6 @@ def run(*, requests: int, repetitions: int) -> dict[str, object]:
         ],
         "trials": trials,
     }
-    config_path = ROOT / "experiments" / "configs" / "milestone_2_inprocess.json"
-    result_path = ROOT / "experiments" / "results" / "milestone_2_inprocess_benchmark.json"
-    report_path = ROOT / "experiments" / "results" / "milestone_2_inprocess_benchmark.md"
-    config_path.parent.mkdir(parents=True, exist_ok=True)
-    result_path.parent.mkdir(parents=True, exist_ok=True)
-    config_path.write_text(
-        json.dumps(result["configuration"], indent=2, sort_keys=True) + "\n"
-    )
-    result_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    _write_report(report_path, result)
     return result
 
 
@@ -133,15 +139,30 @@ def _write_report(path: Path, result: dict[str, object]) -> None:
     lines += ["", "## Limits", ""]
     lines.extend(f"- {limit}" for limit in result["limitations"])
     lines.append("")
-    path.write_text("\n".join(lines))
+    with path.open("x") as output:
+        output.write("\n".join(lines))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--requests", type=int, default=100)
     parser.add_argument("--repetitions", type=int, default=3)
+    parser.add_argument("--output", type=Path, help="New JSON report path")
     args = parser.parse_args()
-    print(json.dumps(run(requests=args.requests, repetitions=args.repetitions), indent=2))
+    if args.output and (
+        args.output.exists() or args.output.with_suffix(".md").exists()
+    ):
+        parser.error("output or companion Markdown report already exists")
+    if args.output and args.output.suffix != ".json":
+        parser.error("output must have a .json suffix")
+    result = run(requests=args.requests, repetitions=args.repetitions)
+    serialized = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        with args.output.open("x") as output:
+            output.write(serialized)
+        _write_report(args.output.with_suffix(".md"), result)
+    else:
+        print(serialized, end="")
 
 
 if __name__ == "__main__":

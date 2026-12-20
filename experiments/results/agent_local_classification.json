@@ -1,0 +1,65 @@
+{
+  "dataset": "bundled classification smoke examples v1",
+  "dataset_provenance": "synthetic",
+  "environment": "Apple M4, local MLX-LM 0.32.2, loopback",
+  "execution_performed": false,
+  "failed_requests": 0,
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "p95_latency_ms": 83.36720799707109,
+  "performance_provenance": "measured",
+  "quality": {
+    "accuracy": 0.25,
+    "confusion_matrix": {
+      "account_access": {
+        "account_access": 0,
+        "billing": 0,
+        "general": 2,
+        "invalid": 0,
+        "technical_support": 0
+      },
+      "billing": {
+        "account_access": 0,
+        "billing": 0,
+        "general": 0,
+        "invalid": 0,
+        "technical_support": 2
+      },
+      "general": {
+        "account_access": 0,
+        "billing": 0,
+        "general": 2,
+        "invalid": 0,
+        "technical_support": 0
+      },
+      "technical_support": {
+        "account_access": 2,
+        "billing": 0,
+        "general": 0,
+        "invalid": 0,
+        "technical_support": 0
+      }
+    },
+    "correct_count": 2,
+    "invalid_prediction_count": 0,
+    "labels": [
+      "account_access",
+      "billing",
+      "general",
+      "technical_support"
+    ],
+    "macro_f1": 0.16666666666666666,
+    "per_class_accuracy": {
+      "account_access": 0.0,
+      "billing": 0.0,
+      "general": 1.0,
+      "technical_support": 0.0
+    },
+    "sample_count": 8
+  },
+  "request_count": 8,
+  "requests_per_second": 23.9282422164043,
+  "status": "completed",
+  "successful_requests": 8,
+  "usable_for_production_recommendation": false
+}

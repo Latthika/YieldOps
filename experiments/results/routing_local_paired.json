@@ -1,0 +1,457 @@
+{
+  "cheap_model": "default_model",
+  "difficulty_threshold": 0.35,
+  "max_cost_per_correct_task_usd": null,
+  "max_p95_latency_ms": 2000.0,
+  "min_accuracy": 0.8,
+  "min_cost_reduction_vs_strong": null,
+  "provenance": "measured",
+  "rate_card": {
+    "pricing_source": "hypothetical token rates for demonstration",
+    "rates_by_model": {
+      "default_model": {
+        "input_usd_per_1k_tokens": 0.001,
+        "output_usd_per_1k_tokens": 0.002
+      },
+      "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+        "input_usd_per_1k_tokens": 0.002,
+        "output_usd_per_1k_tokens": 0.004
+      }
+    }
+  },
+  "strong_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "tasks": [
+    {
+      "difficulty": 0.375,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 74,
+          "latency_ms": 477.3599159962032,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 74,
+          "latency_ms": 676.1203749993001,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "bill-001"
+    },
+    {
+      "difficulty": 0.25,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 75.6940420033061,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 62.947749996965285,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "bill-002"
+    },
+    {
+      "difficulty": 0.375,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 73,
+          "latency_ms": 80.77425000374205,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 73,
+          "latency_ms": 41.22504199767718,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "bill-003"
+    },
+    {
+      "difficulty": 0.325,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 71,
+          "latency_ms": 81.36137499968754,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 71,
+          "latency_ms": 39.45999999996275,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "bill-004"
+    },
+    {
+      "difficulty": 0.3,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 84.76350000273669,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 45.35374999977648,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "bill-005"
+    },
+    {
+      "difficulty": 0.25,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 94.92291700007627,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 45.19391599751543,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "bill-006"
+    },
+    {
+      "difficulty": 0.3,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 108.11987499619136,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 48.99587499676272,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "tech-001"
+    },
+    {
+      "difficulty": 0.325,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 71,
+          "latency_ms": 110.55491700244602,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 71,
+          "latency_ms": 50.01920799986692,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "tech-002"
+    },
+    {
+      "difficulty": 0.225,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 96.42033399723005,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 40.1982500043232,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "tech-003"
+    },
+    {
+      "difficulty": 0.25,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 99.22041599929798,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 47.79462499573128,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "tech-004"
+    },
+    {
+      "difficulty": 0.275,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 103.25812500377651,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 44.051582997781225,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "tech-005"
+    },
+    {
+      "difficulty": 0.225,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 121.45125000097323,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 56.12454199581407,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "tech-006"
+    },
+    {
+      "difficulty": 0.3,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 128.2670410000719,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": true,
+          "input_tokens": 70,
+          "latency_ms": 59.646916000929195,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "access-001"
+    },
+    {
+      "difficulty": 0.225,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 125.6557079977938,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 50.512041998445056,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "access-002"
+    },
+    {
+      "difficulty": 0.25,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 126.03674999991199,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": true,
+          "input_tokens": 69,
+          "latency_ms": 54.991167002299335,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "access-003"
+    },
+    {
+      "difficulty": 0.3,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 70,
+          "latency_ms": 111.03104199719382,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": true,
+          "input_tokens": 70,
+          "latency_ms": 53.50375000125496,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "access-004"
+    },
+    {
+      "difficulty": 0.35,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 73,
+          "latency_ms": 130.75020899850642,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 73,
+          "latency_ms": 56.917125002655666,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "access-005"
+    },
+    {
+      "difficulty": 0.25,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 97.4514170011389,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 68,
+          "latency_ms": 113.88595799508039,
+          "output_tokens": 12
+        }
+      },
+      "task_id": "access-006"
+    },
+    {
+      "difficulty": 0.225,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 100.42979100398952,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 47.66995799582219,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "general-001"
+    },
+    {
+      "difficulty": 0.175,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 66,
+          "latency_ms": 144.7291660006158,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 66,
+          "latency_ms": 107.86737499438459,
+          "output_tokens": 9
+        }
+      },
+      "task_id": "general-002"
+    },
+    {
+      "difficulty": 0.2,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 140.30908400309272,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 67,
+          "latency_ms": 70.06654200085904,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "general-003"
+    },
+    {
+      "difficulty": 0.175,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 65,
+          "latency_ms": 223.99666599812917,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 65,
+          "latency_ms": 146.39962500223191,
+          "output_tokens": 3
+        }
+      },
+      "task_id": "general-004"
+    },
+    {
+      "difficulty": 0.2,
+      "outcomes": {
+        "default_model": {
+          "correct": true,
+          "input_tokens": 66,
+          "latency_ms": 150.62370899977395,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": false,
+          "input_tokens": 66,
+          "latency_ms": 118.80899999960093,
+          "output_tokens": 12
+        }
+      },
+      "task_id": "general-005"
+    },
+    {
+      "difficulty": 0.275,
+      "outcomes": {
+        "default_model": {
+          "correct": false,
+          "input_tokens": 69,
+          "latency_ms": 106.83616599999368,
+          "output_tokens": 12
+        },
+        "mlx-community/Qwen2.5-0.5B-Instruct-4bit": {
+          "correct": true,
+          "input_tokens": 69,
+          "latency_ms": 41.627208003774285,
+          "output_tokens": 2
+        }
+      },
+      "task_id": "general-006"
+    }
+  ]
+}

@@ -41,7 +41,9 @@ def _record(
         ttft_ms=latency / 2,
         tpot_ms=latency / 2,
         end_to_end_latency_ms=latency,
-        output_tokens_per_second=(output_tokens * 1_000 / latency if output_tokens else None),
+        output_tokens_per_second=(
+            output_tokens * 1_000 / latency if output_tokens else None
+        ),
         success=success,
         provenance=MetricProvenance.MEASURED,
     )
@@ -50,7 +52,13 @@ def _record(
 def test_profile_groups_requests_and_preserves_missing_counts() -> None:
     records = [
         _record(0, 10),
-        _record(2, 30, category=TaskCategory.SUMMARIZATION, input_tokens=None, output_tokens=None),
+        _record(
+            2,
+            30,
+            category=TaskCategory.SUMMARIZATION,
+            input_tokens=None,
+            output_tokens=None,
+        ),
     ]
 
     profile = profile_telemetry(records)
@@ -91,6 +99,25 @@ def test_cost_estimate_uses_explicit_rate_card_and_marks_unpriced_records() -> N
     assert estimate.provenance == MetricProvenance.ESTIMATED
 
 
+def test_cost_per_success_includes_failed_request_spend() -> None:
+    records = [_record(0, 10), _record(60, 10, success=False)]
+    card = CostRateCard(
+        rates_by_model={
+            "test-model": ModelTokenRates(
+                input_usd_per_1k_tokens=1, output_usd_per_1k_tokens=2
+            )
+        },
+        pricing_source="illustrative test rate",
+    )
+    estimate = estimate_token_cost(records, card)
+    assert estimate.priced_successful_request_count == 1
+    assert estimate.estimated_cost_per_successful_request_usd == 0.4
+    assert estimate.pricing_source == "illustrative test rate"
+    assert estimate.measurement_start_utc == records[0].timestamp_utc
+    assert estimate.measurement_end_utc == records[1].timestamp_utc
+    assert estimate.priced_token_provenance_counts == {"measured": 2}
+
+
 def test_mad_detector_flags_high_latency_using_only_prior_records() -> None:
     records = [_record(index, 50) for index in range(24)]
     records.append(_record(24, 100))
@@ -100,4 +127,3 @@ def test_mad_detector_flags_high_latency_using_only_prior_records() -> None:
     assert len(findings) == 1
     assert findings[0].observed_latency_ms == 100
     assert findings[0].baseline_median_ms == 50
-

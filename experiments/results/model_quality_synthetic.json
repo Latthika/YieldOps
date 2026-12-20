@@ -1,0 +1,68 @@
+{
+  "dataset": "datasets/synthetic/classification_quality_eval.jsonl",
+  "dataset_provenance": "synthetic; manually authored labels; not representative user traffic",
+  "experiment": "synthetic fixed-label model-quality evaluation",
+  "limits": [
+    "Small synthetic dataset; accuracy is not a real-world quality estimate.",
+    "A single deterministic decoding configuration; no human review or safety evaluation.",
+    "Exact-label parsing treats explanations with multiple labels as invalid."
+  ],
+  "metrics": {
+    "accuracy": 0.16666666666666666,
+    "confusion_matrix": {
+      "account_access": {
+        "account_access": 3,
+        "billing": 0,
+        "general": 2,
+        "invalid": 1,
+        "technical_support": 0
+      },
+      "billing": {
+        "account_access": 2,
+        "billing": 0,
+        "general": 4,
+        "invalid": 0,
+        "technical_support": 0
+      },
+      "general": {
+        "account_access": 4,
+        "billing": 0,
+        "general": 1,
+        "invalid": 1,
+        "technical_support": 0
+      },
+      "technical_support": {
+        "account_access": 1,
+        "billing": 0,
+        "general": 5,
+        "invalid": 0,
+        "technical_support": 0
+      }
+    },
+    "correct_count": 4,
+    "invalid_prediction_count": 2,
+    "labels": [
+      "account_access",
+      "billing",
+      "general",
+      "technical_support"
+    ],
+    "macro_f1": 0.12152777777777778,
+    "per_class_accuracy": {
+      "account_access": 0.5,
+      "billing": 0.0,
+      "general": 0.16666666666666666,
+      "technical_support": 0.0
+    },
+    "sample_count": 24
+  },
+  "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "privacy": "Prompts and model outputs are not written to experiment reports.",
+  "request_failure_count": 0,
+  "request_parameters": {
+    "concurrency": 1,
+    "max_output_tokens": 12,
+    "temperature": 0.0,
+    "top_p": 1.0
+  }
+}

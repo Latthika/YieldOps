@@ -34,7 +34,9 @@ class PrometheusMetrics:
         """Render the Prometheus 0.0.4 text format, including histogram buckets."""
         with self._lock:
             requests = dict(self._requests)
-            latency_buckets = {key: tuple(values) for key, values in self._latency_buckets.items()}
+            latency_buckets = {
+                key: tuple(values) for key, values in self._latency_buckets.items()
+            }
             latency_sums = dict(self._latency_sums)
             latency_counts = dict(self._latency_counts)
 
@@ -67,4 +69,3 @@ class PrometheusMetrics:
                 f'yieldops_inference_latency_seconds_count{{provenance="{provenance}"}} {latency_counts[provenance]}'
             )
         return "\n".join(lines) + "\n"
-

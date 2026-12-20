@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import os
 import random
 import time
 from collections import Counter
@@ -12,7 +13,10 @@ from collections.abc import Iterable
 import httpx
 
 PROMPTS = (
-    ("structured_extraction", "Extract the product and quantity from this synthetic order."),
+    (
+        "structured_extraction",
+        "Extract the product and quantity from this synthetic order.",
+    ),
     ("classification", "Classify this synthetic support message by topic."),
     ("summarization", "Summarize this short synthetic project update."),
     ("question_answering", "Answer a question about this synthetic example."),
@@ -41,6 +45,8 @@ async def run_workload(
     temperature: float = 0.2,
     top_p: float = 1.0,
     transport: httpx.AsyncBaseTransport | None = None,
+    api_key: str | None = None,
+    telemetry_api_key: str | None = None,
 ) -> dict[str, object]:
     """Run controlled synthetic traffic and separate client from backend timing."""
     if request_count < 1 or concurrency < 1 or max_output_tokens < 1:
@@ -70,9 +76,26 @@ async def run_workload(
     transport_errors = 0
     started_run = time.perf_counter()
 
+    credential = (
+        api_key
+        if api_key is not None
+        else os.environ.get("YIELDOPS_CLIENT_API_KEY", "")
+    )
+    headers = {"Authorization": f"Bearer {credential}"} if credential else {}
+    telemetry_credential = (
+        telemetry_api_key
+        if telemetry_api_key is not None
+        else os.environ.get("YIELDOPS_CLIENT_TELEMETRY_KEY", credential)
+    )
+    telemetry_headers = (
+        {"Authorization": f"Bearer {telemetry_credential}"}
+        if telemetry_credential
+        else {}
+    )
     async with httpx.AsyncClient(
         base_url=base_url, timeout=30.0, transport=transport
     ) as client:
+
         async def send_one(index: int) -> None:
             nonlocal transport_errors
             if pattern == "classification":
@@ -93,14 +116,18 @@ async def run_workload(
             async with semaphore:
                 started = time.perf_counter()
                 try:
-                    response = await client.post("/v1/inference", json=payload)
+                    response = await client.post(
+                        "/v1/inference", json=payload, headers=headers
+                    )
                     client_latencies.append((time.perf_counter() - started) * 1_000)
                     status_counts[str(response.status_code)] += 1
                     if response.status_code == 200:
                         telemetry = response.json().get("telemetry", {})
                         if isinstance(telemetry, dict):
                             server_telemetry.append(telemetry)
-                            task_categories[str(telemetry.get("task_category", "unknown"))] += 1
+                            task_categories[
+                                str(telemetry.get("task_category", "unknown"))
+                            ] += 1
                             latency = telemetry.get("end_to_end_latency_ms")
                             if isinstance(latency, (int, float)):
                                 server_latencies.append(float(latency))
@@ -112,7 +139,9 @@ async def run_workload(
                     transport_errors += 1
 
         await asyncio.gather(*(send_one(index) for index in range(request_count)))
-        summary_response = await client.get("/v1/telemetry/summary")
+        summary_response = await client.get(
+            "/v1/telemetry/summary", headers=telemetry_headers
+        )
         summary_response.raise_for_status()
         summary = summary_response.json()
 
@@ -134,7 +163,9 @@ async def run_workload(
         "task_category_counts": dict(sorted(task_categories.items())),
         "http_status_counts": dict(sorted(status_counts.items())),
         "transport_errors": transport_errors,
-        "requests_per_second": success_count / elapsed_seconds if elapsed_seconds else None,
+        "requests_per_second": success_count / elapsed_seconds
+        if elapsed_seconds
+        else None,
         "client_http_latency_ms": {
             "provenance": "measured",
             "p50": nearest_rank(client_latencies, 0.50),

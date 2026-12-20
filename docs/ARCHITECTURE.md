@@ -6,18 +6,25 @@
 flowchart LR
     W[Workload CLI] -->|HTTP JSON| API[FastAPI]
     API --> CONTRACT[Pydantic contracts]
+    API --> LOGS[Structured request event and X-Request-ID]
+    API --> LIMIT[Optional fixed-window limiter]
     API -->|asyncio.to_thread| PORT[InferenceBackend protocol]
     PORT --> SIM[Deterministic simulator]
     PORT -. optional endpoint .-> OA[OpenAI-compatible streaming server]
     SIM --> TEL[Prompt-free request telemetry]
     OA --> TEL
-    TEL --> STORE[Bounded in-memory store]
+    TEL --> STORE[Memory / SQLite / PostgreSQL]
     TEL --> METRICS[Prometheus text exporter]
     STORE --> SUMMARY[Summary / profile / anomaly / cost routes]
     STORE -. synthetic experiment .-> FORECAST[Forecast baselines]
+    STORE --> GRAPH[Five-role LangGraph assessment]
+    GRAPH --> TOOLS[Deterministic profile, diagnose, optimize, verify]
+    GRAPH --> PAUSE[Human approval interrupt]
+    GRAPH -. optional narratives .-> REASONER[OpenAI-compatible LLM]
+    REPORTS[Saved benchmark reports] --> ANALYZER[Explicit-constraint report analyzer]
 ```
 
-The OpenAI-compatible adapter is tested against a mock HTTP server and has been exercised against local MLX-LM model weights. The simulator remains the default. Prometheus output is a small standard-library text exporter; no Prometheus server or Grafana dashboard is deployed.
+The OpenAI-compatible adapter is tested against a mock HTTP server and has been exercised against local MLX-LM model weights. The simulator remains the default. Prometheus output is a small standard-library text exporter. Optional Compose services provide a Prometheus scrape and provisioned Grafana dashboard; their containers have not yet been run on this host.
 
 For the first local model experiment, MLX-LM's compatible server is the optional serving process and the existing adapter remains the YieldOps integration boundary. The workload CLI takes an explicit served model ID and generation limit, then summarizes client HTTP measurements separately from backend TTFT, TPOT, end-to-end latency, and output throughput. Its synthetic prompts are not a representative production workload.
 
@@ -48,9 +55,11 @@ The separate quality-evaluation runner reads a labeled synthetic JSONL set, send
 
 ## Storage and boundaries
 
-The application keeps the existing 10,000-record process-local store. It resets on restart and is not shared across workers. PostgreSQL is not added: this stage has no persistent telemetry requirement or multi-process benchmark, and the local learning path benefits from no database service. Revisit when persistence, multi-worker aggregation, or long-running experiments become necessary.
+The default development application keeps a bounded 10,000-record in-memory store. Set `YIELDOPS_TELEMETRY_DB_PATH` to use the standard-library SQLite store; local Compose mounts it on a named volume. SQLite WAL supports same-host readers with serialized writes and is not suitable for network filesystems or distributed multi-host deployments. Managed storage is still needed for multi-host scale, external backups, and failover.
 
-There are still no agents, orchestrator, GPU telemetry source, cloud billing integration, Docker deployment, authentication, or production monitoring stack. Agent work remains reserved for the later plan milestone.
+The optional five-role graph consumes retained prompt-free telemetry and caller-supplied infrastructure observations and benchmark evidence. Deterministic tools calculate and verify the recommendation; an optional LLM can only produce untrusted prose summaries. The approval node pauses and resumes through an in-memory checkpointer by default or a configured SQLite checkpointer. SQLite mode stores a token digest, expiry, decision state, and result so the exact same approval retry is idempotent; changed decisions are rejected. A per-thread POSIX file lock serializes the full checkpoint read/resume/save sequence across local processes using the same database. Approval records intent for future execution; there is no change execution tool. Optional PostgreSQL checkpoints and session locks support shared approval state. Multi-host failover remains unverified. See `docs/AGENT_DESIGN.md` for API routes, data flow, and limits.
+
+Optional PostgreSQL storage supports shared telemetry, checkpoints and rate limits. Static bearer principals and optional OTLP tracing are available. External identity, tenant isolation, live GPU collection, cloud billing integration and verified Docker deployment remain open. Native vLLM and DCGM metrics can be read from configured endpoints.
 
 ## Source map
 
@@ -60,9 +69,14 @@ There are still no agents, orchestrator, GPU telemetry source, cloud billing int
 - Simulator: `src/yieldops/inference/simulator.py`
 - Optional streaming adapter: `src/yieldops/inference/openai_compatible.py`
 - Telemetry store and exporter: `src/yieldops/telemetry/`
+- Optional durable telemetry store: `SQLiteTelemetryStore` in `src/yieldops/telemetry/store.py`
 - Workload runner and profiling: `src/yieldops/workload/`
 - Cost estimate: `src/yieldops/cost/attribution.py`
 - Anomaly baseline: `src/yieldops/evaluation/anomaly.py`
 - Forecast baselines: `src/yieldops/forecasting/baselines.py`
 - Tests: `tests/unit/`, `tests/integration/`
+- Optional direct-peer request limiter: `src/yieldops/api/rate_limit.py`
+- Saved-report optimizer: `src/yieldops/optimizer/concurrency.py` and `scripts/analyze_concurrency_sweep.py`
+- SQLite backup/restore helpers: `src/yieldops/storage/` and the explicit maintenance CLIs in `scripts/`
 - Reproducible experiments: `scripts/run_inprocess_benchmark.py`, `scripts/run_milestone_experiments.py`
+- Agent contracts, deterministic tools, graph, and API service: `src/yieldops/agents/`

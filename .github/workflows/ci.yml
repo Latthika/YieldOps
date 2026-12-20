@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python 3.12 checks
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.2
+        env:
+          POSTGRES_PASSWORD: yieldops_test
+          POSTGRES_DB: yieldops_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d yieldops_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      YIELDOPS_TEST_POSTGRES_DSN: postgresql://postgres:yieldops_test@127.0.0.1:5432/yieldops_test
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+          require-checksums: true
+          enable-cache: true
+
+      - name: Install pinned Python
+        run: uv python install
+
+      - name: Sync locked dependencies
+        run: uv sync --locked --all-groups --extra agents --extra tracing --extra postgres --extra shared-agents
+
+      - name: Lint
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents ruff check src tests scripts
+
+      - name: Check formatting
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents ruff format --check src tests scripts
+
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Verify daily study schedule
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents python -m scripts.verify_daily_plan
+
+      - name: Run tests
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents pytest -q
+
+      - name: Run isolated portfolio demonstration
+        run: uv run --locked --extra agents --extra tracing python -m scripts.run_portfolio_demo
+
+      - name: Verify installed wheel
+        run: uv run --locked --extra agents --extra tracing python -m scripts.verify_wheel
+
+  container:
+    name: Container build and isolated smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate Compose configuration
+        env:
+          YIELDOPS_METRICS_API_KEY: ci-placeholder
+          GRAFANA_ADMIN_PASSWORD: ci-placeholder
+        run: docker compose --profile observability config --quiet
+      - name: Build image
+        run: docker build --target runtime --tag yieldops:ci .
+      - name: Smoke test isolated container
+        run: bash scripts/smoke_container.sh yieldops:ci
+      - name: Verify Prometheus alert rules
+        run: |
+          docker run --rm --network none --read-only -v "$PWD/monitoring:/work:ro" -w /work --entrypoint /bin/promtool prom/prometheus:v3.17.0 check rules yieldops-alerts.yml
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid -v "$PWD/monitoring:/work:ro" -w /work --entrypoint /bin/promtool prom/prometheus:v3.17.0 test rules tests/yieldops-alerts.test.yml

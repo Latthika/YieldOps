@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "accuracy": 0.0,
+    "concurrency": 1,
+    "error_rate": 0.0,
+    "estimated_cost_per_correct_task_usd": null,
+    "estimated_cost_per_successful_request_usd": null,
+    "median_p95_ms": 254.1907915037882,
+    "median_requests_per_second": 5.238993926551956,
+    "task_accuracy": {
+      "question_answering": 0.0,
+      "structured_extraction": 0.0,
+      "summarization": 0.0
+    },
+    "trial_count": 2
+  },
+  "baseline_model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "candidate": {
+    "accuracy": 0.0,
+    "concurrency": 1,
+    "error_rate": 0.0,
+    "estimated_cost_per_correct_task_usd": null,
+    "estimated_cost_per_successful_request_usd": null,
+    "median_p95_ms": 1556.2866250002116,
+    "median_requests_per_second": 0.7546892375989804,
+    "task_accuracy": {
+      "question_answering": 0.0,
+      "structured_extraction": 0.0,
+      "summarization": 0.0
+    },
+    "trial_count": 2
+  },
+  "candidate_model": "default_model",
+  "comparison": "models",
+  "estimated_cost_reduction": null,
+  "execution_performed": false,
+  "limits": {
+    "allow_synthetic": true,
+    "max_error_rate": 0.02,
+    "max_p95_ms": 600.0,
+    "min_cost_reduction": 0.1,
+    "min_task_accuracy": 0.8
+  },
+  "limits_of_evidence": "Rates and model revision are operator supplied. Synthetic results are exploratory.",
+  "recommendation": null,
+  "rejection_reasons": [
+    "baseline task accuracy below minimum",
+    "candidate task accuracy below minimum",
+    "candidate latency exceeds maximum",
+    "cost reduction is unavailable or below minimum"
+  ]
+}

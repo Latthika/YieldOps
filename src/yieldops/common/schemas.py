@@ -85,6 +85,7 @@ class TelemetrySummary(BaseModel):
 class ModelTokenRates(BaseModel):
     """User-supplied provider prices; values are USD per 1,000 tokens."""
 
+    model_config = ConfigDict(allow_inf_nan=False)
     input_usd_per_1k_tokens: float = Field(ge=0)
     output_usd_per_1k_tokens: float = Field(ge=0)
 
@@ -93,6 +94,7 @@ class CostRateCard(BaseModel):
     """Configurable rates keyed by the model label recorded on requests."""
 
     rates_by_model: dict[str, ModelTokenRates]
+    pricing_source: str | None = Field(default=None, min_length=1, max_length=256)
 
 
 class CostEstimate(BaseModel):
@@ -107,6 +109,12 @@ class CostEstimate(BaseModel):
     by_task_category_usd: dict[str, float]
     by_tenant_usd: dict[str, float]
     configured_rates_by_model: dict[str, ModelTokenRates]
+    pricing_source: str | None = None
+    measurement_start_utc: datetime | None = None
+    measurement_end_utc: datetime | None = None
+    priced_successful_request_count: int = Field(default=0, ge=0)
+    estimated_cost_per_successful_request_usd: float | None = Field(default=None, ge=0)
+    priced_token_provenance_counts: dict[str, int] = Field(default_factory=dict)
 
 
 class WorkloadGroupSummary(BaseModel):
@@ -124,6 +132,7 @@ class WorkloadGroupSummary(BaseModel):
 
 
 class WorkloadProfile(BaseModel):
+    traffic_pattern: dict[str, object] = Field(default_factory=dict)
     provenance_counts: dict[str, int]
     request_count: int = Field(ge=0)
     successful_request_count: int = Field(ge=0)

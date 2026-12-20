@@ -1,0 +1,46 @@
+{
+  "cost_provenance": "estimated_from_supplied_token_rates",
+  "difficulty_threshold": 0.6,
+  "execution_performed": false,
+  "max_p95_latency_ms": 180.0,
+  "min_accuracy": 0.95,
+  "outcome_provenance": "synthetic",
+  "policies": {
+    "always_cheap": {
+      "accuracy": 0.6,
+      "correct_tasks": 24,
+      "estimated_cost_per_correct_task_usd": 0.000274583333,
+      "estimated_total_cost_usd": 0.00659,
+      "feasible": false,
+      "p95_latency_ms": 75.0,
+      "routes": {
+        "small": 40
+      }
+    },
+    "always_strong": {
+      "accuracy": 1.0,
+      "correct_tasks": 40,
+      "estimated_cost_per_correct_task_usd": 0.0018475,
+      "estimated_total_cost_usd": 0.0739,
+      "feasible": true,
+      "p95_latency_ms": 170.0,
+      "routes": {
+        "large": 40
+      }
+    },
+    "threshold": {
+      "accuracy": 1.0,
+      "correct_tasks": 40,
+      "estimated_cost_per_correct_task_usd": 0.0008365,
+      "estimated_total_cost_usd": 0.03346,
+      "feasible": true,
+      "p95_latency_ms": 170.0,
+      "routes": {
+        "large": 16,
+        "small": 24
+      }
+    }
+  },
+  "selected_policy": "threshold",
+  "task_count": 40
+}

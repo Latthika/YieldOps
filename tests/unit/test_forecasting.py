@@ -14,7 +14,13 @@ def test_forecasts_are_built_from_training_history_only() -> None:
     history = [1.0, 2.0, 3.0, 4.0]
 
     assert last_value_forecast(history, 3) == [4.0, 4.0, 4.0]
-    assert seasonal_naive_forecast(history, period=2, horizon=5) == [3.0, 4.0, 3.0, 4.0, 3.0]
+    assert seasonal_naive_forecast(history, period=2, horizon=5) == [
+        3.0,
+        4.0,
+        3.0,
+        4.0,
+        3.0,
+    ]
     assert mean_absolute_error([2, 4], [1, 6]) == 1.5
     assert root_mean_squared_error([2, 4], [1, 6]) == pytest.approx(1.5811388)
 

@@ -20,7 +20,9 @@ Timing provenance and token-count provenance are separate fields because a live 
 
 ## Retention and summary
 
-`InMemoryTelemetryStore` retains up to 10,000 latest request records in process memory. It loses records on restart and is not shared across workers. `TelemetrySummary` includes request/success/failure counts, counts by timing provenance, missing-token-count count, known-token totals, and nearest-rank latency percentiles over values with known latency. Its single provenance field is `null` for empty or mixed samples.
+`InMemoryTelemetryStore` retains up to 10,000 latest records in process memory for default development. `SQLiteTelemetryStore` offers the same interface over a local database with a 10,000-row retention window, unique request IDs, ordered snapshots, and a schema version. Set `YIELDOPS_TELEMETRY_DB_PATH` to enable it; Compose places the database on a named volume. Both implementations store only the telemetry schema, which has no prompt or completion fields.
+
+SQLite uses write-ahead logging with full synchronous writes. It supports restart persistence and same-host processes, but serializes writers and must not be placed on a network filesystem. It suits this single-host prototype, not distributed production storage. `TelemetrySummary` includes request/success/failure counts, counts by timing provenance, missing-token-count count, known-token totals, and nearest-rank latency percentiles over values with known latency. Its single provenance field is `null` for empty or mixed samples.
 
 ## Cost estimate
 

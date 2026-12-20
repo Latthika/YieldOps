@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from collections.abc import Iterable
-import re
 
 LABELS = ("account_access", "billing", "general", "technical_support")
 _LABEL_PATTERN = re.compile(
@@ -22,7 +22,10 @@ def parse_label(output: str, labels: Iterable[str] = LABELS) -> str | None:
 
 
 def classification_metrics(
-    expected: Iterable[str], predicted: Iterable[str | None], *, labels: Iterable[str] = LABELS
+    expected: Iterable[str],
+    predicted: Iterable[str | None],
+    *,
+    labels: Iterable[str] = LABELS,
 ) -> dict[str, object]:
     """Calculate accuracy, macro-F1 and confusion counts, including invalid outputs."""
     label_list = tuple(labels)

@@ -16,6 +16,7 @@ from yieldops.common.schemas import (
     InferenceTelemetry,
     MetricProvenance,
 )
+from yieldops.telemetry.tracing import Tracing
 
 
 class InferenceBackendError(RuntimeError):
@@ -38,14 +39,18 @@ class OpenAICompatibleBackend:
         api_key: str | None = None,
         timeout_seconds: float = 120.0,
         client: httpx.Client | None = None,
+        tracing: Tracing | None = None,
     ) -> None:
         self._base_url = base_url.rstrip("/")
         self._api_key = api_key
         self._timeout_seconds = timeout_seconds
         self._client = client or httpx.Client(timeout=timeout_seconds)
+        self._tracing = tracing or Tracing()
 
     @classmethod
-    def from_environment(cls) -> OpenAICompatibleBackend:
+    def from_environment(
+        cls, tracing: Tracing | None = None
+    ) -> OpenAICompatibleBackend:
         base_url = os.environ.get("YIELDOPS_INFERENCE_BASE_URL")
         if not base_url:
             raise ValueError(
@@ -54,7 +59,10 @@ class OpenAICompatibleBackend:
         return cls(
             base_url,
             api_key=os.environ.get("YIELDOPS_INFERENCE_API_KEY"),
-            timeout_seconds=float(os.environ.get("YIELDOPS_INFERENCE_TIMEOUT_SECONDS", "120")),
+            timeout_seconds=float(
+                os.environ.get("YIELDOPS_INFERENCE_TIMEOUT_SECONDS", "120")
+            ),
+            tracing=tracing,
         )
 
     def infer(self, request: InferenceRequest) -> InferenceResponse:
@@ -65,6 +73,7 @@ class OpenAICompatibleBackend:
         usage: dict[str, object] | None = None
         served_model_name = request.model_name
         headers = {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
+        self._tracing.inject(headers)
         payload = {
             "model": request.model_name,
             "messages": [{"role": "user", "content": request.prompt}],
@@ -191,4 +200,3 @@ class OpenAICompatibleBackend:
 def _usage_int(usage: dict[str, object] | None, field: str) -> int | None:
     value = usage.get(field) if usage else None
     return value if isinstance(value, int) and not isinstance(value, bool) else None
-

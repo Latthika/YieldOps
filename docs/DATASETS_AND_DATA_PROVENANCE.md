@@ -18,3 +18,9 @@ The anomaly evaluation uses seed 43 (base seed + 1), 240 synthetic latency point
 ## Future data requirements
 
 Before adding measured data, record source and license, collection timestamp, consent/retention policy, schema, row count, transformations, split rules, and provenance. Avoid prompt/response storage unless an explicit privacy design supports it. Forecasting must use time-aware splits; random splits would leak future patterns into training.
+
+## General-purpose task references
+
+`datasets/synthetic/task_quality_eval.jsonl` contains six manually authored examples, two each for extraction, summarization and question answering. References are synthetic and not derived from user data. This tiny set is suitable for metric plumbing checks only.
+
+The matched multi-task sweep uses the six synthetic examples in `task_quality_eval.jsonl`. Its report records the dataset SHA-256 and generation settings. The optional model revision is supplied by the operator and should be checked against the serving model.

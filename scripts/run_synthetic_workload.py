@@ -22,7 +22,9 @@ def main() -> None:
     parser.add_argument("--top-p", type=float, default=1.0)
     args = parser.parse_args()
     if args.requests < 1 or args.concurrency < 1 or args.max_output_tokens < 1:
-        parser.error("--requests, --concurrency, and --max-output-tokens must be positive")
+        parser.error(
+            "--requests, --concurrency, and --max-output-tokens must be positive"
+        )
     if not 0 <= args.temperature <= 2 or not 0 < args.top_p <= 1:
         parser.error("--temperature must be in [0, 2] and --top-p in (0, 1]")
 

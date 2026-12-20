@@ -1,0 +1,27 @@
+{
+  "anomaly": {
+    "baseline_window": 24,
+    "comparison": "rolling mean + 3 sample standard deviations",
+    "injected_anomaly_indexes": [
+      60,
+      140,
+      210
+    ],
+    "mad_threshold": 3.5,
+    "records": 240
+  },
+  "forecast": {
+    "candidates": [
+      "last value",
+      "24-hour seasonal naive"
+    ],
+    "frequency": "hourly",
+    "periods": 672,
+    "seasonal_period": 24,
+    "target": "synthetic request count",
+    "test_periods": 168,
+    "train_periods": 504
+  },
+  "provenance": "synthetic",
+  "seed": 42
+}

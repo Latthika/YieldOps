@@ -1,0 +1,36 @@
+{
+  "backend_provenance": [
+    "simulated"
+  ],
+  "dataset_provenance": "synthetic",
+  "limits": "Reference overlap cannot establish factual accuracy or semantic quality.",
+  "metric_provenance": "unverified",
+  "model": "yieldops-simulator",
+  "tasks": {
+    "question_answering": {
+      "mean_metrics": {
+        "exact_match": 0.0,
+        "token_f1": 0.0
+      },
+      "sample_count": 2
+    },
+    "structured_extraction": {
+      "mean_metrics": {
+        "exact_fields": 0.0,
+        "field_f1": 0.0,
+        "field_precision": 0.0,
+        "field_recall": 0.0,
+        "json_object_valid": 0.0,
+        "reference_shape_valid": 0.0
+      },
+      "sample_count": 2
+    },
+    "summarization": {
+      "mean_metrics": {
+        "lcs_f1": 0.0,
+        "token_f1": 0.0
+      },
+      "sample_count": 2
+    }
+  }
+}

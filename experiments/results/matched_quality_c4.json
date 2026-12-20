@@ -1,0 +1,202 @@
+{
+  "configuration": {
+    "concurrency": 4,
+    "max_output_tokens": 32,
+    "repetitions": 3,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "dataset": "datasets/synthetic/classification_quality_eval.jsonl",
+  "dataset_provenance": "synthetic",
+  "host": "Darwin arm64",
+  "limits": [
+    "Fixed synthetic labels do not establish representative quality.",
+    "Client latency excludes time waiting for the client semaphore.",
+    "No cost or GPU measurements are collected."
+  ],
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "performance_provenance": "measured",
+  "provenance_note": "Local MLX requests verified measured backend and token provenance by the sweep runner.",
+  "quality_metric_provenance": "measured",
+  "revision_source": "single cached snapshot used with HF_HUB_OFFLINE=1",
+  "trials": [
+    {
+      "client_p95_ms": 263.6723340001481,
+      "elapsed_seconds": 1.0303332080002292,
+      "quality": {
+        "accuracy": 0.20833333333333334,
+        "confusion_matrix": {
+          "account_access": {
+            "account_access": 4,
+            "billing": 0,
+            "general": 2,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "billing": {
+            "account_access": 2,
+            "billing": 0,
+            "general": 4,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "general": {
+            "account_access": 5,
+            "billing": 0,
+            "general": 1,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "technical_support": {
+            "account_access": 1,
+            "billing": 0,
+            "general": 5,
+            "invalid": 0,
+            "technical_support": 0
+          }
+        },
+        "correct_count": 5,
+        "invalid_prediction_count": 0,
+        "labels": [
+          "account_access",
+          "billing",
+          "general",
+          "technical_support"
+        ],
+        "macro_f1": 0.1388888888888889,
+        "per_class_accuracy": {
+          "account_access": 0.6666666666666666,
+          "billing": 0.0,
+          "general": 0.16666666666666666,
+          "technical_support": 0.0
+        },
+        "sample_count": 24
+      },
+      "repetition": 1,
+      "requests": 24,
+      "requests_per_second": 23.29343537959097,
+      "successful": 24,
+      "tpot_p95_ms": 16.05533300244133,
+      "ttft_p95_ms": 240.08562499875552
+    },
+    {
+      "client_p95_ms": 285.598292000941,
+      "elapsed_seconds": 0.9264132499993138,
+      "quality": {
+        "accuracy": 0.20833333333333334,
+        "confusion_matrix": {
+          "account_access": {
+            "account_access": 4,
+            "billing": 0,
+            "general": 2,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "billing": {
+            "account_access": 2,
+            "billing": 0,
+            "general": 4,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "general": {
+            "account_access": 5,
+            "billing": 0,
+            "general": 1,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "technical_support": {
+            "account_access": 1,
+            "billing": 0,
+            "general": 5,
+            "invalid": 0,
+            "technical_support": 0
+          }
+        },
+        "correct_count": 5,
+        "invalid_prediction_count": 0,
+        "labels": [
+          "account_access",
+          "billing",
+          "general",
+          "technical_support"
+        ],
+        "macro_f1": 0.1388888888888889,
+        "per_class_accuracy": {
+          "account_access": 0.6666666666666666,
+          "billing": 0.0,
+          "general": 0.16666666666666666,
+          "technical_support": 0.0
+        },
+        "sample_count": 24
+      },
+      "repetition": 2,
+      "requests": 24,
+      "requests_per_second": 25.906365220939765,
+      "successful": 24,
+      "tpot_p95_ms": 15.799541997694178,
+      "ttft_p95_ms": 265.58275000206777
+    },
+    {
+      "client_p95_ms": 294.188915999257,
+      "elapsed_seconds": 0.9764964160021918,
+      "quality": {
+        "accuracy": 0.20833333333333334,
+        "confusion_matrix": {
+          "account_access": {
+            "account_access": 4,
+            "billing": 0,
+            "general": 2,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "billing": {
+            "account_access": 2,
+            "billing": 0,
+            "general": 4,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "general": {
+            "account_access": 5,
+            "billing": 0,
+            "general": 1,
+            "invalid": 0,
+            "technical_support": 0
+          },
+          "technical_support": {
+            "account_access": 1,
+            "billing": 0,
+            "general": 5,
+            "invalid": 0,
+            "technical_support": 0
+          }
+        },
+        "correct_count": 5,
+        "invalid_prediction_count": 0,
+        "labels": [
+          "account_access",
+          "billing",
+          "general",
+          "technical_support"
+        ],
+        "macro_f1": 0.1388888888888889,
+        "per_class_accuracy": {
+          "account_access": 0.6666666666666666,
+          "billing": 0.0,
+          "general": 0.16666666666666666,
+          "technical_support": 0.0
+        },
+        "sample_count": 24
+      },
+      "repetition": 3,
+      "requests": 24,
+      "requests_per_second": 24.577663170804847,
+      "successful": 24,
+      "tpot_p95_ms": 16.76512499761884,
+      "ttft_p95_ms": 272.21337499941
+    }
+  ]
+}

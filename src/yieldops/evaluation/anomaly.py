@@ -7,7 +7,10 @@ from yieldops.common.schemas import AnomalyRecord, InferenceTelemetry
 
 
 def detect_high_latency(
-    records: Iterable[InferenceTelemetry], *, window_size: int = 20, threshold: float = 3.5
+    records: Iterable[InferenceTelemetry],
+    *,
+    window_size: int = 20,
+    threshold: float = 3.5,
 ) -> list[AnomalyRecord]:
     """Flag high latency using only the preceding rolling window.
 
@@ -29,7 +32,11 @@ def detect_high_latency(
             baseline = history[-window_size:]
             center = median(baseline)
             mad = median([abs(item - center) for item in baseline])
-            score = 0.6745 * (value - center) / mad if mad else (999_999.0 if value > center else 0.0)
+            score = (
+                0.6745 * (value - center) / mad
+                if mad
+                else (999_999.0 if value > center else 0.0)
+            )
             if score >= threshold:
                 findings.append(
                     AnomalyRecord(

@@ -1,0 +1,45 @@
+rule_files: []
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'vllm:num_requests_running{job="vllm",model_name="fixture"}'
+        values: '2+0x20'
+      - series: 'vllm:num_requests_waiting{job="vllm",model_name="fixture"}'
+        values: '3+0x20'
+      - series: 'vllm:kv_cache_usage_perc{job="vllm",model_name="fixture"}'
+        values: '0.75+0x20'
+      - series: 'vllm:time_to_first_token_seconds_bucket{job="vllm",model_name="fixture",le="1"}'
+        values: '0+10x20'
+      - series: 'vllm:time_to_first_token_seconds_bucket{job="vllm",model_name="fixture",le="+Inf"}'
+        values: '0+10x20'
+      - series: 'vllm:request_time_per_output_token_seconds_bucket{job="vllm",model_name="fixture",le="0.1"}'
+        values: '0+10x20'
+      - series: 'vllm:request_time_per_output_token_seconds_bucket{job="vllm",model_name="fixture",le="+Inf"}'
+        values: '0+10x20'
+    promql_expr_test:
+      - expr: 'vllm:num_requests_running{job="vllm"}'
+        eval_time: 5m
+        exp_samples:
+          - labels: 'vllm:num_requests_running{job="vllm",model_name="fixture"}'
+            value: 2
+      - expr: 'vllm:num_requests_waiting{job="vllm"}'
+        eval_time: 5m
+        exp_samples:
+          - labels: 'vllm:num_requests_waiting{job="vllm",model_name="fixture"}'
+            value: 3
+      - expr: 'vllm:kv_cache_usage_perc{job="vllm"}'
+        eval_time: 5m
+        exp_samples:
+          - labels: 'vllm:kv_cache_usage_perc{job="vllm",model_name="fixture"}'
+            value: 0.75
+      - expr: 'histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:time_to_first_token_seconds_bucket{job="vllm"}[5m])))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{model_name="fixture"}'
+            value: 0.95
+      - expr: 'histogram_quantile(0.95, sum by (le, model_name) (rate(vllm:request_time_per_output_token_seconds_bucket{job="vllm"}[5m])))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{model_name="fixture"}'
+            value: 0.095

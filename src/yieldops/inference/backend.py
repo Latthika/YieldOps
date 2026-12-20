@@ -12,4 +12,3 @@ class InferenceBackend(Protocol):
 
     def infer(self, request: InferenceRequest) -> InferenceResponse:
         """Return output plus prompt-free request telemetry."""
-

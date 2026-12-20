@@ -1,0 +1,31 @@
+# Local, bounded in-memory tracing. Do not expose these endpoints publicly.
+extensions:
+  jaeger_storage:
+    backends:
+      local:
+        memory:
+          max_traces: 10000
+  jaeger_query:
+    storage:
+      traces: local
+    http:
+      endpoint: "${env:YIELDOPS_JAEGER_LISTEN_HOST:-127.0.0.1}:${env:YIELDOPS_JAEGER_QUERY_PORT:-16686}"
+    grpc:
+      endpoint: "${env:YIELDOPS_JAEGER_LISTEN_HOST:-127.0.0.1}:${env:YIELDOPS_JAEGER_GRPC_PORT:-16685}"
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: "${env:YIELDOPS_JAEGER_LISTEN_HOST:-127.0.0.1}:${env:YIELDOPS_JAEGER_OTLP_PORT:-4318}"
+processors:
+  batch:
+exporters:
+  jaeger_storage_exporter:
+    trace_storage: local
+service:
+  extensions: [jaeger_storage, jaeger_query]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [jaeger_storage_exporter]

@@ -1,0 +1,87 @@
+{
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "candidate_id": "concurrency-1",
+      "client_p95_latency_ms": 311.89220899977954,
+      "concurrency": 1,
+      "error_rate": 0.0,
+      "feasible": false,
+      "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "performance_provenance": "measured",
+      "quality_config_match": false,
+      "quality_evidence": null,
+      "rejection_reasons": [
+        "quality evidence does not match candidate settings: max_output_tokens, temperature",
+        "quality metric provenance is missing or not measured",
+        "quality dataset provenance is missing or unknown"
+      ],
+      "request_count": 90,
+      "success_rate": 1.0,
+      "throughput_requests_per_second": 4.665083120995667,
+      "trial_count": 3
+    },
+    {
+      "candidate_id": "concurrency-2",
+      "client_p95_latency_ms": 556.9951249999576,
+      "concurrency": 2,
+      "error_rate": 0.0,
+      "feasible": false,
+      "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "performance_provenance": "measured",
+      "quality_config_match": false,
+      "quality_evidence": null,
+      "rejection_reasons": [
+        "quality evidence does not match candidate settings: max_output_tokens, temperature, concurrency",
+        "quality metric provenance is missing or not measured",
+        "quality dataset provenance is missing or unknown"
+      ],
+      "request_count": 90,
+      "success_rate": 1.0,
+      "throughput_requests_per_second": 4.592502969567546,
+      "trial_count": 3
+    },
+    {
+      "candidate_id": "concurrency-4",
+      "client_p95_latency_ms": 551.8121669992979,
+      "concurrency": 4,
+      "error_rate": 0.0,
+      "feasible": false,
+      "model_name": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "performance_provenance": "measured",
+      "quality_config_match": false,
+      "quality_evidence": null,
+      "rejection_reasons": [
+        "quality evidence does not match candidate settings: max_output_tokens, temperature, concurrency",
+        "quality metric provenance is missing or not measured",
+        "quality dataset provenance is missing or unknown"
+      ],
+      "request_count": 90,
+      "success_rate": 1.0,
+      "throughput_requests_per_second": 11.159777387531628,
+      "trial_count": 3
+    }
+  ],
+  "constraints": {
+    "allow_synthetic_quality": true,
+    "max_client_p95_ms": 600.0,
+    "max_error_rate": 0.02,
+    "min_quality_accuracy": 0.15
+  },
+  "decision_scope": "exploratory local benchmark analysis only; supplied thresholds are not production SLOs",
+  "experiment": "local model concurrency comparison",
+  "feasible_candidate_count": 0,
+  "limits": [
+    "A recommendation applies only to the measured model, hardware, workload, and benchmark settings.",
+    "Quality evidence is used only when model and generation parameters match the candidate configuration.",
+    "Synthetic quality evidence is diagnostic and requires explicit opt-in.",
+    "No system configuration or infrastructure was changed."
+  ],
+  "measured_performance_pareto_front": [
+    "concurrency-1",
+    "concurrency-4"
+  ],
+  "objective": "maximize_throughput subject to supplied quality, P95, and error constraints",
+  "recommendation_status": "withheld_no_feasible_candidate",
+  "selected_candidate": null
+}
