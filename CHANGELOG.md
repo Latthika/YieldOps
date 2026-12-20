@@ -479,3 +479,7 @@ Require explicit candidate and manifest paths in the release verifier because it
 Consolidated README and technical references, added `scripts/run_release_demo.py` and its integration test, and documented the proposed completion milestones in `docs/RELEASE_ROADMAP.md`. Archived selected learning guides outside the release copy. Existing application modules, benchmark inputs and results remain in the candidate.
 
 Verified the v0.1 candidate from a clean locked installation with 230 passing tests and isolated PostgreSQL. Ruff, the study schedule check, both demos and the wheel smoke passed.
+
+## v0.2 development
+
+Added native Anthropic Messages transport, streaming API, provider usage and cost metadata, experiment filtering, Prometheus token and cost counters, offline tests, benchmark command and learning guide.

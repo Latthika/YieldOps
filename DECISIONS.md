@@ -398,3 +398,7 @@ The release verifier now requires candidate and manifest paths. A clean checkout
 ## v0.1 documentation scope
 
 Prepare a separate recruiter-facing copy. Retain the daily schedule because current tests and CI verify it. Archive selected learning guides and presentation notes locally while preserving the audited repository and learning package. Keep unsuccessful benchmark evidence alongside successful runs. Publishing requires explicit approval.
+
+## v0.2 provider boundary
+
+Use the existing synchronous backend contract with a native HTTP Messages adapter. Reserve an estimated maximum before each attempt and retain reservations for unknown outcomes. Limit models to explicitly priced IDs. The budget is process local and cannot guarantee provider billing across restarts or replicas.

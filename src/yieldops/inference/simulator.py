@@ -40,6 +40,8 @@ class SimulatedInferenceBackend:
 
         telemetry = InferenceTelemetry(
             request_id=request_id,
+            experiment_id=request.experiment_id,
+            provider="simulator",
             timestamp_utc=datetime.now(timezone.utc),
             model_name=request.model_name,
             tenant_id=request.tenant_id,

@@ -1,10 +1,12 @@
 """FastAPI application entry point."""
 
 import asyncio
+import json
 import os
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import ValidationError
 
@@ -43,15 +45,18 @@ from yieldops.cost.infrastructure import (
 )
 from yieldops.evaluation.anomaly import detect_high_latency
 from yieldops.forecasting.capacity import CapacityScenario, estimate_capacity
+from yieldops.inference.anthropic import AnthropicBackend
 from yieldops.inference.backend import InferenceBackend
-from yieldops.inference.openai_compatible import (
-    InferenceBackendError,
-    OpenAICompatibleBackend,
-)
+from yieldops.inference.errors import InferenceBackendError
+from yieldops.inference.openai_compatible import OpenAICompatibleBackend
 from yieldops.inference.simulator import SimulatedInferenceBackend
 from yieldops.telemetry.postgres import PostgresTelemetryStore
 from yieldops.telemetry.prometheus import PrometheusMetrics
-from yieldops.telemetry.store import InMemoryTelemetryStore, SQLiteTelemetryStore
+from yieldops.telemetry.store import (
+    InMemoryTelemetryStore,
+    SQLiteTelemetryStore,
+    _summarize,
+)
 from yieldops.telemetry.tracing import Tracing, TracingMiddleware, use_tracing
 from yieldops.workload.profiling import profile_telemetry
 
@@ -66,6 +71,8 @@ async def lifespan(app: FastAPI):
         # Fail startup when explicitly configured checkpoint storage is unavailable.
         await asyncio.to_thread(_initialize_shared_agents)
     yield
+    if isinstance(inference_backend, AnthropicBackend):
+        await asyncio.to_thread(inference_backend.close)
     await asyncio.to_thread(tracing.close)
 
 
@@ -116,6 +123,8 @@ def _configured_backend() -> InferenceBackend:
     backend_type = os.environ.get("YIELDOPS_INFERENCE_BACKEND", "simulated")
     if backend_type == "simulated":
         return SimulatedInferenceBackend()
+    if backend_type == "anthropic":
+        return AnthropicBackend.from_environment()
     if backend_type == "openai_compatible":
         return OpenAICompatibleBackend.from_environment(tracing=tracing)
     raise ValueError(f"Unsupported YIELDOPS_INFERENCE_BACKEND: {backend_type}")
@@ -184,7 +193,15 @@ async def run_inference(request: InferenceRequest) -> InferenceResponse:
             await asyncio.to_thread(telemetry_store.add, exc.telemetry)
             prometheus_metrics.record(exc.telemetry)
             raise HTTPException(
-                status_code=502, detail="inference backend request failed"
+                status_code=429
+                if exc.telemetry.error_type in {"spending_limit", "rate_limited"}
+                else 502,
+                detail={
+                    "error": exc.telemetry.error_type,
+                    "request_id": str(exc.telemetry.request_id),
+                }
+                if isinstance(inference_backend, AnthropicBackend)
+                else "inference backend request failed",
             ) from None
         if span is not None:
             span.set_attribute("yieldops.outcome", "success")
@@ -193,15 +210,68 @@ async def run_inference(request: InferenceRequest) -> InferenceResponse:
     return response
 
 
+@app.post(
+    "/v1/inference/stream",
+    tags=["inference"],
+    dependencies=[Depends(require_role("inference"))],
+)
+def stream_inference(request: InferenceRequest) -> StreamingResponse:
+    """Stream Claude text as SSE, followed by telemetry or a sanitized error."""
+    if not isinstance(inference_backend, AnthropicBackend):
+        raise HTTPException(
+            status_code=409, detail="streaming requires the Anthropic backend"
+        )
+
+    def events():
+        generator = inference_backend.generate(request, stream=True)
+        try:
+            for item in generator:
+                if isinstance(item, InferenceResponse):
+                    telemetry_store.add(item.telemetry)
+                    prometheus_metrics.record(item.telemetry)
+                    payload = {
+                        "type": "complete",
+                        "telemetry": item.telemetry.model_dump(mode="json"),
+                    }
+                else:
+                    payload = {"type": "text", "text": item}
+                yield "data: " + json.dumps(payload) + "\n\n"
+        except InferenceBackendError as exc:
+            telemetry_store.add(exc.telemetry)
+            prometheus_metrics.record(exc.telemetry)
+            yield (
+                "data: "
+                + json.dumps(
+                    {
+                        "type": "error",
+                        "error": exc.telemetry.error_type,
+                        "request_id": str(exc.telemetry.request_id),
+                    }
+                )
+                + "\n\n"
+            )
+        finally:
+            generator.close()
+
+    return StreamingResponse(
+        events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
+    )
+
+
 @app.get(
     "/v1/telemetry/summary",
     response_model=TelemetrySummary,
     tags=["telemetry"],
     dependencies=[Depends(require_role("telemetry"))],
 )
-async def get_telemetry_summary() -> TelemetrySummary:
+async def get_telemetry_summary(
+    experiment_id: str | None = Query(default=None, max_length=128),
+) -> TelemetrySummary:
     """Summarize retained request metrics with provenance counts."""
-    return await asyncio.to_thread(telemetry_store.summary)
+    if experiment_id is None:
+        return await asyncio.to_thread(telemetry_store.summary)
+    records = await asyncio.to_thread(telemetry_store.snapshot)
+    return _summarize(tuple(r for r in records if r.experiment_id == experiment_id))
 
 
 @app.get(
@@ -221,10 +291,14 @@ async def get_prometheus_metrics() -> Response:
     tags=["telemetry"],
     dependencies=[Depends(require_role("telemetry"))],
 )
-async def get_workload_profile() -> WorkloadProfile:
+async def get_workload_profile(
+    experiment_id: str | None = Query(default=None, max_length=128),
+) -> WorkloadProfile:
     """Profile retained requests by model and task category."""
     records = await asyncio.to_thread(telemetry_store.snapshot)
-    return profile_telemetry(records)
+    return profile_telemetry(
+        r for r in records if experiment_id is None or r.experiment_id == experiment_id
+    )
 
 
 @app.get(
