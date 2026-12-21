@@ -321,3 +321,19 @@ The clean-install audit passed 229 tests with isolated PostgreSQL, Ruff lint and
 The separate release candidate consolidates the README and includes a simulated request-to-review demonstration. The audited local implementation and learning package remain preserved. External runtime and production validation remain pending. See [the completion roadmap](docs/RELEASE_ROADMAP.md). Publication requires owner approval.
 
 The v0.1 candidate clean-install verification passed 230 tests with isolated PostgreSQL, Ruff checks, the daily-plan check, both local demos and the installed-wheel smoke test. Docker and GPU runtime acceptance remain pending.
+
+## v0.2 cloud inference milestone
+
+Native Anthropic transport, experiment labels, usage estimates and a process local spending guard are implemented on the milestone branch. Offline verification is recorded in the release review. Live benchmark and provider billing validation await model and cap approval.
+
+Offline verification passed 248 tests with isolated PostgreSQL, plus Ruff lint and formatting and the lockfile check. Provider responses were mocked. No live cloud requests or provider billing measurements have been made. Live validation requires approval of a model and spending cap.
+
+## Structured response investigation
+
+The first live request returned measured telemetry and end_turn, but the benchmark rejected the response. Its text was not retained. The benchmark now requests a schema and validates it with Pydantic, with sanitized diagnostics. One request remains under the existing ledger. Live streaming and structured schema validation remain pending approval.
+
+## v0.2 live smoke validation
+
+The streaming structured request passed on Claude Haiku 4.5. Both approved attempts are consumed. The streaming request reported 189 input tokens, 8 output tokens, 935.38 ms TTFT and 1021.37 ms total latency. Combined estimated cost was $0.000345. See [release review](docs/V0_2_RELEASE_REVIEW.md). Nonstreaming schema compliance remains unverified live.
+
+The separately authorized nonstreaming schema smoke passed with 189 input tokens, 8 output tokens and 879.93 ms latency. Total estimated expenditure across three requests is $0.000574. Both authorizations are consumed.

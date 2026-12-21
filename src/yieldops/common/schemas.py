@@ -30,6 +30,13 @@ class InferenceRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    experiment_id: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=128,
+        pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*$",
+    )
+    stream: bool = True
     prompt: str = Field(min_length=1, max_length=16_000)
     model_name: str = Field(default="yieldops-simulator", min_length=1, max_length=128)
     tenant_id: str | None = Field(default=None, min_length=1, max_length=128)
@@ -43,6 +50,12 @@ class InferenceTelemetry(BaseModel):
     """Request-level performance metadata without prompt or output contents."""
 
     request_id: UUID
+    experiment_id: str | None = None
+    provider: str | None = None
+    estimated_cost_usd: float | None = Field(default=None, ge=0)
+    pricing_source: str | None = None
+    stop_reason: str | None = None
+    content_block_types: list[str] = Field(default_factory=list)
     timestamp_utc: datetime
     model_name: str
     tenant_id: str | None

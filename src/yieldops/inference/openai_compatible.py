@@ -16,15 +16,8 @@ from yieldops.common.schemas import (
     InferenceTelemetry,
     MetricProvenance,
 )
+from yieldops.inference.errors import InferenceBackendError
 from yieldops.telemetry.tracing import Tracing
-
-
-class InferenceBackendError(RuntimeError):
-    """Backend failure carrying prompt-free telemetry for the failed request."""
-
-    def __init__(self, telemetry: InferenceTelemetry) -> None:
-        super().__init__("inference backend request failed")
-        self.telemetry = telemetry
 
 
 class OpenAICompatibleBackend:
@@ -176,6 +169,8 @@ class OpenAICompatibleBackend:
     ) -> InferenceTelemetry:
         return InferenceTelemetry(
             request_id=request_id,
+            experiment_id=request.experiment_id,
+            provider="openai_compatible",
             timestamp_utc=datetime.now(timezone.utc),
             model_name=request.model_name,
             tenant_id=request.tenant_id,

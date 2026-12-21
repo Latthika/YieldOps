@@ -14,6 +14,8 @@ class PrometheusMetrics:
         self._latency_buckets: dict[str, list[int]] = defaultdict(lambda: [0] * 11)
         self._latency_sums: dict[str, float] = defaultdict(float)
         self._latency_counts: dict[str, int] = defaultdict(int)
+        self._token_counts: dict[tuple[str, str], int] = defaultdict(int)
+        self._estimated_cost: dict[str, float] = defaultdict(float)
         self._lock = Lock()
 
     def record(self, telemetry: InferenceTelemetry) -> None:
@@ -21,6 +23,16 @@ class PrometheusMetrics:
         outcome = "success" if telemetry.success else "failure"
         with self._lock:
             self._requests[(provenance, outcome)] += 1
+            for direction, count in (
+                ("input", telemetry.input_tokens),
+                ("output", telemetry.output_tokens),
+            ):
+                if count is not None and telemetry.token_count_provenance is not None:
+                    self._token_counts[
+                        (telemetry.token_count_provenance.value, direction)
+                    ] += count
+            if telemetry.estimated_cost_usd is not None:
+                self._estimated_cost[provenance] += telemetry.estimated_cost_usd
             if telemetry.end_to_end_latency_ms is not None:
                 seconds = telemetry.end_to_end_latency_ms / 1_000
                 buckets = (0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10)
@@ -39,6 +51,8 @@ class PrometheusMetrics:
             }
             latency_sums = dict(self._latency_sums)
             latency_counts = dict(self._latency_counts)
+            token_counts = dict(self._token_counts)
+            costs = dict(self._estimated_cost)
 
         lines = [
             "# HELP yieldops_inference_requests_total Inference requests handled by this API process.",
@@ -67,5 +81,21 @@ class PrometheusMetrics:
             )
             lines.append(
                 f'yieldops_inference_latency_seconds_count{{provenance="{provenance}"}} {latency_counts[provenance]}'
+            )
+        lines += [
+            "# HELP yieldops_inference_tokens_total Reported or simulated token counts.",
+            "# TYPE yieldops_inference_tokens_total counter",
+        ]
+        for (provenance, direction), count in sorted(token_counts.items()):
+            lines.append(
+                f'yieldops_inference_tokens_total{{provenance="{provenance}",direction="{direction}"}} {count}'
+            )
+        lines += [
+            "# HELP yieldops_inference_estimated_cost_usd_total Estimated cost, not billing.",
+            "# TYPE yieldops_inference_estimated_cost_usd_total counter",
+        ]
+        for provenance, cost in sorted(costs.items()):
+            lines.append(
+                f'yieldops_inference_estimated_cost_usd_total{{timing_provenance="{provenance}"}} {cost:.12g}'
             )
         return "\n".join(lines) + "\n"
