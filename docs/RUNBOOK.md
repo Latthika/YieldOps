@@ -22,7 +22,7 @@ docker compose logs --tail=100 yieldops-api
 docker compose down
 ```
 
-The `yieldops-data` named volume stores the SQLite database and survives ordinary `docker compose down`. `docker compose down --volumes` deletes that data; use it only when intentionally discarding the local telemetry history. The image has not yet been built on the current development host because Docker is unavailable.
+The `yieldops-data` named volume stores the SQLite database and survives ordinary `docker compose down`. `docker compose down --volumes` deletes that data; use it only when intentionally discarding the local telemetry history. The image build and isolated smoke passed in v0.1 GitHub CI. The current development host lacks Docker.
 
 ## Read operational data
 

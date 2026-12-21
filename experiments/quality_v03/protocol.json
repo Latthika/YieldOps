@@ -1,0 +1,76 @@
+{
+  "protocol_version": "1.1.0",
+  "experiment_id": "yieldops-v03-banking77",
+  "dataset": {
+    "name": "BANKING77",
+    "source": "https://github.com/PolyAI-LDN/task-specific-datasets",
+    "revision": "9d081458ff52e53cf7e848f414e6e9344e4e6696",
+    "license": "CC-BY-4.0",
+    "train_sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+    "test_sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "labels": 77
+  },
+  "seed": 20261115,
+  "split": "normalize NFKC casefold whitespace; deduplicate training by normalized text; reject conflicting labels; within each class sort SHA256(seed:text) and assign first 20% to dev; official test held out",
+  "test_overlap": "At final evaluation remove normalized text overlap with train or dev and report exclusions; reject conflicting duplicates",
+  "baseline": {
+    "tfidf_ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 40000,
+    "logistic_C": 4.0,
+    "max_iter": 400
+  },
+  "routing": {
+    "thresholds": [
+      0.0,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "min_accuracy": 0.8,
+    "max_accuracy_loss_vs_cloud": 0.02,
+    "max_failure_rate": 0.01,
+    "max_p95_latency_ms": 3000,
+    "selection": "On dev only, minimize estimated cloud cost subject to gates; ties prefer lower fallback; freeze selected threshold before test; withhold if no feasible policy",
+    "fallback": "Route low confidence or invalid local outputs to cloud; count both attempts' latency and cloud cost",
+    "local_cost": "Cloud spend only; local hardware and energy unmeasured",
+    "local_policy": "E1 logistic regression maximum predicted probability; no calibration fitted yet. E2/E3 are separate always-local comparisons.",
+    "invalid_local": "An unknown label, failed request or confidence below threshold triggers fallback."
+  },
+  "uncertainty": {
+    "method": "paired example bootstrap, percentile 95% interval",
+    "replicates": 2000
+  },
+  "conditions": {
+    "E0": "majority training label",
+    "E1": "TF-IDF logistic regression",
+    "E2": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "E3": "mlx-community/Qwen2.5-7B-Instruct-4bit (proposed, not downloaded)",
+    "E4": "claude-haiku-4-5-20251001 (approval required)",
+    "E5": "confidence routing with cloud fallback"
+  },
+  "heldout_policy": "Do not score official test until protocol and dev-selected threshold are frozen and live plan is approved",
+  "live_sample": {
+    "per_class_per_split": 1,
+    "splits": [
+      "development",
+      "heldout"
+    ],
+    "seed": 20261115,
+    "cloud_requests": 154,
+    "retries": 0,
+    "max_prompt_utf8_bytes": 4096,
+    "framing_reserve_tokens": 1024,
+    "max_output_tokens": 32,
+    "input_usd_per_million": 1,
+    "output_usd_per_million": 5,
+    "proposed_cap_usd": 0.82,
+    "approval_required": true
+  },
+  "output_parser": "Accept exact label text or a JSON array containing exactly one exact label. Reject all other outputs. Revised on development evidence before heldout evaluation."
+}

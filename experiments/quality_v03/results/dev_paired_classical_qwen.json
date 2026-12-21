@@ -1,0 +1,11 @@
+{
+  "split": "balanced development sample",
+  "sample_count": 77,
+  "E1_accuracy": 0.8701298701298701,
+  "E2_accuracy": 0.19480519480519481,
+  "E1_minus_E2_paired_bootstrap_95pct": [
+    0.5584415584415584,
+    0.7792207792207793
+  ],
+  "interpretation": "Exploratory development comparison; one example per class. No held-out inference."
+}

@@ -406,3 +406,11 @@ Use the existing synchronous backend contract with a native HTTP Messages adapte
 ## Structured validation
 
 Use the Messages API output_config.format schema for synthetic structured requests and validate locally. Retain the original ledger across attempts. Response capture requires explicit opt in and private local storage.
+
+## v0.3 — start with interpretable intent routing
+
+Use BANKING77 for a bounded English intent task and reserve the official test split. Use TF-IDF logistic probabilities as the initial routing score, without claiming calibration. Select thresholds on development pairs only. Keep hardware and energy costs unmeasured and require explicit authorization for live calls. IncidentIQ refers to the independent RAG incident root-cause project.
+
+## v0.3 — retain the zero-fallback result
+
+The development-selected threshold was 0.0. Preserve the held-out result and avoid retuning on it. Any future adaptive policy needs a new development protocol and untouched evaluation data.

@@ -1,0 +1,109 @@
+{
+  "split": "balanced development only",
+  "sample_count": 77,
+  "bootstrap": {
+    "method": "paired ordinary example bootstrap percentile 95%",
+    "replicates": 2000,
+    "seed": 20261115,
+    "policies": {
+      "classical": {
+        "accuracy": [
+          0.7922077922077922,
+          0.935064935064935
+        ],
+        "macro_f1": [
+          0.4636363636363637,
+          0.6038961038961039
+        ]
+      },
+      "qwen": {
+        "accuracy": [
+          0.11688311688311688,
+          0.2857142857142857
+        ],
+        "macro_f1": [
+          0.055328798185941046,
+          0.13098330241187384
+        ]
+      }
+    },
+    "differences": {
+      "classical minus qwen": {
+        "accuracy": [
+          0.5584415584415585,
+          0.7792207792207791
+        ],
+        "macro_f1": [
+          0.3699134199134199,
+          0.5131500534097937
+        ]
+      }
+    }
+  },
+  "outcome_group_counts": {
+    "qwen_only": 1,
+    "classical_only": 53,
+    "both_wrong": 9,
+    "both_correct": 14
+  },
+  "representative_disagreements": {
+    "qwen_only": [
+      {
+        "id": "024690d09eb5fe18c179f18a7dfa87bfb995092c3aec23227b910667af936a31",
+        "truth": "cancel_transfer",
+        "classical": "transfer_into_account",
+        "qwen": "cancel_transfer",
+        "qwen_failed": false
+      }
+    ],
+    "classical_only": [
+      {
+        "id": "05be6c60550d70a654ad21bbbacfca438d95dc632057278bab62b260128a9a0e",
+        "truth": "direct_debit_payment_not_recognised",
+        "classical": "direct_debit_payment_not_recognised",
+        "qwen": "balance_not_updated_after_cheque_or_cash_deposit",
+        "qwen_failed": false
+      },
+      {
+        "id": "05eb3eaa08855d6cdaa623f6d8e1fd628502f6b457b658e0ed0bd206913bf765",
+        "truth": "verify_source_of_funds",
+        "classical": "verify_source_of_funds",
+        "qwen": "top_up_failed",
+        "qwen_failed": false
+      },
+      {
+        "id": "07d6ffcfa4781b8eb86249d103d83499fb0514d187996bdbcdbf96a94b1b58fc",
+        "truth": "pin_blocked",
+        "classical": "pin_blocked",
+        "qwen": "balance_not_updated_after_bank_transfer",
+        "qwen_failed": false
+      }
+    ],
+    "both_wrong": [
+      {
+        "id": "0634461951cbc76d2fcf6ab4b378705c16842d85a94238fcd5aafad31e11521a",
+        "truth": "declined_cash_withdrawal",
+        "classical": "declined_card_payment",
+        "qwen": "declined_card_payment",
+        "qwen_failed": false
+      },
+      {
+        "id": "18d0b84de994527ac61aaa11e47039eb3d59f8cf0fa408fd6ddcf3f17afe7b3e",
+        "truth": "visa_or_mastercard",
+        "classical": "why_verify_identity",
+        "qwen": null,
+        "qwen_failed": false
+      },
+      {
+        "id": "804973e55968aa98765844b5d339886a02b6591559f6278d5d21e394c3d5e705",
+        "truth": "card_acceptance",
+        "classical": "card_payment_fee_charged",
+        "qwen": null,
+        "qwen_failed": false
+      }
+    ]
+  },
+  "cloud_results": "pending",
+  "heldout_results": "unscored",
+  "note": "Examples are label disagreements with hashed IDs; raw text remains in the licensed local dataset."
+}
