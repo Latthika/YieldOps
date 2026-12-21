@@ -1,0 +1,23 @@
+{
+  "training_count": 8030,
+  "development_count": 1969,
+  "official_test_count": 3080,
+  "overlap_or_duplicate_excluded": 8,
+  "eligible_test_count": 3072,
+  "classes": 77,
+  "cloud_allocation": {
+    "development": 77,
+    "heldout": 77
+  },
+  "heldout_usage": "hash, overlap and sample feasibility checks only",
+  "sample_fingerprints": {
+    "development": "a6872ba52cc944bb0fb45f05789f2c6bca58cb5871da76699d992c887a1e4c48",
+    "heldout": "97b81f619dfa2152d0414069e9b5900106214807a31b9c2d2ab54532c710f9e2"
+  },
+  "protocol_fingerprint": "7d820ab1d3e6d092ba2132aa5555ed14a2993051cbb597b170d81d73408b1b08",
+  "model": "claude-haiku-4-5-20251001",
+  "max_requests": 154,
+  "cap_usd": 0.82,
+  "retries": 0,
+  "max_output_tokens": 32
+}

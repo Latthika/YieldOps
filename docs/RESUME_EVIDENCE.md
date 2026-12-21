@@ -25,3 +25,14 @@ Evidence — `experiments/results/milestone_4_concurrency.json`, `experiments/re
 **Situation** — Capacity planning needs a demand forecast with an interpretable baseline. **Task** — Evaluate a seasonal method without leaking future observations. **Action** — Used a time-ordered 504-hour training period and 168-hour holdout from generated demand, then compared seasonal-naive and last-value forecasts. **Result** — Holdout MAE was 8.381 versus 16.429 requests. This result applies to the synthetic series and needs validation on real demand.
 
 Evidence — `datasets/synthetic/workload_demand_hourly.csv`, `experiments/configs/milestone_3_baselines.json`, `experiments/results/milestone_3_baselines.json`, `experiments/results/milestone_3_baselines.md`.
+
+## v0.3 intent evaluation
+
+- Built a reproducible, matched BANKING77 evaluation across classical ML, local Qwen and cloud Claude, with development-only threshold selection and paired uncertainty estimates.
+- On a balanced 77-example held-out sample, logistic regression scored 71/77, Claude 58/77 and Qwen 21/77. The selected policy used no cloud fallback and matched the classical baseline. This small sample does not establish broader superiority or operational savings.
+
+Evidence — [evaluation review](V03_EVALUATION_REVIEW.md), [corrected results](../experiments/quality_v03/results/live_review_v2.json), and [protocol](../experiments/quality_v03/protocol.json).
+
+Use the observed counts as task-specific descriptive evidence. The macro-F1 bootstrap intervals were flagged in the audit and should not be cited as confidence bounds. The reporting amendment preserves the original findings.
+
+The [statistical amendment](V03_STATISTICAL_AMENDMENT.md) provides corrected paired accuracy reporting. Original macro-F1 bootstrap intervals are invalid and retained only for historical audit.

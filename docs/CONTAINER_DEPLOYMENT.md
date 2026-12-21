@@ -6,6 +6,8 @@
 
 `compose.yaml` publishes the API only on host loopback at `127.0.0.1:8000`. It enables a read-only root filesystem, a small temporary filesystem, drops Linux capabilities, blocks privilege escalation, and caps the process count. Inference defaults to the simulator. SQLite telemetry and agent checkpoints use a named volume at `/var/lib/yieldops`; ordinary `docker compose down` retains it, while `docker compose down --volumes` deletes it. The image includes the backup/restore maintenance scripts. `.dockerignore` keeps virtual environments, caches, model weights, local environment files, and the learning archive out of the build context.
 
+The v0.1 GitHub CI container job passed image build, isolated smoke and Prometheus rule tests. The authoring Mac lacks Docker. Full Compose networking and recovery still require separate verification. Historical local checks below describe that host.
+
 ## Run on a machine with Docker Engine and Compose
 
 ```sh

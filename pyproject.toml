@@ -35,6 +35,9 @@ tracing = [
     "opentelemetry-exporter-otlp-proto-http==1.45.2",
     "opentelemetry-sdk==1.45.2",
 ]
+research = [
+    "scikit-learn>=1.6,<1.10",
+]
 
 [dependency-groups]
 dev = [

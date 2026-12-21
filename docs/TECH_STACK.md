@@ -8,14 +8,14 @@
 | HTTPX | Runtime OpenAI-compatible adapter; async synthetic workload client | Runtime dependency; test/mock transport is used in tests. |
 | pytest / HTTPX | Unit and TestClient/in-process integration tests | Development dependencies. |
 | Python standard library | Async dispatch, threading, timing, percentiles, median/MAD, synthetic data, forecasting, JSON/CSV | Used directly. |
-| Prometheus + Grafana | Optional Compose profile, scrape config, provisioned dashboard | Configured locally; container scrape and dashboard rendering are unverified because Docker is unavailable. |
+| Prometheus + Grafana | Optional Compose profile, scrape config, provisioned dashboard | Configured locally; full container scrape and dashboard rendering remain unverified locally. |
 | MLX / MLX-LM | Optional Apple Silicon real-model runtime | MLX 0.33.0 / MLX-LM 0.32.2 installed in workspace environment; model cached locally and excluded from package/public repo; live run verified. |
 | NVIDIA CUDA / vLLM | NVIDIA GPU inference | Not available on this Apple Silicon host; remote GPU host not provisioned. |
 | PostgreSQL | Shared telemetry | Optional Psycopg store; PostgreSQL 16.2 concurrent retention and reopen test passed. |
 | OpenTelemetry / Jaeger | Distributed tracing | Optional OTLP export; native Jaeger verification passed. |
 | LangGraph / agents | Optional `agents` extra (`uv sync --extra agents`) | Five-role assessment workflow with human approval pause; no infrastructure execution tools. |
 | LangGraph SQLite checkpointer | Included in optional `agents` extra | In-memory by default; optional single-host durable checkpoints and idempotent same-decision approvals. SQLite stores token digests and decision/results. Not encrypted or multi-host. |
-| Docker / Compose | Local deployment template | Multi-stage image and loopback-only hardened Compose config; image build is not verified because Docker is unavailable on the authoring host. |
+| Docker / Compose | Local deployment template | Multi-stage image and loopback-only hardened Compose config; v0.1 image build and smoke passed in GitHub CI; Docker unavailable on authoring host. |
 | SQLite | Python standard library | Optional bounded persistent telemetry store; configured through `YIELDOPS_TELEMETRY_DB_PATH`; local, single-host storage. |
 | SQLite online backup API | Python standard library | `scripts/backup_sqlite.py` creates integrity-checked snapshots without copying live WAL files directly. No schedule or off-host replication is configured. |
 | Ruff | Pinned development dependency `ruff==0.17.7` | Lint and format checks in local development and GitHub Actions CI. |

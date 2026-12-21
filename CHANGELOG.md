@@ -493,3 +493,27 @@ Added schema configuration, strict Pydantic validation, sanitized diagnostics, o
 Recorded the streaming smoke results and independent telemetry checks in the release review. Preserved the private capture and cumulative ledger locally.
 
 Recorded the successful live nonstreaming schema smoke and separate one-use authorization. Updated the release review and architecture.
+
+## Unreleased — v0.3 offline quality foundation
+
+Added pinned BANKING77 ingestion, deterministic development splitting, a TF-IDF logistic baseline, paired quality and routing analysis, and a durable request reservation ledger. Added offline tests and the v0.3 protocol, dataset review, live approval plan and learning guide. Ran the existing cached Qwen 0.5B on a balanced development sample and preserved failed setup and strict-format results. No paid requests or new model downloads were made.
+
+## Unreleased — v0.3 authorized study preparation
+
+Added guarded staged execution, development-only calibration, paired bootstrap analysis, persistent spending reconciliation and private report generation. Preflight passed. Live calls remain pending the securely exported local credential.
+
+## Unreleased — v0.3 live evaluation evidence
+
+Added sanitized aggregate results for 154 authorized Haiku requests, paired held-out comparisons and spending reconciliation. The frozen zero-threshold policy made no fallback calls.
+
+## v0.3.0 — representative intent evaluation
+
+Added pinned BANKING77 evaluation, classical and LLM comparisons, development-only calibration, paired bootstrap analysis and guarded cloud request accounting. The 77-example held-out sample favored logistic regression. The selected zero-threshold routing replay matched classical predictions without fallback. See the evaluation review for limitations and estimated cloud expenditure.
+
+## Unreleased — v0.3 audit finding
+
+Documented the macro-F1 bootstrap limitation and paused release publication. Historical evaluation evidence remains unchanged.
+
+## v0.3.0 statistical reporting amendment
+
+Invalidated fixed-label macro-F1 bootstrap intervals, added paired accuracy intervals and exact McNemar counts, and preserved original results. Predictions and routing policy are unchanged.

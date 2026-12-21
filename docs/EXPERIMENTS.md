@@ -122,3 +122,13 @@ The runner defaults to interleaved trial order with seed 42. Set `--trial-order 
 The paired runner alternates two already-running endpoints using seeded, balanced rounds. Each endpoint receives one excluded warmup. A local run completed 24/24 measured requests per variant across four rounds at concurrency 1. Both scored zero strict task successes. Median trial P95 was 216.82 ms for 4-bit and 1521.11 ms for derived 2-bit. Both model servers were resident on the same Apple M4, so memory pressure and shared hardware may affect timings. No cost rate was supplied. The decision withheld selection.
 
 See the [baseline](../experiments/results/mlx_paired_baseline.json), [candidate](../experiments/results/mlx_paired_candidate.json) and [decision](../experiments/results/mlx_paired_decision.json). Run `python -m scripts.run_paired_model_trials --help` for the required endpoint and provenance arguments. The runner does not start or change servers.
+
+## v0.3 BANKING77 intent evaluation
+
+The pinned protocol and sanitized results are in [quality_v03](../experiments/quality_v03/). One example per class was selected for each of development and held-out evaluation. On 77 held-out examples, logistic regression scored 71/77, Claude Haiku 58/77 and Qwen 0.5B 21/77. The frozen threshold of 0.0 used the classical model throughout. Offline replay had zero fallbacks and the same predictions as always-classical.
+
+The study used 154 cloud requests and estimated $0.107754 in cloud token charges. This is a usage-based estimate. Replay cost excludes local hardware and energy and does not establish production savings. See the [audit](V03_EVALUATION_REVIEW.md) for timing boundaries, uncertainty and failures.
+
+The final audit found the macro-F1 bootstrap intervals unsuitable for inference with one example per class. Historical outputs are preserved. See [the audit](V03_EVALUATION_REVIEW.md).
+
+The [statistical amendment](V03_STATISTICAL_AMENDMENT.md) provides corrected paired accuracy reporting. Original macro-F1 bootstrap intervals are invalid and retained only for historical audit.

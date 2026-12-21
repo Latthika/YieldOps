@@ -1,0 +1,1044 @@
+{
+  "experiment_id": "yieldops-v03-banking77",
+  "condition": "E2",
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "model_revision_expected": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+  "revision_verification": "Pinned local snapshot path supplied to server and request",
+  "split": "development_balanced_one_per_class",
+  "dataset_sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+  "seed": 20261115,
+  "timing": "Sequential streaming adapter timings; failures use observed adapter latency",
+  "local_energy_cost": "unmeasured",
+  "cloud_requests": 0,
+  "heldout_evaluated": false,
+  "metrics": {
+    "sample_count": 77,
+    "correct_count": 15,
+    "invalid_prediction_count": 17,
+    "accuracy": 0.19480519480519481,
+    "macro_f1": 0.1331168831168831,
+    "labels": [
+      "Refund_not_showing_up",
+      "activate_my_card",
+      "age_limit",
+      "apple_pay_or_google_pay",
+      "atm_support",
+      "automatic_top_up",
+      "balance_not_updated_after_bank_transfer",
+      "balance_not_updated_after_cheque_or_cash_deposit",
+      "beneficiary_not_allowed",
+      "cancel_transfer",
+      "card_about_to_expire",
+      "card_acceptance",
+      "card_arrival",
+      "card_delivery_estimate",
+      "card_linking",
+      "card_not_working",
+      "card_payment_fee_charged",
+      "card_payment_not_recognised",
+      "card_payment_wrong_exchange_rate",
+      "card_swallowed",
+      "cash_withdrawal_charge",
+      "cash_withdrawal_not_recognised",
+      "change_pin",
+      "compromised_card",
+      "contactless_not_working",
+      "country_support",
+      "declined_card_payment",
+      "declined_cash_withdrawal",
+      "declined_transfer",
+      "direct_debit_payment_not_recognised",
+      "disposable_card_limits",
+      "edit_personal_details",
+      "exchange_charge",
+      "exchange_rate",
+      "exchange_via_app",
+      "extra_charge_on_statement",
+      "failed_transfer",
+      "fiat_currency_support",
+      "get_disposable_virtual_card",
+      "get_physical_card",
+      "getting_spare_card",
+      "getting_virtual_card",
+      "lost_or_stolen_card",
+      "lost_or_stolen_phone",
+      "order_physical_card",
+      "passcode_forgotten",
+      "pending_card_payment",
+      "pending_cash_withdrawal",
+      "pending_top_up",
+      "pending_transfer",
+      "pin_blocked",
+      "receiving_money",
+      "request_refund",
+      "reverted_card_payment?",
+      "supported_cards_and_currencies",
+      "terminate_account",
+      "top_up_by_bank_transfer_charge",
+      "top_up_by_card_charge",
+      "top_up_by_cash_or_cheque",
+      "top_up_failed",
+      "top_up_limits",
+      "top_up_reverted",
+      "topping_up_by_card",
+      "transaction_charged_twice",
+      "transfer_fee_charged",
+      "transfer_into_account",
+      "transfer_not_received_by_recipient",
+      "transfer_timing",
+      "unable_to_verify_identity",
+      "verify_my_identity",
+      "verify_source_of_funds",
+      "verify_top_up",
+      "virtual_card_not_working",
+      "visa_or_mastercard",
+      "why_verify_identity",
+      "wrong_amount_of_cash_received",
+      "wrong_exchange_rate_for_cash_withdrawal"
+    ],
+    "confusion_matrix": {
+      "Refund_not_showing_up": {
+        "Refund_not_showing_up": 1
+      },
+      "activate_my_card": {
+        "activate_my_card": 1
+      },
+      "age_limit": {
+        "invalid": 1
+      },
+      "apple_pay_or_google_pay": {
+        "top_up_failed": 1
+      },
+      "atm_support": {
+        "atm_support": 1
+      },
+      "automatic_top_up": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "balance_not_updated_after_bank_transfer": {
+        "transfer_not_received_by_recipient": 1
+      },
+      "balance_not_updated_after_cheque_or_cash_deposit": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "beneficiary_not_allowed": {
+        "change_pin": 1
+      },
+      "cancel_transfer": {
+        "cancel_transfer": 1
+      },
+      "card_about_to_expire": {
+        "invalid": 1
+      },
+      "card_acceptance": {
+        "invalid": 1
+      },
+      "card_arrival": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "card_delivery_estimate": {
+        "card_swallowed": 1
+      },
+      "card_linking": {
+        "invalid": 1
+      },
+      "card_not_working": {
+        "invalid": 1
+      },
+      "card_payment_fee_charged": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "card_payment_not_recognised": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "card_payment_wrong_exchange_rate": {
+        "invalid": 1
+      },
+      "card_swallowed": {
+        "invalid": 1
+      },
+      "cash_withdrawal_charge": {
+        "atm_support": 1
+      },
+      "cash_withdrawal_not_recognised": {
+        "cash_withdrawal_not_recognised": 1
+      },
+      "change_pin": {
+        "change_pin": 1
+      },
+      "compromised_card": {
+        "balance_not_updated_after_bank_transfer": 1
+      },
+      "contactless_not_working": {
+        "contactless_not_working": 1
+      },
+      "country_support": {
+        "card_acceptance": 1
+      },
+      "declined_card_payment": {
+        "card_payment_wrong_exchange_rate": 1
+      },
+      "declined_cash_withdrawal": {
+        "declined_card_payment": 1
+      },
+      "declined_transfer": {
+        "declined_transfer": 1
+      },
+      "direct_debit_payment_not_recognised": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "disposable_card_limits": {
+        "disposable_card_limits": 1
+      },
+      "edit_personal_details": {
+        "change_pin": 1
+      },
+      "exchange_charge": {
+        "exchange_rate": 1
+      },
+      "exchange_rate": {
+        "exchange_rate": 1
+      },
+      "exchange_via_app": {
+        "change_pin": 1
+      },
+      "extra_charge_on_statement": {
+        "extra_charge_on_statement": 1
+      },
+      "failed_transfer": {
+        "invalid": 1
+      },
+      "fiat_currency_support": {
+        "invalid": 1
+      },
+      "get_disposable_virtual_card": {
+        "disposable_card_limits": 1
+      },
+      "get_physical_card": {
+        "pin_blocked": 1
+      },
+      "getting_spare_card": {
+        "invalid": 1
+      },
+      "getting_virtual_card": {
+        "invalid": 1
+      },
+      "lost_or_stolen_card": {
+        "declined_card_payment": 1
+      },
+      "lost_or_stolen_phone": {
+        "declined_card_payment": 1
+      },
+      "order_physical_card": {
+        "card_acceptance": 1
+      },
+      "passcode_forgotten": {
+        "disposable_card_limits": 1
+      },
+      "pending_card_payment": {
+        "invalid": 1
+      },
+      "pending_cash_withdrawal": {
+        "pending_top_up": 1
+      },
+      "pending_top_up": {
+        "top_up_failed": 1
+      },
+      "pending_transfer": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "pin_blocked": {
+        "balance_not_updated_after_bank_transfer": 1
+      },
+      "receiving_money": {
+        "invalid": 1
+      },
+      "request_refund": {
+        "Refund_not_showing_up": 1
+      },
+      "reverted_card_payment?": {
+        "cancel_transfer": 1
+      },
+      "supported_cards_and_currencies": {
+        "invalid": 1
+      },
+      "terminate_account": {
+        "invalid": 1
+      },
+      "top_up_by_bank_transfer_charge": {
+        "pending_top_up": 1
+      },
+      "top_up_by_card_charge": {
+        "invalid": 1
+      },
+      "top_up_by_cash_or_cheque": {
+        "top_up_failed": 1
+      },
+      "top_up_failed": {
+        "top_up_failed": 1
+      },
+      "top_up_limits": {
+        "top_up_failed": 1
+      },
+      "top_up_reverted": {
+        "cancel_transfer": 1
+      },
+      "topping_up_by_card": {
+        "top_up_failed": 1
+      },
+      "transaction_charged_twice": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "transfer_fee_charged": {
+        "failed_transfer": 1
+      },
+      "transfer_into_account": {
+        "balance_not_updated_after_bank_transfer": 1
+      },
+      "transfer_not_received_by_recipient": {
+        "balance_not_updated_after_cheque_or_cash_deposit": 1
+      },
+      "transfer_timing": {
+        "pending_transfer": 1
+      },
+      "unable_to_verify_identity": {
+        "verify_my_identity": 1
+      },
+      "verify_my_identity": {
+        "verify_my_identity": 1
+      },
+      "verify_source_of_funds": {
+        "top_up_failed": 1
+      },
+      "verify_top_up": {
+        "verify_top_up": 1
+      },
+      "virtual_card_not_working": {
+        "disposable_card_limits": 1
+      },
+      "visa_or_mastercard": {
+        "invalid": 1
+      },
+      "why_verify_identity": {
+        "verify_my_identity": 1
+      },
+      "wrong_amount_of_cash_received": {
+        "balance_not_updated_after_bank_transfer": 1
+      },
+      "wrong_exchange_rate_for_cash_withdrawal": {
+        "balance_not_updated_after_bank_transfer": 1
+      }
+    },
+    "per_class_accuracy": {
+      "Refund_not_showing_up": 1.0,
+      "activate_my_card": 1.0,
+      "age_limit": 0.0,
+      "apple_pay_or_google_pay": 0.0,
+      "atm_support": 1.0,
+      "automatic_top_up": 0.0,
+      "balance_not_updated_after_bank_transfer": 0.0,
+      "balance_not_updated_after_cheque_or_cash_deposit": 1.0,
+      "beneficiary_not_allowed": 0.0,
+      "cancel_transfer": 1.0,
+      "card_about_to_expire": 0.0,
+      "card_acceptance": 0.0,
+      "card_arrival": 0.0,
+      "card_delivery_estimate": 0.0,
+      "card_linking": 0.0,
+      "card_not_working": 0.0,
+      "card_payment_fee_charged": 0.0,
+      "card_payment_not_recognised": 0.0,
+      "card_payment_wrong_exchange_rate": 0.0,
+      "card_swallowed": 0.0,
+      "cash_withdrawal_charge": 0.0,
+      "cash_withdrawal_not_recognised": 1.0,
+      "change_pin": 1.0,
+      "compromised_card": 0.0,
+      "contactless_not_working": 1.0,
+      "country_support": 0.0,
+      "declined_card_payment": 0.0,
+      "declined_cash_withdrawal": 0.0,
+      "declined_transfer": 1.0,
+      "direct_debit_payment_not_recognised": 0.0,
+      "disposable_card_limits": 1.0,
+      "edit_personal_details": 0.0,
+      "exchange_charge": 0.0,
+      "exchange_rate": 1.0,
+      "exchange_via_app": 0.0,
+      "extra_charge_on_statement": 1.0,
+      "failed_transfer": 0.0,
+      "fiat_currency_support": 0.0,
+      "get_disposable_virtual_card": 0.0,
+      "get_physical_card": 0.0,
+      "getting_spare_card": 0.0,
+      "getting_virtual_card": 0.0,
+      "lost_or_stolen_card": 0.0,
+      "lost_or_stolen_phone": 0.0,
+      "order_physical_card": 0.0,
+      "passcode_forgotten": 0.0,
+      "pending_card_payment": 0.0,
+      "pending_cash_withdrawal": 0.0,
+      "pending_top_up": 0.0,
+      "pending_transfer": 0.0,
+      "pin_blocked": 0.0,
+      "receiving_money": 0.0,
+      "request_refund": 0.0,
+      "reverted_card_payment?": 0.0,
+      "supported_cards_and_currencies": 0.0,
+      "terminate_account": 0.0,
+      "top_up_by_bank_transfer_charge": 0.0,
+      "top_up_by_card_charge": 0.0,
+      "top_up_by_cash_or_cheque": 0.0,
+      "top_up_failed": 1.0,
+      "top_up_limits": 0.0,
+      "top_up_reverted": 0.0,
+      "topping_up_by_card": 0.0,
+      "transaction_charged_twice": 0.0,
+      "transfer_fee_charged": 0.0,
+      "transfer_into_account": 0.0,
+      "transfer_not_received_by_recipient": 0.0,
+      "transfer_timing": 0.0,
+      "unable_to_verify_identity": 0.0,
+      "verify_my_identity": 1.0,
+      "verify_source_of_funds": 0.0,
+      "verify_top_up": 1.0,
+      "virtual_card_not_working": 0.0,
+      "visa_or_mastercard": 0.0,
+      "why_verify_identity": 0.0,
+      "wrong_amount_of_cash_received": 0.0,
+      "wrong_exchange_rate_for_cash_withdrawal": 0.0
+    },
+    "failure_rate": 0.0,
+    "coverage": 0.7792207792207793,
+    "p95_latency_ms": 112.31220799527364,
+    "estimated_cloud_cost_usd": 0.0,
+    "estimated_cloud_cost_per_correct_usd": 0.0,
+    "reported_input_tokens": 41105,
+    "reported_output_tokens": 565,
+    "token_usage_available_count": 77,
+    "ttft_available_count": 77,
+    "mean_ttft_ms": 39.83045786988843,
+    "mean_output_tokens_per_second": 98.10902541027112,
+    "per_class_f1": {
+      "Refund_not_showing_up": 0.6666666666666666,
+      "activate_my_card": 1.0,
+      "age_limit": 0.0,
+      "apple_pay_or_google_pay": 0.0,
+      "atm_support": 0.6666666666666666,
+      "automatic_top_up": 0.0,
+      "balance_not_updated_after_bank_transfer": 0.0,
+      "balance_not_updated_after_cheque_or_cash_deposit": 0.2,
+      "beneficiary_not_allowed": 0.0,
+      "cancel_transfer": 0.5,
+      "card_about_to_expire": 0.0,
+      "card_acceptance": 0.0,
+      "card_arrival": 0.0,
+      "card_delivery_estimate": 0.0,
+      "card_linking": 0.0,
+      "card_not_working": 0.0,
+      "card_payment_fee_charged": 0.0,
+      "card_payment_not_recognised": 0.0,
+      "card_payment_wrong_exchange_rate": 0.0,
+      "card_swallowed": 0.0,
+      "cash_withdrawal_charge": 0.0,
+      "cash_withdrawal_not_recognised": 1.0,
+      "change_pin": 0.4,
+      "compromised_card": 0.0,
+      "contactless_not_working": 1.0,
+      "country_support": 0.0,
+      "declined_card_payment": 0.0,
+      "declined_cash_withdrawal": 0.0,
+      "declined_transfer": 1.0,
+      "direct_debit_payment_not_recognised": 0.0,
+      "disposable_card_limits": 0.4,
+      "edit_personal_details": 0.0,
+      "exchange_charge": 0.0,
+      "exchange_rate": 0.6666666666666666,
+      "exchange_via_app": 0.0,
+      "extra_charge_on_statement": 1.0,
+      "failed_transfer": 0.0,
+      "fiat_currency_support": 0.0,
+      "get_disposable_virtual_card": 0.0,
+      "get_physical_card": 0.0,
+      "getting_spare_card": 0.0,
+      "getting_virtual_card": 0.0,
+      "lost_or_stolen_card": 0.0,
+      "lost_or_stolen_phone": 0.0,
+      "order_physical_card": 0.0,
+      "passcode_forgotten": 0.0,
+      "pending_card_payment": 0.0,
+      "pending_cash_withdrawal": 0.0,
+      "pending_top_up": 0.0,
+      "pending_transfer": 0.0,
+      "pin_blocked": 0.0,
+      "receiving_money": 0.0,
+      "request_refund": 0.0,
+      "reverted_card_payment?": 0.0,
+      "supported_cards_and_currencies": 0.0,
+      "terminate_account": 0.0,
+      "top_up_by_bank_transfer_charge": 0.0,
+      "top_up_by_card_charge": 0.0,
+      "top_up_by_cash_or_cheque": 0.0,
+      "top_up_failed": 0.25,
+      "top_up_limits": 0.0,
+      "top_up_reverted": 0.0,
+      "topping_up_by_card": 0.0,
+      "transaction_charged_twice": 0.0,
+      "transfer_fee_charged": 0.0,
+      "transfer_into_account": 0.0,
+      "transfer_not_received_by_recipient": 0.0,
+      "transfer_timing": 0.0,
+      "unable_to_verify_identity": 0.0,
+      "verify_my_identity": 0.5,
+      "verify_source_of_funds": 0.0,
+      "verify_top_up": 1.0,
+      "virtual_card_not_working": 0.0,
+      "visa_or_mastercard": 0.0,
+      "why_verify_identity": 0.0,
+      "wrong_amount_of_cash_received": 0.0,
+      "wrong_exchange_rate_for_cash_withdrawal": 0.0
+    },
+    "confusion_matrix_format": "sparse; omitted cells are zero"
+  },
+  "paired_outcomes": [
+    {
+      "id": "ceee88ee86418c418b91dfe8803dbdb53d284a9951d62a0c455b1c516bad4d10",
+      "truth": "Refund_not_showing_up",
+      "prediction": "Refund_not_showing_up",
+      "latency_ms": 284.611875002156,
+      "failed": false
+    },
+    {
+      "id": "8910630d6ce71b7055cf1b5585ce6a094724389bbd508eb5999f834aa64c1ad7",
+      "truth": "activate_my_card",
+      "prediction": "activate_my_card",
+      "latency_ms": 54.665916999510955,
+      "failed": false
+    },
+    {
+      "id": "566479bd41be24c40d199075c095bf8fe4c7c0455699e75b8e0b60c774e40aaa",
+      "truth": "age_limit",
+      "prediction": null,
+      "latency_ms": 49.480541005323175,
+      "failed": false
+    },
+    {
+      "id": "81d5efd3205d946ddadd2cab7c5bd973037f485e423fd91a7a6f9d0c8093869a",
+      "truth": "apple_pay_or_google_pay",
+      "prediction": "top_up_failed",
+      "latency_ms": 60.67316699773073,
+      "failed": false
+    },
+    {
+      "id": "ba1414318a561fa5326bf5010e4dac2d61bbbeb39356e892574f24c5afeca144",
+      "truth": "atm_support",
+      "prediction": "atm_support",
+      "latency_ms": 53.94512500060955,
+      "failed": false
+    },
+    {
+      "id": "c0c2bf7a98f8e3546bfa74b14d7174c713520bfe7110fc5b0ff9d2fbe75c6080",
+      "truth": "automatic_top_up",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 92.22529100225074,
+      "failed": false
+    },
+    {
+      "id": "e9b8bf3e06c1ad3ca3962a1ea11cd019cdeec1e3b5679442a523e387ed0160c4",
+      "truth": "balance_not_updated_after_bank_transfer",
+      "prediction": "transfer_not_received_by_recipient",
+      "latency_ms": 69.72766700346256,
+      "failed": false
+    },
+    {
+      "id": "872d075647f23d903fb0292f4e3a9065a3570f0d2e768811be2449c485f39731",
+      "truth": "balance_not_updated_after_cheque_or_cash_deposit",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 85.4550419971929,
+      "failed": false
+    },
+    {
+      "id": "cf49fb8a50929fab418b42067b7446723f7091b8d7795f97a02a952fb988d5b4",
+      "truth": "beneficiary_not_allowed",
+      "prediction": "change_pin",
+      "latency_ms": 75.33483300358057,
+      "failed": false
+    },
+    {
+      "id": "024690d09eb5fe18c179f18a7dfa87bfb995092c3aec23227b910667af936a31",
+      "truth": "cancel_transfer",
+      "prediction": "cancel_transfer",
+      "latency_ms": 66.69929200143088,
+      "failed": false
+    },
+    {
+      "id": "1965a920419c6e7592fba9402ca81311e9cc1261c8219aef76ae0d889071fec4",
+      "truth": "card_about_to_expire",
+      "prediction": null,
+      "latency_ms": 54.263292004179675,
+      "failed": false
+    },
+    {
+      "id": "804973e55968aa98765844b5d339886a02b6591559f6278d5d21e394c3d5e705",
+      "truth": "card_acceptance",
+      "prediction": null,
+      "latency_ms": 48.320207999495324,
+      "failed": false
+    },
+    {
+      "id": "405f7878c4a409ac3818722a776fa40320842b9ae949f302fb60502b17627750",
+      "truth": "card_arrival",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 92.44604100240394,
+      "failed": false
+    },
+    {
+      "id": "72197842af616a9c884d06c47c6a28bfeae84428af319ceff7b33f2dd31586fe",
+      "truth": "card_delivery_estimate",
+      "prediction": "card_swallowed",
+      "latency_ms": 56.604040997626726,
+      "failed": false
+    },
+    {
+      "id": "fef26b5a375d830c6b3ef6b0ade09e764774d81bbae1fe6946fe45ed74cb4d5d",
+      "truth": "card_linking",
+      "prediction": null,
+      "latency_ms": 49.81254199810792,
+      "failed": false
+    },
+    {
+      "id": "e10927530438e7b0544cbe16a4e37850f8ec34237bc9252918476e88f89a9b0b",
+      "truth": "card_not_working",
+      "prediction": null,
+      "latency_ms": 54.67425000097137,
+      "failed": false
+    },
+    {
+      "id": "258938c2b8b3070fbbfb1795dea465fdf1fcd48a38220cd3de955cd24ef3986a",
+      "truth": "card_payment_fee_charged",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 94.69779199571349,
+      "failed": false
+    },
+    {
+      "id": "97c6b9b7e4bbda7ec9caa02c2e1cde989d67daaff2afb5cf7cf6298856c9d1a4",
+      "truth": "card_payment_not_recognised",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 84.71204200031934,
+      "failed": false
+    },
+    {
+      "id": "4416312fef1ee61d05640419135a96fab0e91a147ffedff8f7f41837c3c55e01",
+      "truth": "card_payment_wrong_exchange_rate",
+      "prediction": null,
+      "latency_ms": 60.69204100640491,
+      "failed": false
+    },
+    {
+      "id": "9324682ae8af5797334435045e637db6ff465688d5d7c6da1721e144632c0cec",
+      "truth": "card_swallowed",
+      "prediction": null,
+      "latency_ms": 57.04145799973048,
+      "failed": false
+    },
+    {
+      "id": "6d63d731554fa7bd688aafbb48999a9d01838bac5c0d27f9934283d3e2e82c79",
+      "truth": "cash_withdrawal_charge",
+      "prediction": "atm_support",
+      "latency_ms": 62.86537500272971,
+      "failed": false
+    },
+    {
+      "id": "e4a6fdde1dfc7817340ea23246992c3bb88bafb330b63de7a50ea6fcb791c24c",
+      "truth": "cash_withdrawal_not_recognised",
+      "prediction": "cash_withdrawal_not_recognised",
+      "latency_ms": 84.96883399493527,
+      "failed": false
+    },
+    {
+      "id": "880fc7201ce8fdbfe27f37610865800191f10893985b076bece20a99417dcefa",
+      "truth": "change_pin",
+      "prediction": "change_pin",
+      "latency_ms": 50.30570899543818,
+      "failed": false
+    },
+    {
+      "id": "9ed978ad3025065a98a08b8ace6c6c7b010031f14719de5f893a3effa9fa948b",
+      "truth": "compromised_card",
+      "prediction": "balance_not_updated_after_bank_transfer",
+      "latency_ms": 75.90658299886854,
+      "failed": false
+    },
+    {
+      "id": "6d5eb8f8bc651efb21005b528a9e0374cc6ac9279f9d99332418870b0d4950ac",
+      "truth": "contactless_not_working",
+      "prediction": "contactless_not_working",
+      "latency_ms": 62.39491700398503,
+      "failed": false
+    },
+    {
+      "id": "0fb17e7629eb21d1fbc1df553116c282d317446a1ba910790d381efc0cd01d15",
+      "truth": "country_support",
+      "prediction": "card_acceptance",
+      "latency_ms": 57.85104200185742,
+      "failed": false
+    },
+    {
+      "id": "f51d609ba1daffca92a95bff2304299aef50ed9260b072b9fdc6b3a2c06fdb45",
+      "truth": "declined_card_payment",
+      "prediction": "card_payment_wrong_exchange_rate",
+      "latency_ms": 63.39429199579172,
+      "failed": false
+    },
+    {
+      "id": "0634461951cbc76d2fcf6ab4b378705c16842d85a94238fcd5aafad31e11521a",
+      "truth": "declined_cash_withdrawal",
+      "prediction": "declined_card_payment",
+      "latency_ms": 62.385625002207235,
+      "failed": false
+    },
+    {
+      "id": "f33d3528240cdf3d448e9346b708cae6392efec7f70ba973c2ab16f4e08604ca",
+      "truth": "declined_transfer",
+      "prediction": "declined_transfer",
+      "latency_ms": 64.02541699935682,
+      "failed": false
+    },
+    {
+      "id": "05be6c60550d70a654ad21bbbacfca438d95dc632057278bab62b260128a9a0e",
+      "truth": "direct_debit_payment_not_recognised",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 112.31220799527364,
+      "failed": false
+    },
+    {
+      "id": "19d8914260219a06571bbaffd5fae69fcca0136fe1cb551aba748a8cbf29a6fd",
+      "truth": "disposable_card_limits",
+      "prediction": "disposable_card_limits",
+      "latency_ms": 68.93783299892675,
+      "failed": false
+    },
+    {
+      "id": "bc0754d9255c2303e26562b783da59f6d92ba44a1ea46f597048744658d5b596",
+      "truth": "edit_personal_details",
+      "prediction": "change_pin",
+      "latency_ms": 49.29854199872352,
+      "failed": false
+    },
+    {
+      "id": "da104bc4086ac1530d6aaba770b0546dfbcd89dd7cee5700aba88beddd144d9f",
+      "truth": "exchange_charge",
+      "prediction": "exchange_rate",
+      "latency_ms": 52.79629200231284,
+      "failed": false
+    },
+    {
+      "id": "fdd637dda6ce306fe6edf0cbc181a281a1fb680c135033015710fefa3afdfb26",
+      "truth": "exchange_rate",
+      "prediction": "exchange_rate",
+      "latency_ms": 54.33183299464872,
+      "failed": false
+    },
+    {
+      "id": "acf00b6df823b84da7f44727334d60d69d06d7c290041808e65426cf96573721",
+      "truth": "exchange_via_app",
+      "prediction": "change_pin",
+      "latency_ms": 51.42166699806694,
+      "failed": false
+    },
+    {
+      "id": "f3c588052278b734f48c97435dce56cfec0f6e141e80a38bdf2a7b0d8bc8d4c8",
+      "truth": "extra_charge_on_statement",
+      "prediction": "extra_charge_on_statement",
+      "latency_ms": 71.75533299596282,
+      "failed": false
+    },
+    {
+      "id": "abe126fddcbde5390d1e53cb6aab72702f826149b0c39717ed6204dbabcf9a4e",
+      "truth": "failed_transfer",
+      "prediction": null,
+      "latency_ms": 190.03512500057695,
+      "failed": false
+    },
+    {
+      "id": "e73d04ef48ca337d0037b666e3d7d5b8035a1de3eef72d602612b41be85ea371",
+      "truth": "fiat_currency_support",
+      "prediction": null,
+      "latency_ms": 71.50120799633441,
+      "failed": false
+    },
+    {
+      "id": "f063742363c40959543a6ce51a9c818be01e35ac228594dca76193f539107c0d",
+      "truth": "get_disposable_virtual_card",
+      "prediction": "disposable_card_limits",
+      "latency_ms": 72.23974999942584,
+      "failed": false
+    },
+    {
+      "id": "dd4b543cefcfc53ab0b05cf4cad5543a0dda496c980ecce1f1366265c16d2e88",
+      "truth": "get_physical_card",
+      "prediction": "pin_blocked",
+      "latency_ms": 58.13575000502169,
+      "failed": false
+    },
+    {
+      "id": "e31fa572ef210d8646ead77ea439ee7d83c58f29ad3b93e94da766e1c4c26cb2",
+      "truth": "getting_spare_card",
+      "prediction": null,
+      "latency_ms": 58.166791997791734,
+      "failed": false
+    },
+    {
+      "id": "bdbda9aac5567dccc8196138fa06a4a6e8c57f1249e1093896d7cbc61b961216",
+      "truth": "getting_virtual_card",
+      "prediction": null,
+      "latency_ms": 69.55404200562043,
+      "failed": false
+    },
+    {
+      "id": "c7ba6797c26cf6d6ebb76b2b82ba3f5c90f48e9682222e1712ff5419484023a4",
+      "truth": "lost_or_stolen_card",
+      "prediction": "declined_card_payment",
+      "latency_ms": 80.39437499974156,
+      "failed": false
+    },
+    {
+      "id": "c415c6e358cd79665d87d32902e7aa386ece004c62dcf94e20ed9591a974ff04",
+      "truth": "lost_or_stolen_phone",
+      "prediction": "declined_card_payment",
+      "latency_ms": 86.02520800195634,
+      "failed": false
+    },
+    {
+      "id": "c64d883c65ee1decbe8471650ee23bc73055e732a2140fd7ac633d0f9678cfb3",
+      "truth": "order_physical_card",
+      "prediction": "card_acceptance",
+      "latency_ms": 77.77262500167126,
+      "failed": false
+    },
+    {
+      "id": "d4e8456437489704539e06ff40164c15a77bab5089628d760b1282575de674dc",
+      "truth": "passcode_forgotten",
+      "prediction": "disposable_card_limits",
+      "latency_ms": 78.74770899798023,
+      "failed": false
+    },
+    {
+      "id": "ad1a25198948f18367e92feecbeba94b19c3ceac0a7ca4e2a290177244dd8d70",
+      "truth": "pending_card_payment",
+      "prediction": null,
+      "latency_ms": 63.26424999861047,
+      "failed": false
+    },
+    {
+      "id": "13641088932ba15aed12e57f15cab696de3694caa8361a876bad2c3942c654ee",
+      "truth": "pending_cash_withdrawal",
+      "prediction": "pending_top_up",
+      "latency_ms": 95.9250419982709,
+      "failed": false
+    },
+    {
+      "id": "6e9b0769ec153594088d308a87ba17e535bb4b56bdadf71fe6963b08ea16fe09",
+      "truth": "pending_top_up",
+      "prediction": "top_up_failed",
+      "latency_ms": 87.88191700296011,
+      "failed": false
+    },
+    {
+      "id": "41c16cc1790b9fee6a27093d4946f8ae492f69494d5af0b8b1cc1f42af03d7c9",
+      "truth": "pending_transfer",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 147.80095899914159,
+      "failed": false
+    },
+    {
+      "id": "07d6ffcfa4781b8eb86249d103d83499fb0514d187996bdbcdbf96a94b1b58fc",
+      "truth": "pin_blocked",
+      "prediction": "balance_not_updated_after_bank_transfer",
+      "latency_ms": 97.75200000149198,
+      "failed": false
+    },
+    {
+      "id": "b10c7bfc34d624d4d56880b83058a874efd0e2d225eed095ae6040fb8d667f22",
+      "truth": "receiving_money",
+      "prediction": null,
+      "latency_ms": 101.93545799847925,
+      "failed": false
+    },
+    {
+      "id": "9d16a169651696d4874c0d149696e1670e35c7f60070e591f263b966efd0bc4e",
+      "truth": "request_refund",
+      "prediction": "Refund_not_showing_up",
+      "latency_ms": 80.53849999851082,
+      "failed": false
+    },
+    {
+      "id": "f037bac981303708ee1ee903f3c8300449400bbdc6fb60b7ab3b204cb6ac0c7a",
+      "truth": "reverted_card_payment?",
+      "prediction": "cancel_transfer",
+      "latency_ms": 55.68087500432739,
+      "failed": false
+    },
+    {
+      "id": "bdb695547d7773f01ecba8570b1a45ac9d62d1da096a7598d43ac25cdf828791",
+      "truth": "supported_cards_and_currencies",
+      "prediction": null,
+      "latency_ms": 51.24745799548691,
+      "failed": false
+    },
+    {
+      "id": "c817bb7ad60bc138ec1255ece7cafd5b1b599e565c77cc05303003877f734ec6",
+      "truth": "terminate_account",
+      "prediction": null,
+      "latency_ms": 63.845084005151875,
+      "failed": false
+    },
+    {
+      "id": "8c0f5ce1e9106f2db6b307213ba9627bc275343ab6a5c6f6f3d7c53e34ac485e",
+      "truth": "top_up_by_bank_transfer_charge",
+      "prediction": "pending_top_up",
+      "latency_ms": 64.00095800199779,
+      "failed": false
+    },
+    {
+      "id": "be647c4c38c97cd2209816fd2b0713f5e8b6dfe733bb580a8cecfa7176d7a2ea",
+      "truth": "top_up_by_card_charge",
+      "prediction": null,
+      "latency_ms": 62.06275000295136,
+      "failed": false
+    },
+    {
+      "id": "66869a266ca46eb68d0239ddfacc4f2e7497890f2b2eb4b64b60538258c2f52f",
+      "truth": "top_up_by_cash_or_cheque",
+      "prediction": "top_up_failed",
+      "latency_ms": 57.693374998052604,
+      "failed": false
+    },
+    {
+      "id": "64c2a0dbf95bee2de40c94ec4ae8484c59dd529bcd3f34ef3aa1e77c0c29889b",
+      "truth": "top_up_failed",
+      "prediction": "top_up_failed",
+      "latency_ms": 59.85533400234999,
+      "failed": false
+    },
+    {
+      "id": "82f726f968340d0deba12053da1a74dd8a0c0faa1d6f833029f5df97a3685bd1",
+      "truth": "top_up_limits",
+      "prediction": "top_up_failed",
+      "latency_ms": 59.67041699477704,
+      "failed": false
+    },
+    {
+      "id": "80b0b7bb79b27a8248958de4cc7578c3f974bf2413d1e6a2050d7441b4ff72b6",
+      "truth": "top_up_reverted",
+      "prediction": "cancel_transfer",
+      "latency_ms": 52.981166998506524,
+      "failed": false
+    },
+    {
+      "id": "aff3b0e0d3aab47b8f3637afe7dc5124f6bee54c17e2c47a55fa93fe08c99feb",
+      "truth": "topping_up_by_card",
+      "prediction": "top_up_failed",
+      "latency_ms": 60.57524999778252,
+      "failed": false
+    },
+    {
+      "id": "185bfe85fe71712358ae35459dac92632bf61d54f4d330aad6c6b417741b955d",
+      "truth": "transaction_charged_twice",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 93.74970799399307,
+      "failed": false
+    },
+    {
+      "id": "87c7c5ac96fa8ea6643734a8c9f9a65906b9856caf4ef9884cc9fac6bb947595",
+      "truth": "transfer_fee_charged",
+      "prediction": "failed_transfer",
+      "latency_ms": 61.2325419933768,
+      "failed": false
+    },
+    {
+      "id": "f803e6038bb5e702e41baaa5db393932aec53e63d8e4f2eafc36c6cce5aa50dc",
+      "truth": "transfer_into_account",
+      "prediction": "balance_not_updated_after_bank_transfer",
+      "latency_ms": 89.81479200156173,
+      "failed": false
+    },
+    {
+      "id": "aa957e4235de9e443aaffa7540a3d89b4477a6b33cc0eec64d2c037f6d065702",
+      "truth": "transfer_not_received_by_recipient",
+      "prediction": "balance_not_updated_after_cheque_or_cash_deposit",
+      "latency_ms": 103.23904099641368,
+      "failed": false
+    },
+    {
+      "id": "bcd96d63fdff0e1d34ac0c306dae4a981397984a7e145153d6aa46b4a5cf6b6e",
+      "truth": "transfer_timing",
+      "prediction": "pending_transfer",
+      "latency_ms": 70.503999995708,
+      "failed": false
+    },
+    {
+      "id": "8946dfd39d2a308872527964089163a405f0f7814bed9f0c3ffba17a7da2a4ed",
+      "truth": "unable_to_verify_identity",
+      "prediction": "verify_my_identity",
+      "latency_ms": 66.81195800047135,
+      "failed": false
+    },
+    {
+      "id": "8c3e4eb5d8c287be0e26c9fb115ffce8023feeab2112a2fa020865d63c091bf4",
+      "truth": "verify_my_identity",
+      "prediction": "verify_my_identity",
+      "latency_ms": 74.89304100454319,
+      "failed": false
+    },
+    {
+      "id": "05eb3eaa08855d6cdaa623f6d8e1fd628502f6b457b658e0ed0bd206913bf765",
+      "truth": "verify_source_of_funds",
+      "prediction": "top_up_failed",
+      "latency_ms": 76.12466599675827,
+      "failed": false
+    },
+    {
+      "id": "ab79d2c02dd6ee105852b63088a93e4ecd8c4eb20b7ef6081bb1b4aec0bc859d",
+      "truth": "verify_top_up",
+      "prediction": "verify_top_up",
+      "latency_ms": 76.2163330000476,
+      "failed": false
+    },
+    {
+      "id": "0a529aa22d5c7b197771c796233e4bd5081e93db19fc935ca09e519c8d89e2ca",
+      "truth": "virtual_card_not_working",
+      "prediction": "disposable_card_limits",
+      "latency_ms": 87.6704999973299,
+      "failed": false
+    },
+    {
+      "id": "18d0b84de994527ac61aaa11e47039eb3d59f8cf0fa408fd6ddcf3f17afe7b3e",
+      "truth": "visa_or_mastercard",
+      "prediction": null,
+      "latency_ms": 70.50887499644887,
+      "failed": false
+    },
+    {
+      "id": "7b27720e0b24cf7b802b367378e47d266ded2e15251ba5bb8ac7b6d65c2960e9",
+      "truth": "why_verify_identity",
+      "prediction": "verify_my_identity",
+      "latency_ms": 67.12262499786448,
+      "failed": false
+    },
+    {
+      "id": "f150d29649bbe537196c697f5369968f99370dbd34800e39f8d717a8e11a9b0c",
+      "truth": "wrong_amount_of_cash_received",
+      "prediction": "balance_not_updated_after_bank_transfer",
+      "latency_ms": 94.52495900040958,
+      "failed": false
+    },
+    {
+      "id": "95b551938527b50db636a1470b40054c357bdaeab71b535797c99324174cd78e",
+      "truth": "wrong_exchange_rate_for_cash_withdrawal",
+      "prediction": "balance_not_updated_after_bank_transfer",
+      "latency_ms": 105.53662500024075,
+      "failed": false
+    }
+  ]
+}

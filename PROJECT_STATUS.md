@@ -337,3 +337,23 @@ The first live request returned measured telemetry and end_turn, but the benchma
 The streaming structured request passed on Claude Haiku 4.5. Both approved attempts are consumed. The streaming request reported 189 input tokens, 8 output tokens, 935.38 ms TTFT and 1021.37 ms total latency. Combined estimated cost was $0.000345. See [release review](docs/V0_2_RELEASE_REVIEW.md). Nonstreaming schema compliance remains unverified live.
 
 The separately authorized nonstreaming schema smoke passed with 189 input tokens, 8 output tokens and 879.93 ms latency. Total estimated expenditure across three requests is $0.000574. Both authorizations are consumed.
+
+## v0.3 offline milestone
+
+The pinned BANKING77 development split and E0/E1 baseline are implemented. Paired routing analysis and durable request reservations have offline tests. E2 was measured on a balanced 77-example development sample. E3, E4 and E5 measured routing remain pending. No paid calls or new model downloads were made. The official test split remains unscored. See docs/V03_PROTOCOL.md and docs/V03_LIVE_PLAN.md for gates and approval boundaries.
+
+E2 achieved 15/77 correct on the balanced development sample. E1 achieved 67/77 on the same examples. Failed endpoint, model lookup and strict-format runs are preserved. The official test remains unscored.
+
+The v0.3 live study is authorized for 154 requests and $0.82, but the execution environment lacks the Anthropic key. Preflight and development calibration passed. No paid requests have been sent. Run the guarded study locally using docs/V03_LIVE_RUN.md.
+
+Full offline verification for the guarded live runner passed 287 tests with temporary PostgreSQL. Ruff lint, formatting and lock checks passed. The live study remains unexecuted due to the missing key. See docs/V03_EVALUATION_REVIEW.md.
+
+## v0.3 live evaluation completed
+
+The authorized 154-request study completed with estimated cost $0.107754 and no uncertain entries. The frozen threshold was 0.0, with no fallbacks. See docs/V03_EVALUATION_REVIEW.md and the sanitized aggregate report. Publication and deployment remain pending.
+
+## v0.3 release audit blocked
+
+The observed scores and split integrity checks passed. The fixed-label macro-F1 bootstrap intervals are severely biased by missing classes in the one-example-per-class sample. Publication is paused pending review. No additional paid calls were made.
+
+The post-evaluation statistical amendment is complete. Original macro-F1 intervals are invalidated and preserved. Release verification is pending.

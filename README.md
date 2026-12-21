@@ -23,7 +23,7 @@ flowchart LR
 - Prompt-free latency, token and workload telemetry with explicit provenance. SQLite and PostgreSQL persistence, backup and recovery.
 - Cost allocation from supplied rates, synthetic forecasting and anomaly baselines, constrained candidate evaluation and routing studies.
 - LangGraph review with durable checkpoints and role-scoped approval. Approval records intent and cannot execute infrastructure changes.
-- Prometheus metrics, optional OpenTelemetry tracing, dashboards, container and Kubernetes templates. Runtime deployment acceptance remains open.
+- Prometheus metrics, optional OpenTelemetry tracing, dashboards, container and Kubernetes templates. Kubernetes deployment remains unverified.
 
 ## Local setup
 
@@ -65,7 +65,7 @@ The development default can allow anonymous access. Bind locally. Configure name
 
 ## Limitations and roadmap
 
-Synthetic datasets and hypothetical rates are not representative production evidence. Docker, Kubernetes and NVIDIA runtime acceptance remain unverified. Real billing, managed identity and production operations require separate validation. Future milestones include runtime validation, provider integration, representative evaluation, GPU benchmarking and an authorized deployment.
+Synthetic datasets and hypothetical rates are not representative production evidence. Docker build, container smoke and Prometheus rule checks passed in v0.1 GitHub CI. Kubernetes and NVIDIA runtime acceptance remain unverified. Real billing, managed identity and production operations require separate validation. The v0.2 release includes native Anthropic integration. The v0.3 intent evaluation used 77 held-out examples and favored the classical classifier on this task. GPU benchmarking and authorized deployment remain future work.
 
 ## Technical references
 
@@ -76,3 +76,14 @@ Synthetic datasets and hypothetical rates are not representative production evid
 The native Claude Messages adapter supports streaming and JSON responses, provider token usage, timing, experiment labels and estimated cost. Offline tests use mocked provider responses. Live streaming and nonstreaming schema smoke tests passed on Claude Haiku 4.5. A model and spending cap require approval before running the benchmark. See the [cloud inference learning guide](docs/LEARNING_GUIDE_CLOUD_INFERENCE.md).
 
 The v0.2 [release review](docs/V0_2_RELEASE_REVIEW.md) records successful live streaming and nonstreaming schema smoke tests, the earlier prompt-only failure and remaining limitations. The measurements do not establish production performance.
+
+
+## v0.3 intent evaluation
+
+YieldOps compared logistic regression, a local Qwen LLM and cloud Claude Haiku on matched BANKING77 intent examples. On 77 held-out examples, logistic regression answered 71 correctly, Claude 58 and Qwen 21. The development-selected routing policy used logistic regression for every example, with no cloud fallback. It provided no additional benefit over always-classical.
+
+These results apply to this small task sample. Routing was evaluated by offline replay. Estimated cloud spending in the replay does not establish operational savings. Local hardware and energy costs remain unmeasured.
+
+See the [evaluation review](docs/V03_EVALUATION_REVIEW.md), [protocol](docs/V03_PROTOCOL.md), [corrected results](experiments/quality_v03/results/live_review_v2.json) and [learning guide](docs/LEARNING_GUIDE_V03.md).
+
+The [statistical amendment](docs/V03_STATISTICAL_AMENDMENT.md) invalidates the original macro-F1 intervals. Point scores remain unchanged. Each held-out class has one example, so uncertainty estimates are exploratory.

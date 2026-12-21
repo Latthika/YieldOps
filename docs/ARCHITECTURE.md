@@ -51,7 +51,7 @@ For the first local model experiment, MLX-LM's compatible server is the optional
 
 ## Quality evaluation
 
-The separate quality-evaluation runner reads a labeled synthetic JSONL set, sends one request at a time through the same API/backend boundary, and computes aggregate accuracy, macro-F1, per-class accuracy, and confusion counts. It writes no prompts or raw model responses. This keeps quality evaluation outside telemetry storage while allowing it to share the configured model path.
+The historical synthetic quality runner uses labeled JSONL. The v0.3 BANKING77 study adds a pinned public dataset, a train-only classical classifier, a development-only confidence calibrator, and matched local and cloud LLM measurements. The study uses the existing model adapters and records a durable cloud request ledger. Routing is evaluated by offline replay of paired outcomes. The selected threshold was zero, so the policy used the classical classifier throughout. No deployed online routing improvement was measured.
 
 ## Storage and boundaries
 
@@ -91,3 +91,20 @@ Telemetry records carry provider and optional experiment identifiers. SQLite and
 The spending guard reserves an upper estimate before each attempt within one process. It retains reservations when the outcome is unknown. It resets on restart and is not shared across workers. Provider limits are needed for an account wide cap. See [the cloud inference guide](LEARNING_GUIDE_CLOUD_INFERENCE.md) for configuration and limitations.
 
 Live Haiku 4.5 smoke tests verified streaming and nonstreaming schema responses, measured usage, SQLite persistence and Prometheus counter values. Nonstreaming requests do not expose time to first token. See [release review](V0_2_RELEASE_REVIEW.md).
+
+## v0.3 evaluation path
+
+```mermaid
+flowchart LR
+  D[Pinned BANKING77] --> T[Training and development split]
+  T --> C[TF-IDF logistic regression]
+  C --> K[Development-only calibration]
+  K --> F[Frozen routing threshold]
+  D --> H[Held-out sample]
+  H --> M[Matched model outcomes]
+  F --> R[Offline routing replay]
+  M --> R
+  R --> G[Quality and cost gates]
+```
+
+The held-out sample is used for final scoring after the development policy is frozen. Cloud requests pass through the native Anthropic adapter and persistent reservation ledger. The replay combines observed local and cloud timings for fallback. It does not measure a deployed router. Local hardware and energy costs are unmeasured.
