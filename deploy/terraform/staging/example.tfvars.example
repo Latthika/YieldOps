@@ -1,0 +1,8 @@
+# Copy to an ignored *.tfvars file. Supply your region's approved AL2023 x86_64 AMI.
+region                = "us-east-1"
+name                  = "yieldops"
+ami_id                = "ami-00000000000000000"
+secret_parameter_name = "/yieldops/staging/api-key"
+instance_type         = "t3.small"
+# First create the registry with an empty digest, then push the tested image.
+image_digest = ""

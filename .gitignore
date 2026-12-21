@@ -39,3 +39,14 @@ learning_package.zip
 *.private.patch
 *.safetensors
 *.gguf
+
+# Terraform working data and private deployment inputs
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log

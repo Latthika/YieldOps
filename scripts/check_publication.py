@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 PRIVATE_PARTS = {
+    ".terraform",
     ".venv",
     ".cache",
     ".tools",
@@ -19,6 +20,11 @@ PRIVATE_PARTS = {
     "backups",
 }
 PRIVATE_SUFFIXES = (
+    ".tfstate",
+    ".tfplan",
+    ".tfvars",
+    ".tfvars.json",
+    ".plan",
     ".sqlite",
     ".sqlite3",
     ".db",
@@ -43,6 +49,7 @@ def problems(path: Path, content: bytes) -> list[str]:
         or path.name.startswith(".env")
         and path.name != ".env.example"
         or path.name.endswith(PRIVATE_SUFFIXES)
+        or ".tfstate." in path.name
     ):
         issues.append("private artifact")
     if any(pattern.search(content) for pattern in SECRET_PATTERNS):

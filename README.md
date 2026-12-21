@@ -48,6 +48,6 @@ The project also records local MLX concurrency trials, synthetic forecasting and
 
 ## Operations
 
-[Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Security](docs/SECURITY.md) · [Changelog](CHANGELOG.md)
+[AWS staging foundation](docs/AWS_STAGING.md) · [Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Security](docs/SECURITY.md) · [Changelog](CHANGELOG.md)
 
 Container smoke tests run in CI. Kubernetes deployment, NVIDIA performance and production identity remain unverified. Approval records intent and cannot execute infrastructure changes.
