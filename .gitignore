@@ -24,3 +24,5 @@ learning_package.zip
 *.sqlite-*
 *.sqlite3
 *.sqlite3-*
+
+.cloud-smoke/

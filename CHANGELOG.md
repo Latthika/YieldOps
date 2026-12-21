@@ -483,3 +483,13 @@ Verified the v0.1 candidate from a clean locked installation with 230 passing te
 ## v0.2 development
 
 Added native Anthropic Messages transport, streaming API, provider usage and cost metadata, experiment filtering, Prometheus token and cost counters, offline tests, benchmark command and learning guide.
+
+## Structured response investigation
+
+Added schema configuration, strict Pydantic validation, sanitized diagnostics, optional private synthetic response capture and a guarded streaming resume path. Preserved the existing live ledger and report.
+
+## v0.2 live smoke validation
+
+Recorded the streaming smoke results and independent telemetry checks in the release review. Preserved the private capture and cumulative ledger locally.
+
+Recorded the successful live nonstreaming schema smoke and separate one-use authorization. Updated the release review and architecture.

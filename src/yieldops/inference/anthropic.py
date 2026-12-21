@@ -129,7 +129,11 @@ class AnthropicBackend:
         raise RuntimeError("missing inference result")
 
     def generate(
-        self, request: InferenceRequest, *, stream: bool = True
+        self,
+        request: InferenceRequest,
+        *,
+        stream: bool = True,
+        output_schema: dict | None = None,
     ) -> Iterator[str | InferenceResponse]:
         request_id = uuid4()
         started = time.perf_counter()
@@ -138,6 +142,7 @@ class AnthropicBackend:
         model = self.model
         input_tokens = output_tokens = None
         stop_reason = None
+        block_types: list[str] = []
         reserved = 0.0
         price = self.price
 
@@ -177,6 +182,7 @@ class AnthropicBackend:
                 estimated_cost_usd=cost,
                 pricing_source=price.source,
                 stop_reason=stop_reason,
+                content_block_types=block_types,
                 success=success,
                 provenance=MetricProvenance.MEASURED,
                 error_type=error,
@@ -187,7 +193,12 @@ class AnthropicBackend:
                 raise ProviderFailure("model_not_allowed")
             # UTF-8 bytes conservatively bound text tokens; allow additional message framing.
             ceiling = (
-                (len(request.prompt.encode()) + 1024) * price.input_per_million
+                (
+                    len(request.prompt.encode())
+                    + len(json.dumps(output_schema or {}).encode())
+                    + 1024
+                )
+                * price.input_per_million
                 + request.max_output_tokens * price.output_per_million
             ) / 1_000_000
             payload = {
@@ -197,6 +208,10 @@ class AnthropicBackend:
                 "temperature": request.temperature,
                 "stream": stream,
             }
+            if output_schema is not None:
+                payload["output_config"] = {
+                    "format": {"type": "json_schema", "schema": output_schema}
+                }
             if request.top_p != 1.0:
                 raise ProviderFailure("unsupported_sampling")
             headers = {"x-api-key": self._key, "anthropic-version": "2023-06-01"}
@@ -254,6 +269,22 @@ class AnthropicBackend:
                                         raise ProviderFailure(
                                             "unsupported_cached_usage"
                                         )
+                                elif kind == "content_block_start":
+                                    block_type = (event.get("content_block") or {}).get(
+                                        "type"
+                                    )
+                                    if isinstance(block_type, str):
+                                        block_types.append(
+                                            block_type
+                                            if block_type
+                                            in {
+                                                "text",
+                                                "thinking",
+                                                "redacted_thinking",
+                                                "tool_use",
+                                            }
+                                            else "other"
+                                        )
                                 elif kind == "content_block_delta":
                                     delta = event.get("delta") or {}
                                     if delta.get("type") == "text_delta" and delta.get(
@@ -308,6 +339,18 @@ class AnthropicBackend:
                                 raise ProviderFailure("unsupported_stop")
                             stop_reason = reason
                             for block in message["content"]:
+                                block_type = block.get("type")
+                                block_types.append(
+                                    block_type
+                                    if block_type
+                                    in {
+                                        "text",
+                                        "thinking",
+                                        "redacted_thinking",
+                                        "tool_use",
+                                    }
+                                    else "other"
+                                )
                                 if block.get("type") == "text":
                                     if not isinstance(block.get("text"), str):
                                         raise ProviderFailure("malformed_response")

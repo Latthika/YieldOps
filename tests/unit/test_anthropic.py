@@ -205,24 +205,71 @@ def test_benchmark_requires_approval(monkeypatch):
     assert exc.value.code == 2
 
 
-def test_benchmark_records_both_transport_modes():
-    from scripts.benchmark_anthropic import run
+def test_benchmark_validates_structured_response(tmp_path):
+    from scripts.benchmark_anthropic import run_one
+    from yieldops.telemetry.prometheus import PrometheusMetrics
+    from yieldops.telemetry.store import SQLiteTelemetryStore
 
     def handler(request):
-        if json.loads(request.content)["stream"]:
-            return httpx.Response(200, text=stream_body())
+        body = json.loads(request.content)
+        schema = body["output_config"]["format"]
+        assert schema["type"] == "json_schema"
+        assert schema["schema"]["additionalProperties"] is False
+        assert schema["schema"]["properties"]["status"]["const"] == "ready"
+        if body["stream"]:
+            return httpx.Response(
+                200,
+                text=events(
+                    {
+                        "type": "message_start",
+                        "message": {"model": MODEL, "usage": {"input_tokens": 12}},
+                    },
+                    {
+                        "type": "content_block_start",
+                        "content_block": {"type": "text", "text": ""},
+                    },
+                    {
+                        "type": "content_block_delta",
+                        "delta": {"type": "text_delta", "text": '{"status":'},
+                    },
+                    {
+                        "type": "content_block_delta",
+                        "delta": {"type": "text_delta", "text": '"ready"}'},
+                    },
+                    {
+                        "type": "message_delta",
+                        "delta": {"stop_reason": "end_turn"},
+                        "usage": {"output_tokens": 4},
+                    },
+                    {"type": "message_stop"},
+                ),
+            )
         return httpx.Response(
             200,
             json={
+                "id": "msg_test",
+                "type": "message",
+                "role": "assistant",
                 "model": MODEL,
                 "usage": {"input_tokens": 12, "output_tokens": 4},
                 "stop_reason": "end_turn",
-                "content": [{"type": "text", "text": "ready"}],
+                "content": [{"type": "text", "text": '{"status":"ready"}'}],
             },
         )
 
-    results = run(backend(handler))
-    assert [item["stream"] for item in results] == [False, True]
-    assert all(item["telemetry"]["success"] for item in results)
-    assert results[0]["telemetry"]["ttft_ms"] is None
-    assert results[1]["telemetry"]["ttft_ms"] is not None
+    store = SQLiteTelemetryStore(tmp_path / "telemetry.sqlite3")
+    metrics = PrometheusMetrics()
+    try:
+        for stream in (False, True):
+            result = run_one(backend(handler), store, metrics, stream=stream)
+            assert result["validated"]
+            assert result["checks"]["persistence"] and result["checks"]["prometheus"]
+            assert all(result["prometheus_checks"].values())
+            assert (result["telemetry"]["ttft_ms"] is not None) is stream
+        assert len(store.snapshot()) == 2
+        assert (
+            'yieldops_inference_requests_total{provenance="measured",outcome="success"} 2'
+            in metrics.render()
+        )
+    finally:
+        store.close()

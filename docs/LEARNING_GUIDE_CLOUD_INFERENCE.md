@@ -53,3 +53,15 @@ Trace a request from the schema through the adapter and store. Compare measured 
 ## Proposed paid run
 
 The proposed model is `claude-haiku-4-5-20251001` with a maximum process budget of USD 0.05. The benchmark makes up to two requests with at most 32 output tokens each and no retries. Actual cost depends on provider token counts. Confirm the model and cap before running. This estimate excludes other account activity.
+
+## Structured validation investigation
+
+The first live request used prompt instructions alone. Its output was not retained, so the exact mismatch is unknown. The saved stop reason was end_turn. The benchmark now sends a Pydantic schema through Anthropic's output_config.format and validates the text with a strict model. Diagnostic categories distinguish malformed JSON, schema mismatches and truncation without including response values.
+
+The remaining approved attempt can be proposed as a streaming structured request. The resume command requires the existing ledger and permits only one further request with retries disabled. Optional synthetic capture writes a private local file under .cloud-smoke/synthetic-debug. It is disabled by default. Review the investigation report before authorizing a live call.
+
+## Live smoke result
+
+The streaming schema request passed. It reported 189 input tokens, 8 output tokens, 935.38 ms TTFT and 1021.37 ms total latency. Estimated cost was $0.000229. The first request and streaming request together cost an estimated $0.000345. The ledger is exhausted at two attempts. See the [release review](V0_2_RELEASE_REVIEW.md) for limits and evidence.
+
+The separately approved nonstreaming schema smoke also passed, with 189 input and 8 output tokens, 879.93 ms latency and $0.000229 estimated cost. All three requests total $0.000574. Both authorizations are exhausted.

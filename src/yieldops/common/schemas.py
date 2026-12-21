@@ -55,6 +55,7 @@ class InferenceTelemetry(BaseModel):
     estimated_cost_usd: float | None = Field(default=None, ge=0)
     pricing_source: str | None = None
     stop_reason: str | None = None
+    content_block_types: list[str] = Field(default_factory=list)
     timestamp_utc: datetime
     model_name: str
     tenant_id: str | None

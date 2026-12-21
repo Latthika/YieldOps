@@ -73,4 +73,6 @@ Synthetic datasets and hypothetical rates are not representative production evid
 
 ## v0.2 cloud inference preview
 
-The native Claude Messages adapter supports streaming and JSON responses, provider token usage, timing, experiment labels and estimated cost. Offline tests use mocked provider responses. Live cloud inference has not been verified. A model and spending cap require approval before running the benchmark. See the [cloud inference learning guide](docs/LEARNING_GUIDE_CLOUD_INFERENCE.md).
+The native Claude Messages adapter supports streaming and JSON responses, provider token usage, timing, experiment labels and estimated cost. Offline tests use mocked provider responses. Live streaming and nonstreaming schema smoke tests passed on Claude Haiku 4.5. A model and spending cap require approval before running the benchmark. See the [cloud inference learning guide](docs/LEARNING_GUIDE_CLOUD_INFERENCE.md).
+
+The v0.2 [release review](docs/V0_2_RELEASE_REVIEW.md) records successful live streaming and nonstreaming schema smoke tests, the earlier prompt-only failure and remaining limitations. The measurements do not establish production performance.

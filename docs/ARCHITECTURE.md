@@ -89,3 +89,5 @@ The optional Anthropic backend implements the existing inference contract using 
 Telemetry records carry provider and optional experiment identifiers. SQLite and PostgreSQL persist the same JSON contract, including estimated cost and its pricing source. Prometheus counters distinguish token provenance and label cost as estimated. Experiment identifiers can be used to filter summary and profile responses.
 
 The spending guard reserves an upper estimate before each attempt within one process. It retains reservations when the outcome is unknown. It resets on restart and is not shared across workers. Provider limits are needed for an account wide cap. See [the cloud inference guide](LEARNING_GUIDE_CLOUD_INFERENCE.md) for configuration and limitations.
+
+Live Haiku 4.5 smoke tests verified streaming and nonstreaming schema responses, measured usage, SQLite persistence and Prometheus counter values. Nonstreaming requests do not expose time to first token. See [release review](V0_2_RELEASE_REVIEW.md).

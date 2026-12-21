@@ -402,3 +402,7 @@ Prepare a separate recruiter-facing copy. Retain the daily schedule because curr
 ## v0.2 provider boundary
 
 Use the existing synchronous backend contract with a native HTTP Messages adapter. Reserve an estimated maximum before each attempt and retain reservations for unknown outcomes. Limit models to explicitly priced IDs. The budget is process local and cannot guarantee provider billing across restarts or replicas.
+
+## Structured validation
+
+Use the Messages API output_config.format schema for synthetic structured requests and validate locally. Retain the original ledger across attempts. Response capture requires explicit opt in and private local storage.
