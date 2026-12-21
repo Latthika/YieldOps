@@ -6,9 +6,9 @@
 uv run uvicorn yieldops.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-The default configuration uses the deterministic inference simulator and an in-memory telemetry store. Set `YIELDOPS_TELEMETRY_DB_PATH` to enable local SQLite telemetry persistence. Set `YIELDOPS_AGENT_CHECKPOINT_DB_PATH` to persist paused graph state and approval-token digests. Set `YIELDOPS_ENV=production` with a strong configured credential to require bearer authentication and disable interactive API documentation. Named role assignments are described in `docs/LEARNING_GUIDE_SECURITY.md`.
+The default configuration uses the deterministic inference simulator and an in-memory telemetry store. Set `YIELDOPS_TELEMETRY_DB_PATH` to enable local SQLite telemetry persistence. Set `YIELDOPS_AGENT_CHECKPOINT_DB_PATH` to persist paused graph state and approval-token digests. Set `YIELDOPS_ENV=production` with a strong configured credential to require bearer authentication and disable interactive API documentation. Named role assignments are described in [Security](SECURITY.md).
 
-Set `YIELDOPS_RATE_LIMIT_REQUESTS` and `YIELDOPS_RATE_LIMIT_WINDOW_SECONDS` to enable process-local per-peer fixed-window limiting. A zero request limit disables it. Compose uses 120 requests per 60 seconds unless overridden; HTTP 429 includes `Retry-After`. See `docs/LEARNING_GUIDE_RATE_LIMITS.md` before changing it.
+Set `YIELDOPS_RATE_LIMIT_REQUESTS` and `YIELDOPS_RATE_LIMIT_WINDOW_SECONDS` to enable process-local per-peer fixed-window limiting. A zero request limit disables it. Compose uses 120 requests per 60 seconds unless overridden; HTTP 429 includes `Retry-After`. See [Security](SECURITY.md) before changing it.
 
 ## Start with Compose
 
@@ -28,7 +28,7 @@ The `yieldops-data` named volume stores the SQLite database and survives ordinar
 
 - `GET /health`: process responsiveness, public for health probes.
 - `GET /v1/telemetry/summary`: counts, provenance, token totals, and latency percentiles.
-- `GET /metrics`: process-local Prometheus text exposition. The optional `observability` Compose profile and provisioning files are described in `docs/CONTAINER_DEPLOYMENT.md`; native scraping and Grafana queries passed; Compose networking remains unverified.
+- `GET /metrics`: process-local Prometheus text exposition. The optional `observability` Compose profile and provisioning files are described in [Deployment](DEPLOYMENT.md). CI validates the container and alert rules; full Compose networking remains unverified.
 - `GET /v1/telemetry/profile`: aggregate workload shape.
 - Each response includes `X-Request-ID`; the API emits a JSON log event with that ID and request timing metadata. Use it to locate the matching local log record. It is a request correlation value, not a distributed trace ID.
 
@@ -55,7 +55,7 @@ docker compose exec -T yieldops-api python -c "from yieldops.storage.sqlite_back
 docker compose cp yieldops-api:/tmp/agents.sqlite3 ./backups/agents.sqlite3
 ```
 
-The Compose backup commands are documented but have not been exercised because Docker is unavailable here. Protect and copy the resulting files off-host. The restore helper below removes stale sidecars only after explicit stopped-service confirmation. The local application recovery drill exercises both databases across a process restart. Run it with `uv run --locked --extra agents python scripts/run_recovery_drill.py`. It uses temporary databases and synthetic inputs. Container recovery remains unverified. See `docs/LEARNING_GUIDE_SQLITE_BACKUPS.md`.
+The Compose backup commands have not been independently exercised in CI. Protect and copy the resulting files off-host. The restore helper below removes stale sidecars only after explicit stopped-service confirmation. The local application recovery drill exercises both databases across a process restart. Run it with `uv run --locked --extra agents python scripts/run_recovery_drill.py`. It uses temporary databases and synthetic inputs. Container recovery remains unverified.
 
 The image includes a restore helper that requires an explicit stopped-service confirmation, validates a staged snapshot, and creates a rollback snapshot when replacing an existing database:
 

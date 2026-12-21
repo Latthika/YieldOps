@@ -59,8 +59,8 @@ jobs:
       - name: Check lockfile
         run: uv lock --check
 
-      - name: Verify daily study schedule
-        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents python -m scripts.verify_daily_plan
+      - name: Check public files
+        run: python3 scripts/check_publication.py
 
       - name: Run tests
         run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents pytest -q

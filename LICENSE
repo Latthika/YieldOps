@@ -1,0 +1,6 @@
+YieldOps licensing notice
+
+The project currently declares LicenseRef-Proprietary in pyproject.toml.
+No open-source license grant is specified. Third-party dependencies and
+datasets retain their respective licenses. BANKING77 is attributed in
+docs/BENCHMARKS.md under CC BY 4.0.
