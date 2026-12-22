@@ -12,9 +12,10 @@ provider "aws" {
   region = var.region
   default_tags {
     tags = {
-      Project     = var.name
-      Environment = "staging"
-      ManagedBy   = "Terraform"
+      Project      = var.name
+      Environment  = "staging"
+      ManagedBy    = "Terraform"
+      DeploymentId = var.deployment_id
     }
   }
 }

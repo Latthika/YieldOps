@@ -24,7 +24,7 @@ ECS Fargate removes host management and restarts failed tasks. Its task-local st
 
 ## Prerequisites
 
-Use a dedicated AWS staging account or approved sandbox, an IAM identity authorized to create the listed resources, AWS CLI v2, the Session Manager plugin, Docker with buildx, Terraform 1.11.4 and Git. Select an approved Amazon Linux 2023 x86_64 AMI with SSM Agent and AWS CLI installed. Confirm region and quotas. The instance needs outbound access to package repositories, ECR, SSM and CloudWatch. Configure an existing standard SSM SecureString parameter containing a randomly generated API key of at least 32 bytes. Create it through an approved secure workflow outside Terraform. Do not put its value in tfvars, shell history, state or source control. The example IAM policy supports the AWS-managed SSM key; a customer-managed key also needs an appropriate key policy and scoped decrypt permission.
+Use a dedicated AWS staging account or approved sandbox, an IAM identity authorized to create the listed resources, AWS CLI v2, the Session Manager plugin, Docker with buildx, Terraform 1.11.4 and Git. Select an approved Amazon Linux 2023 x86_64 AMI with SSM Agent and AWS CLI installed. Confirm region and quotas. The instance needs outbound access to package repositories, ECR, SSM and CloudWatch. An administrator must create and control the fixed staging runtime role, instance profile and permissions boundary. Supply the role ARN and profile name in private variables. The deployment identity must not be able to change them. Configure an existing standard SSM SecureString parameter containing a randomly generated API key of at least 32 bytes. Create it through an approved secure workflow outside Terraform. Do not put its value in tfvars, shell history, state or source control. The example IAM policy supports the AWS-managed SSM key; a customer-managed key also needs an appropriate key policy and scoped decrypt permission.
 
 ## Offline checks
 
@@ -40,11 +40,12 @@ Provider installation needs network access. Validation does not prove account pe
 
 These steps require separate explicit approval of the region, budget and duration. Nothing is deployed by running the offline checks.
 
-1. Confirm identity and region with `aws sts get-caller-identity` and select the approved AMI and SecureString name. Copy the example to an ignored private `staging.auto.tfvars`. Review every value. Begin with an empty image digest.
-2. Run `terraform -chdir=deploy/terraform/staging init`, then `terraform -chdir=deploy/terraform/staging plan` and review privately. After approval, apply. The registry and host are created, but the API remains stopped.
-3. Build the tested revision for Linux x86_64 with `docker buildx build --platform linux/amd64 --load -t yieldops:staging .`. Authenticate to the output ECR registry using `aws ecr get-login-password` piped to `docker login --password-stdin`. Tag and push the image to the output repository. Obtain its immutable digest with `aws ecr describe-images`. Do not use a mutable tag for deployment.
-4. Set `image_digest` in the private variables, review the plan and apply with approval. This replaces the host and reattaches the encrypted data volume. Check the boot and service logs through Session Manager if it fails. The image is pulled by digest.
-5. Start a tunnel with `aws ssm start-session --target INSTANCE_ID --document-name AWS-StartPortForwardingSession --parameters '{"portNumber":["8000"],"localPortNumber":["8000"]}'`. From another terminal, call `http://127.0.0.1:8000/health` and perform the acceptance checks below. Supply the API key through a secure local environment variable and never print it.
+1. Confirm the staging identity, region, unique deployment ID, approved AMI, existing runtime profile and secret name. Use private variables and dedicated state. Review the network-only plan.
+2. With separate authorization, create the network and ECR repository using targeted, reviewed plans. Check for existing named resources first. No host may be created with an empty image digest.
+3. Build and test the exact source as linux/amd64. Upload to the new immutable ECR repository and verify the returned registry digest. Set image_digest to that digest.
+4. Resolve and review the deployment-scoped IAM policies using actual network IDs. Preserve cleanup grants through policy transitions. Review a fresh full plan before separately authorizing compute.
+5. Use the approved SSM port-forwarding policy once the instance ID is known. Verify authenticated simulated inference, telemetry, metrics, logs and restart persistence. Begin teardown by 90 minutes, finish within two hours, and verify absence independently. See the private administrator handoff for operational safeguards.
+
 
 ## Acceptance checklist
 
@@ -60,7 +61,7 @@ These steps require separate explicit approval of the region, budget and duratio
 
 Review a destroy plan before `terraform -chdir=deploy/terraform/staging destroy`. ECR has force deletion disabled. Remove only the approved staging images from the repository before destroy. The separate data volume and logs are destroyed by Terraform. Export any approved data first. The root volume is deleted on termination. Remove the externally managed SecureString separately only if it was created for this staging exercise. Verify no snapshots, images, volumes or other billable resources remain.
 
-A boot-time two-hour shutdown timer reduces runaway compute exposure. It is not a billing cap and does not remove storage, logs or registry charges. The timer is not persistent across a reboot. Set a calendar reminder and budget alerts, then perform teardown. Outbound transfer and unexpected log volume can add charges. No live AWS deployment has been verified. SQLite is single-host storage and the API has no multi-host failover. Metrics are process-local. Port-forwarded session contents are not logged by Session Manager.
+A boot-time 90-minute shutdown timer reduces runaway compute exposure. It is not a billing cap and does not remove storage, logs or registry charges. The timer is not persistent across a reboot. Set a calendar reminder and budget alerts, then perform teardown. Outbound transfer and unexpected log volume can add charges. No live AWS deployment has been verified. SQLite is single-host storage and the API has no multi-host failover. Metrics are process-local. Port-forwarded session contents are not logged by Session Manager.
 
 ## Cost estimate
 
@@ -84,7 +85,7 @@ Pricing references include [EC2](https://aws.amazon.com/ec2/pricing/on-demand/),
 
 ## Security review
 
-The security group has no ingress. The instance requires IMDSv2. ECR pulls use a digest and an immutable repository. The instance role can read only the named parameter and pull only the repository. ECR authorization requires a wildcard resource. The SSM managed policy provides managed-node connectivity and includes broad parameter reads. Explicit denies restrict parameter reads to the named parameter and block bulk reads for this staging host. KMS decrypt is restricted by service and parameter encryption context. The operator needs a separately scoped IAM policy allowing only the intended instance and port-forwarding document. Restrict shell and command execution permissions separately.
+The security group has no ingress. The instance requires IMDSv2. ECR pulls use a digest and an immutable repository. The fixed instance role is bounded to the named parameter and repository. ECR authorization requires a wildcard resource. The administrator attaches the SSM managed-node policy to the fixed role. The permissions boundary limits its broader permissions. KMS decrypt is restricted by service and parameter encryption context. The operator needs a separately scoped IAM policy allowing only the intended instance and port-forwarding document. Restrict shell and command execution permissions separately.
 
 The secret is retrieved at runtime and is absent from Terraform inputs, state and user data. The Docker daemon and host root can inspect container environment variables, so restrict host access. The container runs as non-root with a read-only root filesystem and dropped capabilities. The data volume is encrypted, and both SQLite files persist across container restarts. Volume destruction deletes staging data. The T3 instance uses standard CPU credits to avoid surplus-credit charges, with possible throttling. The host alarm is informational until an approved notification target is configured.
 
@@ -100,7 +101,7 @@ Session Manager port forwarding does not log the contents of the tunnel. Restric
 
 ## Image publication commands
 
-After authorization and the first apply, use the repository URL from Terraform output as `REPOSITORY`. Set `AWS_REGION` to the approved region. Use a unique immutable tag for the exact tested commit. The commands below create billable resources or upload an image when run against AWS.
+After authorization and the ECR-only apply, use the repository URL from Terraform output as `REPOSITORY`. Set `AWS_REGION` to the approved region. Use a unique immutable tag for the exact tested commit. The commands below create billable resources or upload an image when run against AWS.
 
 ```sh
 REPOSITORY=$(terraform -chdir=deploy/terraform/staging output -raw repository_url)

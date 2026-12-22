@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
-# Stop compute after two hours; storage remains billable until teardown.
-systemd-run --unit=yieldops-staging-stop --on-active=2h /sbin/shutdown -h now
+# Host shutdown is a secondary safeguard; teardown must remove all resources.
+systemd-run --unit=yieldops-staging-stop --on-active=90m /sbin/shutdown -h now
 # Never enable shell tracing. The bearer key is fetched at service start.
 dnf install -y docker
 systemctl enable --now docker
@@ -29,10 +29,7 @@ umask 077
 REGION='${region}'
 REPOSITORY='${repository}'
 DIGEST='${digest}'
-if [ -z "$DIGEST" ]; then
-  echo "No image digest configured; staging API remains stopped."
-  exit 0
-fi
+[ -n "$DIGEST" ] || { echo "Image digest required"; exit 1; }
 DOCKER_CONFIG=$(mktemp -d)
 export DOCKER_CONFIG
 trap 'rm -rf "$DOCKER_CONFIG"' EXIT

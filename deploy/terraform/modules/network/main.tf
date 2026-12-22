@@ -34,3 +34,17 @@ resource "aws_route_table_association" "this" {
 
 output "subnet_id" { value = aws_subnet.this.id }
 output "vpc_id" { value = aws_vpc.this.id }
+
+resource "aws_security_group" "host" {
+  name        = "${var.name}-host"
+  description = "No inbound access; use SSM port forwarding"
+  vpc_id      = aws_vpc.this.id
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+output "security_group_id" { value = aws_security_group.host.id }
