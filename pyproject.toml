@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yieldops"
-version = "0.2.0.dev0"
+version = "0.4.1"
 description = "Evidence-backed optimization and intelligence for AI inference infrastructure"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-license = "LicenseRef-Proprietary"
+license = "Apache-2.0"
 dependencies = [
     "fastapi>=0.163,<0.164",
     "httpx>=0.28,<0.29",

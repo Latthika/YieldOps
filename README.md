@@ -13,6 +13,21 @@ flowchart LR
 
 The default backend simulates inference. Optional adapters connect to OpenAI-compatible servers and Anthropic. The API can store telemetry in SQLite or PostgreSQL. The review workflow can withhold a recommendation and records approval decisions. [Architecture](docs/ARCHITECTURE.md)
 
+## What the experiments showed
+
+**Development data.** Logistic regression correctly classified **1,735 of 1,969 examples (88.1%)** on the full development partition. The held-out comparison below uses a separate 77-example sample. [Saved development result](experiments/quality_v03/results/dev_classical.json)
+
+| BANKING77 held-out policy | Correct | Accuracy | Macro-F1 |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 71/77 | 92.21% | 0.900 |
+| Claude Haiku 4.5 | 58/77 | 75.32% | 0.703 |
+| Local Qwen 2.5 0.5B, 4-bit | 21/77 | 27.27% | 0.208 |
+| Adaptive routing replay | 71/77 | 92.21% | 0.900 |
+
+Logistic regression outperformed the tested LLM configurations on this sample. Training exposure was unequal. The classifier was fitted on 8,030 labeled BANKING77 examples, while the LLMs were prompted without equivalent task-specific training in this study. Prior exposure through LLM pretraining is unknown. The held-out sample contained just 77 examples, one per class.
+
+The development-selected routing threshold was zero. Offline replay used the classical model for every example, so adaptive routing showed no added benefit. Invalid outputs count as incorrect. Historical macro-F1 confidence intervals were withdrawn. The table shows full-sample point estimates. [Methodology, results, and limitations](docs/BENCHMARKS.md#banking77-intent-study)
+
 ## Try it locally
 
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked dependencies and start the simulated API.
@@ -31,19 +46,6 @@ uv run --locked --no-sync python -m scripts.run_release_demo
 uv run --locked --no-sync pytest -q
 ```
 
-## What the experiments showed
-
-| BANKING77 held-out policy | Correct | Accuracy | Macro-F1 |
-| --- | ---: | ---: | ---: |
-| Logistic regression | 71/77 | 92.21% | 0.900 |
-| Claude Haiku 4.5 | 58/77 | 75.32% | 0.703 |
-| Local Qwen 2.5 0.5B, 4-bit | 21/77 | 27.27% | 0.208 |
-| Adaptive routing replay | 71/77 | 92.21% | 0.900 |
-
-Logistic regression outperformed the tested LLM configurations on this sample. Training exposure was unequal. The classifier was fitted on 8,030 labeled BANKING77 examples, while the LLMs were prompted without equivalent task-specific training in this study. Prior exposure through LLM pretraining is unknown. The held-out sample contained just 77 examples, one per class.
-
-The development-selected routing threshold was zero. Offline replay used the classical model for every example, so adaptive routing showed no added benefit. Invalid outputs count as incorrect. Historical macro-F1 confidence intervals were withdrawn. The table shows full-sample point estimates. [Methodology, results, and limitations](docs/BENCHMARKS.md#banking77-intent-study)
-
 ## Measurement and deployment limits
 
 - The local demo and the anomaly and forecasting fixtures use synthetic inputs. They do not establish real-world detection or forecasting effectiveness.
@@ -52,6 +54,8 @@ The development-selected routing threshold was zero. Offline replay used the cla
 
 ## Attribution
 
-AI coding assistance, including OpenAI Codex, was used for implementation, tests, documentation and review. **Latthika’s personal contributions** · *Author to complete.*
+I chose the project's direction, carried out the AWS staging steps by hand and inspected the code. OpenAI Codex wrote most of the implementation, using prompts developed with ChatGPT. An outside AI review was also used to check results.
 
-BANKING77 is credited to PolyAI and Casanueva et al. under CC BY 4.0. The benchmark notes describe how the data was transformed and evaluated. YieldOps declares proprietary licensing. [Dataset attribution](docs/BENCHMARKS.md#banking77-intent-study) · [License](LICENSE) · [Changelog](CHANGELOG.md)
+BANKING77 is credited to PolyAI and Casanueva et al. under CC BY 4.0. The benchmark notes describe how the data was transformed and evaluated. [Dataset attribution](docs/BENCHMARKS.md#banking77-intent-study)
+
+Copyright 2026 Latthika Selvamurugan. The YieldOps source code is licensed under Apache 2.0. Third-party materials retain their own licenses. [License](LICENSE) · [Changelog](CHANGELOG.md)

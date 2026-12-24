@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.4.1
 
+- License YieldOps source code under Apache 2.0 and retain separate
+  BANKING77 attribution under CC BY 4.0.
+- Align the Python package and OpenAPI metadata with the v0.4.1 release.
 - Prepare the public README with reproducible simulated setup, evaluation
   limitations, BANKING77 attribution and AI assistance disclosure.
 - Ignore AWS credential directories and the private workspace archive.
