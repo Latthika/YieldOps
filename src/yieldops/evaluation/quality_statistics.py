@@ -1,7 +1,6 @@
 """Paired uncertainty and confidence diagnostics for intent classification."""
 
 import random
-from collections import Counter
 
 from yieldops.evaluation.quality_routing import Outcome, summarize
 
@@ -14,40 +13,25 @@ def quality_intervals(
     seed: int,
     replicates: int = 2000,
 ) -> dict:
-    """Ordinary paired example bootstrap, using identical draws for all policies."""
+    """Bootstrap accuracy only. The labels argument is retained for callers."""
     n = len(truth)
     if not n or replicates < 2 or any(len(p) != n for p in predictions.values()):
         raise ValueError(
             "aligned nonempty predictions and bootstrap replicates required"
         )
     rng = random.Random(seed)
-    allowed = set(labels)
-
-    def scores(indices: list[int], guesses: list) -> tuple[float, float]:
-        actual = Counter(truth[i] for i in indices)
-        predicted = Counter(guesses[i] for i in indices if guesses[i] in allowed)
-        correct = Counter(truth[i] for i in indices if guesses[i] == truth[i])
-        f1 = sum(
-            2 * correct[k] / (actual[k] + predicted[k])
-            if actual[k] + predicted[k]
-            else 0
-            for k in labels
-        ) / len(labels)
-        return sum(correct.values()) / n, f1
-
-    draws = {name: [[], []] for name in predictions}
-    differences = {(a, b): [[], []] for a in predictions for b in predictions if a < b}
+    draws = {name: [] for name in predictions}
+    differences = {(a, b): [] for a in predictions for b in predictions if a < b}
     for _ in range(replicates):
         indices = [rng.randrange(n) for _ in range(n)]
         values = {
-            name: scores(indices, guesses) for name, guesses in predictions.items()
+            name: sum(guesses[i] == truth[i] for i in indices) / n
+            for name, guesses in predictions.items()
         }
-        for name, (accuracy, f1) in values.items():
-            draws[name][0].append(accuracy)
-            draws[name][1].append(f1)
+        for name, accuracy in values.items():
+            draws[name].append(accuracy)
         for (a, b), result in differences.items():
-            for j in (0, 1):
-                result[j].append(values[a][j] - values[b][j])
+            result.append(values[a] - values[b])
 
     def interval(values: list[float]) -> list[float]:
         values.sort()
@@ -58,14 +42,12 @@ def quality_intervals(
 
     return {
         "method": "paired ordinary example bootstrap percentile 95%",
+        "macro_f1_interval_status": "disabled: resampling can omit classes and fixed-label zero division depresses macro-F1",
         "replicates": replicates,
         "seed": seed,
-        "policies": {
-            name: {"accuracy": interval(v[0]), "macro_f1": interval(v[1])}
-            for name, v in draws.items()
-        },
+        "policies": {name: {"accuracy": interval(v)} for name, v in draws.items()},
         "differences": {
-            f"{a} minus {b}": {"accuracy": interval(v[0]), "macro_f1": interval(v[1])}
+            f"{a} minus {b}": {"accuracy": interval(v)}
             for (a, b), v in differences.items()
         },
     }
