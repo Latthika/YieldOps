@@ -12,7 +12,15 @@ Results cover specific local workloads. Timings depend on hardware, model, runti
 
 ## Local MLX measurements
 
-**The original concurrency result is unreliable as performance evidence until reproduced.** The 270-request synthetic run on an Apple M4 with 16 GB unified memory recorded median trial throughput of 4.665 requests/s at concurrency 1 and 11.160 at concurrency 4. Median trial client P95 was 311.89 ms and 551.81 ms, respectively. Treat these as historical observations from one host and configuration. The associated quality evidence used different generation settings, so it cannot establish that quality held at the higher throughput. [Configuration](../experiments/configs/milestone_4_concurrency.json) · [Results](../experiments/results/milestone_4_concurrency.json) · [Quality evidence check](../experiments/results/concurrency_optimization_analysis.md)
+**The original concurrency result is unreliable as performance evidence until reproduced.** The 270-request synthetic run on an Apple M4 with 16 GB unified memory recorded these medians across three trials per setting.
+
+| Concurrency | Requests/s | Client P95 |
+| ---: | ---: | ---: |
+| 1 | 4.67 | 311.89 ms |
+| 2 | 4.59 | 557.00 ms |
+| 4 | 11.16 | 551.81 ms |
+
+Throughput stayed roughly flat from concurrency 1 to 2, then jumped at 4. The saved measurements do not explain that pattern. The separate quality evidence used different generation settings and cannot establish that quality held at the higher throughput. [Configuration](../experiments/configs/milestone_4_concurrency.json) · [Results](../experiments/results/milestone_4_concurrency.json) · [Quality evidence check](../experiments/results/concurrency_optimization_analysis.md)
 
 A paired 4-bit versus derived 2-bit study completed 24 measured requests per variant with zero strict task successes. Median trial P95 was 216.82 and 1521.11 ms respectively. The gate withheld selection. Both servers shared the same host. See [paired evidence](../experiments/results/mlx_paired_decision.json) and [trial reports](../experiments/results/mlx_paired_baseline.json). These results do not establish GPU-server capacity or production quality.
 
