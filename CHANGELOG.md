@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document the BANKING77 calibrator fit, split checks and saved calibration
+  scores. Qualify the original MLX concurrency result pending reproduction.
 - Disable legacy macro-F1 intervals in `quality_statistics.quality_intervals`.
   Existing paired accuracy intervals and classification point estimates are
   preserved. See the [A1 reproduction](docs/A1_MACRO_F1_INTERVAL_REPRODUCTION.md).

@@ -51,7 +51,9 @@ For the first local model experiment, MLX-LM's compatible server is the optional
 
 ## Quality evaluation
 
-The historical synthetic quality runner uses labeled JSONL. The v0.3 BANKING77 study adds a pinned public dataset, a train-only classical classifier, a development-only confidence calibrator, and matched local and cloud LLM measurements. The study uses the existing model adapters and records a durable cloud request ledger. Routing is evaluated by offline replay of paired outcomes. The selected threshold was zero, so the policy used the classical classifier throughout. No deployed online routing improvement was measured.
+The historical synthetic quality runner uses labeled JSONL. The v0.3 BANKING77 study adds a pinned public dataset, a train-only classical classifier, a development-only isotonic confidence calibrator, and matched local and cloud LLM measurements. Calibration fits on the 1,892 development rows outside the 77 used for threshold selection. It maps the classifier's top-label confidence to an estimated probability that the label is correct. The classifier chooses the label before calibration. The study uses the existing model adapters and records a durable cloud request ledger.
+
+Offline routing replay reads the calibrated confidence. At the selected threshold of 0.0, both raw and calibrated confidence pass the confidence check for every valid classical prediction. All classical predictions were valid on both scored splits, so calibration had no effect on the final predictions and replay made zero cloud fallbacks. See [calibration evidence and limits](BENCHMARKS.md#confidence-calibration-and-routing).
 
 ## Storage and boundaries
 
@@ -97,12 +99,16 @@ Live Haiku 4.5 smoke tests verified streaming and nonstreaming schema responses,
 ```mermaid
 flowchart LR
   D[Pinned BANKING77] --> T[Training and development split]
-  T --> C[TF-IDF logistic regression]
-  C --> K[Development-only calibration]
-  K --> F[Frozen routing threshold]
+  T -->|8,030 training rows| C[TF-IDF logistic regression]
+  T -->|1,892 other development rows| K[Fit isotonic calibrator]
+  C --> K
+  T -->|77 scored development rows| S[Select threshold on development pairs]
+  K -->|Calibrated confidence| S
+  S --> F[Frozen routing threshold]
   D --> H[Held-out sample]
   H --> M[Matched model outcomes]
   F --> R[Offline routing replay]
+  K -->|Calibrated confidence| R
   M --> R
   R --> G[Quality and cost gates]
 ```

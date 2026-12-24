@@ -59,13 +59,10 @@ leaves historical values in place and produces no new intervals for the study.
 | --- | ---: | ---: | --- |
 | [`dev_matched_evidence.json`](../experiments/quality_v03/results/dev_matched_evidence.json) | 2 | 1 | **Invalid.** The development comparison used the legacy fixed-label bootstrap on 77 examples with one per class. |
 | [`live_review_v1.json`](../experiments/quality_v03/results/live_review_v1.json) | 8 | 12 | **Already withdrawn.** The v2 amendment invalidates all legacy macro-F1 intervals across development and held-out splits. |
-| Private live-study `report.json` and its byte-identical archive copy | 8 per file | 12 per file | **Already withdrawn.** Both bootstrap sections exactly match v1. |
 | [`live_review_v2.json`](../experiments/quality_v03/results/live_review_v2.json) | 0 | 0 | **Already withdrawn.** Each split records a null macro-F1 interval and explains the invalidation. |
 
-The audit searched all 62 tracked result files, historical Git result
-snapshots, and accessible local result copies, including the private live
-report and its archive. Copies of the same artifacts share their
-classification. The audit found no additional macro-F1 intervals with valid
+The audit searched all 62 tracked result files and historical Git result
+snapshots. The audit found no additional macro-F1 intervals with valid
 supporting methodology and no unverified macro-F1 interval candidates in
 those files. Numeric macro-F1 point estimates and accuracy intervals use
 separate fields.
