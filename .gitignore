@@ -26,11 +26,13 @@ learning_package.zip
 *.sqlite3-*
 
 .cloud-smoke/
+.aws/
 
 # Private workspace material and local review artifacts
 /private-learning/
 /private-reviews/
 /private-experiments/
+/yieldops-private-archive/
 /release-audit/
 /learning_package*/
 /RELEASE_*.json

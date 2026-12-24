@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Prepare the public README with reproducible simulated setup, evaluation
+  limitations, BANKING77 attribution and AI assistance disclosure.
+- Ignore AWS credential directories and the private workspace archive.
 - Document the BANKING77 calibrator fit, split checks and saved calibration
   scores. Qualify the original MLX concurrency result pending reproduction.
 - Disable legacy macro-F1 intervals in `quality_statistics.quality_intervals`.

@@ -1,53 +1,57 @@
 # YieldOps
 
-YieldOps is an inference operations prototype for comparing model configurations under quality, latency, reliability and cost constraints. It records provenance-aware telemetry and supports human review of recommendations.
-
-## Architecture
+YieldOps is a prototype for deciding whether an inference configuration is worth using. A faster or cheaper model can still miss a task's quality requirements. YieldOps records latency, token use and failures, compares saved outcomes against explicit constraints, and puts recommendations through human review.
 
 ```mermaid
 flowchart LR
-  C[Client] --> A[FastAPI]
-  A --> B[Inference adapters]
-  B --> T[Telemetry storage]
-  T --> W[Workload and cost analysis]
-  W --> G[Policy review]
-  G --> H[Human decision]
+  C[Client] --> A[FastAPI] --> B[Inference backend]
+  B --> T[Telemetry and storage]
   T --> P[Prometheus]
+  T --> E[Quality and cost checks]
+  E --> H[Human review]
 ```
 
-The default backend is a deterministic simulator. Optional adapters support OpenAI-compatible streaming and native Anthropic inference. SQLite and PostgreSQL storage, LangGraph review, metrics and deployment templates are available. See [architecture](docs/ARCHITECTURE.md).
+The default backend simulates inference. Optional adapters connect to OpenAI-compatible servers and Anthropic. The API can store telemetry in SQLite or PostgreSQL. The review workflow can withhold a recommendation and records approval decisions. [Architecture](docs/ARCHITECTURE.md)
 
-## Run locally
+## Try it locally
 
-Install Python 3.12 and [uv](https://docs.astral.sh/uv/), then run
+Install Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked dependencies and start the simulated API.
 
 ```sh
 uv sync --locked --extra agents --extra tracing --extra postgres --extra shared-agents
-uv run --locked --extra agents uvicorn yieldops.api.main:app --host 127.0.0.1 --port 8000
+YIELDOPS_INFERENCE_BACKEND=simulated uv run --locked --no-sync uvicorn yieldops.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000/docs` for the API. The development default permits anonymous access. Bind locally and review [security](docs/SECURITY.md) before exposing the service.
+Open [API docs](http://127.0.0.1:8000/docs) or check health with `curl -fsS http://127.0.0.1:8000/health`. The local development API permits anonymous access. [Security notes](docs/SECURITY.md)
 
-## Demonstrate and test
+Run the demo and tests from a second terminal in the same repository. The demo starts a temporary local API and uses simulated inference. PostgreSQL integration tests require a dedicated test database configured through `YIELDOPS_TEST_POSTGRES_DSN`.
 
 ```sh
-uv run --locked --extra agents --extra tracing python -m scripts.run_portfolio_demo
-uv run --locked --extra agents python -m scripts.run_release_demo
-uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents pytest -q
-uv run --locked ruff check src tests scripts
-uv run --locked ruff format --check src tests scripts
+uv run --locked --no-sync python -m scripts.run_release_demo
+uv run --locked --no-sync pytest -q
 ```
 
-The demos use synthetic fixtures and temporary local services. PostgreSQL integration tests require a disposable `YIELDOPS_TEST_POSTGRES_DSN`.
+## What the experiments showed
 
-## Experimental evidence
+| BANKING77 held-out policy | Correct | Accuracy | Macro-F1 |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 71/77 | 92.21% | 0.900 |
+| Claude Haiku 4.5 | 58/77 | 75.32% | 0.703 |
+| Local Qwen 2.5 0.5B, 4-bit | 21/77 | 27.27% | 0.208 |
+| Adaptive routing replay | 71/77 | 92.21% | 0.900 |
 
-On 77 held-out BANKING77 examples, logistic regression scored 71/77, Claude Haiku 58/77 and local Qwen 0.5B 21/77. The development-selected policy used the classical model throughout. Offline routing replay had zero fallbacks and matched the classical baseline. One example per class limits generalization. Estimated cloud token costs exclude local hardware and energy.
+Logistic regression outperformed the tested LLM configurations on this sample. Training exposure was unequal. The classifier was fitted on 8,030 labeled BANKING77 examples, while the LLMs were prompted without equivalent task-specific training in this study. Prior exposure through LLM pretraining is unknown. The held-out sample contained just 77 examples, one per class.
 
-The project also records local MLX concurrency trials, synthetic forecasting and cloud integration smoke tests. See [benchmarks](docs/BENCHMARKS.md) for methodology, negative results and limitations.
+The development-selected routing threshold was zero. Offline replay used the classical model for every example, so adaptive routing showed no added benefit. Invalid outputs count as incorrect. Historical macro-F1 confidence intervals were withdrawn. The table shows full-sample point estimates. [Methodology, results, and limitations](docs/BENCHMARKS.md#banking77-intent-study)
 
-## Operations
+## Measurement and deployment limits
 
-[AWS staging foundation](docs/AWS_STAGING.md) · [Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Security](docs/SECURITY.md) · [Changelog](CHANGELOG.md)
+- The local demo and the anomaly and forecasting fixtures use synthetic inputs. They do not establish real-world detection or forecasting effectiveness.
+- Saved MLX runs and Anthropic smoke tests include measured latency. Cloud charges are estimated from reported token usage. The original MLX concurrency pattern remains unexplained and is unreliable pending reproduction. [Benchmarks](docs/BENCHMARKS.md)
+- Terraform describes private AWS staging on a single EC2 host. Full end-to-end AWS application deployment remains unverified. The staging design and local tests provide limited evidence about availability, capacity and production operations. [AWS staging](docs/AWS_STAGING.md)
 
-Container smoke tests run in CI. Kubernetes deployment, NVIDIA performance and production identity remain unverified. Approval records intent and cannot execute infrastructure changes.
+## Attribution
+
+AI coding assistance, including OpenAI Codex, was used for implementation, tests, documentation and review. **Latthika’s personal contributions** · *Author to complete.*
+
+BANKING77 is credited to PolyAI and Casanueva et al. under CC BY 4.0. The benchmark notes describe how the data was transformed and evaluated. YieldOps declares proprietary licensing. [Dataset attribution](docs/BENCHMARKS.md#banking77-intent-study) · [License](LICENSE) · [Changelog](CHANGELOG.md)

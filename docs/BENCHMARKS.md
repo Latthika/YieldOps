@@ -30,7 +30,9 @@ Native Anthropic streaming and nonstreaming structured responses passed live val
 
 ## BANKING77 intent study
 
-The [protocol](../experiments/quality_v03/protocol.json) pins the [PolyAI dataset](https://huggingface.co/datasets/PolyAI/banking77), CC BY 4.0. The [dataset source](https://github.com/PolyAI-LDN/task-specific-datasets) is attributed to Casanueva et al., *Efficient Intent Detection with Dual Sentence Encoders*. The training file was deduplicated and split deterministically into 8,030 training and 1,969 development rows. Eight duplicate or overlapping test rows were excluded. One example per class was selected for each 77-example evaluation sample.
+BANKING77 is from PolyAI and is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit goes to Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vulić, [*Efficient Intent Detection with Dual Sentence Encoders*](https://aclanthology.org/2020.nlp4convai-1.5/), 2020. The [protocol](../experiments/quality_v03/protocol.json) pins the [upstream dataset revision](https://github.com/PolyAI-LDN/task-specific-datasets/tree/9d081458ff52e53cf7e848f414e6e9344e4e6696/banking_data). See the [dataset card](https://huggingface.co/datasets/PolyAI/banking77) for provenance and licensing.
+
+YieldOps derived the evaluation results by normalizing text for deduplication and sample selection. It split the training file into 8,030 training and 1,969 development rows, excluded eight duplicate or overlapping test rows, and selected one example per class for each 77-example evaluation. The repository ships synthetic fixtures and derived evaluation reports. Raw BANKING77 CSVs and review worksheets are kept outside the repository.
 
 | Held-out method | Correct | Macro-F1 | P95 latency |
 | --- | ---: | ---: | ---: |
