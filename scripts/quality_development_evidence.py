@@ -11,6 +11,10 @@ RESULTS = ROOT / "experiments/quality_v03/results"
 
 
 def main() -> None:
+    output = RESULTS / "dev_matched_evidence.json"
+    if output.exists() or output.is_symlink():
+        raise SystemExit(f"Refusing to overwrite existing result: {output}")
+
     config = protocol()
     classical = json.loads((RESULTS / "dev_classical.json").read_text())
     local = json.loads((RESULTS / "dev_qwen05b.json").read_text())
@@ -65,9 +69,8 @@ def main() -> None:
         "heldout_results": "unscored",
         "note": "Examples are label disagreements with hashed IDs; raw text remains in the licensed local dataset.",
     }
-    (RESULTS / "dev_matched_evidence.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    with output.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report["outcome_group_counts"], indent=2))
 
 

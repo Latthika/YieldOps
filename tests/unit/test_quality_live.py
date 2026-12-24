@@ -49,6 +49,26 @@ def test_live_pairing_rejects_missing_outcome():
         paired([{"text": "a", "category": "a"}], {}, {})
 
 
+def test_development_evidence_refuses_existing_result_before_analysis(
+    tmp_path, monkeypatch
+):
+    from scripts import quality_development_evidence
+
+    result = tmp_path / "dev_matched_evidence.json"
+    original = b'{ "historical": true }\n'
+    result.write_bytes(original)
+    monkeypatch.setattr(quality_development_evidence, "RESULTS", tmp_path)
+    monkeypatch.setattr(
+        quality_development_evidence,
+        "protocol",
+        lambda: pytest.fail("analysis started before the overwrite check"),
+    )
+
+    with pytest.raises(SystemExit, match="Refusing to overwrite"):
+        quality_development_evidence.main()
+    assert result.read_bytes() == original
+
+
 def test_preflight_requires_complete_class_coverage(tmp_path, monkeypatch):
     from yieldops.evaluation import quality_live
 

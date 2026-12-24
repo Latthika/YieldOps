@@ -35,7 +35,18 @@ The development-selected threshold was zero. Replay used classical predictions t
 
 Classical timing covers a single prediction after fitting and excludes calibration. LLM timing covers the client adapter and streamed response. Replay combines local and cloud timings when fallback occurs. The study made 154 authorized cloud requests, estimated at $0.107754. Replay estimates cloud charges only. Local hardware and energy costs are unmeasured.
 
-The [corrected report](../experiments/quality_v03/results/live_review_v2.json) contains per-class outcomes, confusion matrices, calibration, risk-coverage and paired accuracy comparisons. The [historical report](../experiments/quality_v03/results/live_review_v1.json) retains invalid macro-F1 intervals. Ordinary bootstrap samples omit classes while the fixed-label scorer assigns zero to absent classes. Macro-F1 intervals are invalidated.
+### Historical macro-F1 intervals
+
+| Artifact | Classification |
+| --- | --- |
+| [Matched development evidence](../experiments/quality_v03/results/dev_matched_evidence.json) | **Invalid.** The classical and Qwen macro-F1 intervals and their paired difference interval all use the legacy bootstrap. |
+| [Live review v1](../experiments/quality_v03/results/live_review_v1.json) | **Already withdrawn.** The historical file still contains four per-policy and six paired macro-F1 intervals on each split. |
+| Private live-study `report.json` and its archive copy | **Already withdrawn.** Both have the same bootstrap sections as live review v1. |
+| [Live review v2](../experiments/quality_v03/results/live_review_v2.json) | **Already withdrawn.** The amendment explicitly invalidates the live intervals and records null values for macro-F1 intervals on both splits. |
+
+Ordinary resampling can omit a class from both truth and predictions. The fixed-label scorer gives that class zero for the draw while still counting it in the average. The resulting intervals reflect changes in class coverage and are invalid for the balanced study design. With one observed example per class, resampling within each class would repeatedly select the same example and cannot estimate within-class variability.
+
+Macro-F1 point estimates score the full observed sample and remain valid descriptions of those predictions. The held-out table reports point estimates. The corrected report retains the live point metrics, per-class outcomes, confusion matrices, calibration, risk-coverage and paired accuracy comparisons. The [A1 reproduction](A1_MACRO_F1_INTERVAL_REPRODUCTION.md) records the artifact checks. The search found no additional valid or unverified macro-F1 intervals in the inspected result files.
 
 Classical versus Claude had 14 classical-only and 1 Claude-only correct on held-out data. The paired accuracy difference was 16.88 percentage points, with an exploratory 95% bootstrap interval of 7.79–25.97 points. Exact two-sided McNemar p was 0.0009765625. These calculations assume independent, exchangeable pairs. One example per class cannot estimate within-class variation. The results do not establish general superiority or production savings.
 
