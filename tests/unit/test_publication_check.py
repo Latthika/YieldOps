@@ -13,3 +13,9 @@ def test_detects_credential_shapes():
     token = b"sk-ant-" + b"x" * 30
     assert problems(Path("example.txt"), token) == ["possible credential"]
     assert problems(Path("src/example.py"), b"pass") == []
+
+
+def test_terraform_private_outputs_are_rejected():
+    for name in ("terraform.tfstate.backup", "stage.tfplan", "stage.tfvars"):
+        assert problems(Path(name), b"") == ["private artifact"]
+    assert problems(Path(".terraform.lock.hcl"), b"") == []

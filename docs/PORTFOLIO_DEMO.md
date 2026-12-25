@@ -21,7 +21,7 @@ For an interactive API, run `uv run --locked --extra agents uvicorn yieldops.api
 
 ## Presenting the evidence
 
-Show the saved MLX benchmark and concurrency reports in `experiments/results/`. Explain that these were local Apple Silicon measurements on synthetic prompts. The quality smoke test scored 4/24, so the checkpoint is unsuitable for the tested classification task. The routing study uses hypothetical rates and constructed outcomes. No production savings or GPU utilization results are available.
+Show the saved MLX benchmark and concurrency reports in `experiments/results/`. Explain that these were local Apple Silicon measurements on synthetic prompts. Treat the original concurrency result as unreliable until reproduced. The quality smoke test scored 4/24, so the checkpoint is unsuitable for the tested classification task. The routing study uses hypothetical rates and constructed outcomes. No production savings or GPU utilization results are available. [Benchmark limits](BENCHMARKS.md#local-mlx-measurements)
 
 The native service checks are in `scripts/verify_prometheus_scrape.py`, `scripts/verify_grafana_provisioning.py` and `scripts/verify_jaeger_tracing.py`. Compose startup remains unverified. Native Grafana browser rendering passed with synthetic traffic.
 

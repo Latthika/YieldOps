@@ -21,9 +21,25 @@ def test_paired_bootstrap_identical_policies():
         replicates=100,
     )
     assert result["differences"]["a minus b"]["accuracy"] == [0, 0]
-    assert result["differences"]["a minus b"]["macro_f1"] == [0, 0]
     with pytest.raises(ValueError):
         quality_intervals(["a"], {"a": []}, ("a",), seed=1)
+
+
+def test_legacy_bootstrap_reports_accuracy_only_for_singleton_classes():
+    truth = ["a", "b"]
+    result = quality_intervals(
+        truth,
+        {"first": truth, "second": truth},
+        ("a", "b"),
+        seed=1,
+        replicates=100,
+    )
+    assert result["policies"] == {
+        "first": {"accuracy": [1, 1]},
+        "second": {"accuracy": [1, 1]},
+    }
+    assert result["differences"] == {"first minus second": {"accuracy": [0, 0]}}
+    assert "disabled" in result["macro_f1_interval_status"]
 
 
 def test_live_pairing_rejects_missing_outcome():
@@ -31,6 +47,26 @@ def test_live_pairing_rejects_missing_outcome():
 
     with pytest.raises(KeyError):
         paired([{"text": "a", "category": "a"}], {}, {})
+
+
+def test_development_evidence_refuses_existing_result_before_analysis(
+    tmp_path, monkeypatch
+):
+    from scripts import quality_development_evidence
+
+    result = tmp_path / "dev_matched_evidence.json"
+    original = b'{ "historical": true }\n'
+    result.write_bytes(original)
+    monkeypatch.setattr(quality_development_evidence, "RESULTS", tmp_path)
+    monkeypatch.setattr(
+        quality_development_evidence,
+        "protocol",
+        lambda: pytest.fail("analysis started before the overwrite check"),
+    )
+
+    with pytest.raises(SystemExit, match="Refusing to overwrite"):
+        quality_development_evidence.main()
+    assert result.read_bytes() == original
 
 
 def test_preflight_requires_complete_class_coverage(tmp_path, monkeypatch):

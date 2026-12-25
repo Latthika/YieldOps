@@ -1,0 +1,73 @@
+#!/bin/bash
+set -eu
+# Host shutdown is a secondary safeguard; teardown must remove all resources.
+systemd-run --unit=yieldops-staging-stop --on-active=90m /sbin/shutdown -h now
+# Never enable shell tracing. The bearer key is fetched at service start.
+dnf install -y docker
+systemctl enable --now docker
+# Wait for the separately attached encrypted data volume. Never format an existing filesystem.
+DEVICE="/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_${replace(volume_id, "-", "")}"
+for i in $(seq 1 120); do
+  [ -b "$DEVICE" ] && break
+  sleep 5
+done
+[ -b "$DEVICE" ] || { echo "Data volume unavailable"; exit 1; }
+if ! blkid "$DEVICE" >/dev/null 2>&1; then
+  mkfs.ext4 "$DEVICE"
+fi
+UUID=$(blkid -s UUID -o value "$DEVICE")
+[ -n "$UUID" ] || exit 1
+mkdir -p /var/lib/yieldops
+grep -q "UUID=$UUID " /etc/fstab || echo "UUID=$UUID /var/lib/yieldops ext4 defaults,nofail 0 2" >> /etc/fstab
+mount /var/lib/yieldops
+chown 10001:10001 /var/lib/yieldops
+chmod 0700 /var/lib/yieldops
+cat > /usr/local/sbin/yieldops-start <<'SCRIPT'
+#!/bin/bash
+set -eu
+umask 077
+REGION='${region}'
+REPOSITORY='${repository}'
+DIGEST='${digest}'
+[ -n "$DIGEST" ] || { echo "Image digest required"; exit 1; }
+DOCKER_CONFIG=$(mktemp -d)
+export DOCKER_CONFIG
+trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$${REPOSITORY%%/*}"
+KEY=$(aws ssm get-parameter --name '${parameter}' --with-decryption --region "$REGION" --query Parameter.Value --output text)
+[ "$${#KEY}" -ge 32 ] || { echo "Invalid API key length"; exit 1; }
+docker pull "$REPOSITORY@$DIGEST"
+rm -rf "$DOCKER_CONFIG"
+unset DOCKER_CONFIG
+trap - EXIT
+export YIELDOPS_API_KEY="$KEY"
+docker rm -f yieldops-api >/dev/null 2>&1 || true
+exec docker run --name yieldops-api --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --tmpfs /tmp:rw,noexec,nosuid,size=16m \
+  -p 127.0.0.1:8000:8000 -v /var/lib/yieldops:/var/lib/yieldops \
+  -e YIELDOPS_API_KEY -e YIELDOPS_ENV=production -e YIELDOPS_INFERENCE_BACKEND=simulated \
+  -e YIELDOPS_TELEMETRY_DB_PATH=/var/lib/yieldops/telemetry.sqlite3 \
+  -e YIELDOPS_AGENT_CHECKPOINT_DB_PATH=/var/lib/yieldops/agents.sqlite3 \
+  --log-driver awslogs --log-opt awslogs-region="$REGION" \
+  --log-opt awslogs-group='${log_group}' --log-opt awslogs-stream='${name}' \
+  "$REPOSITORY@$DIGEST"
+SCRIPT
+chmod 0700 /usr/local/sbin/yieldops-start
+cat > /etc/systemd/system/yieldops.service <<'UNIT'
+[Unit]
+Description=YieldOps staging container
+After=docker.service network-online.target
+Requires=docker.service
+RequiresMountsFor=/var/lib/yieldops
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/yieldops-start
+ExecStop=/usr/bin/docker stop -t 20 yieldops-api
+Restart=on-failure
+RestartSec=15
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now yieldops.service

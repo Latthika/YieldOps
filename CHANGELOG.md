@@ -1,7 +1,22 @@
 # Changelog
 
-## Unreleased
+## v0.4.1
 
+- Record the Linux AMD64 AWS provider checksum alongside macOS ARM64 for Terraform's read-only lockfile validation.
+- License YieldOps source code under Apache 2.0 and retain separate
+  BANKING77 attribution under CC BY 4.0.
+- Align the Python package and OpenAPI metadata with the v0.4.1 release.
+- Prepare the public README with reproducible simulated setup, evaluation
+  limitations, BANKING77 attribution and AI assistance disclosure.
+- Ignore AWS credential directories and the private workspace archive.
+- Document the BANKING77 calibrator fit, split checks and saved calibration
+  scores. Qualify the original MLX concurrency result pending reproduction.
+- Disable legacy macro-F1 intervals in `quality_statistics.quality_intervals`.
+  Existing paired accuracy intervals and classification point estimates are
+  preserved. See the [A1 reproduction](docs/A1_MACRO_F1_INTERVAL_REPRODUCTION.md).
+- Document the invalid historical development and live macro-F1 intervals.
+  Make the development evidence script refuse an existing result before
+  analysis and protect the final write with exclusive creation.
 - Consolidate public technical documentation and document the release hygiene process. Preserve historical benchmark evidence and application behavior.
 
 ## v0.3.0

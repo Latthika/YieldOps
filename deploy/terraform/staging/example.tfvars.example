@@ -1,0 +1,12 @@
+# Copy to an ignored *.tfvars file. Supply your region's approved AL2023 x86_64 AMI.
+region                = "us-east-1"
+name                  = "yieldops"
+ami_id                = "ami-00000000000000000"
+secret_parameter_name = "/yieldops/staging/api-key"
+instance_type         = "t3.small"
+# Create only the repository first, upload the tested image, then set its digest.
+image_digest = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+deployment_id = "v04-0000000000000000" # Replace with a fresh unique ID per deployment.
+# Fixed role and instance profile created by an administrator.
+role_arn = "arn:aws:iam::000000000000:role/yieldops-staging-host"
+instance_profile_name = "yieldops-staging-host"
