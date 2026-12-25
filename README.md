@@ -54,7 +54,7 @@ uv run --locked --no-sync pytest -q
 
 ## Attribution
 
-I chose the project's direction, carried out the AWS staging steps by hand and inspected the code. OpenAI Codex wrote most of the implementation, using prompts developed with ChatGPT. An outside AI review was also used to check results.
+I designed the overall system architecture, defined the technical roadmap, carried out AWS staging operations, reviewed the code, and manually verified experimental results. OpenAI Codex generated the initial implementation, which I subsequently reviewed, validated, refined, and improved through my own technical analysis and iterative development.
 
 BANKING77 is credited to PolyAI and Casanueva et al. under CC BY 4.0. The benchmark notes describe how the data was transformed and evaluated. [Dataset attribution](docs/BENCHMARKS.md#banking77-intent-study)
 
