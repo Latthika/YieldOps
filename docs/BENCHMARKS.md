@@ -82,3 +82,10 @@ Macro-F1 point estimates score the full observed sample and remain valid descrip
 Classical versus Claude had 14 classical-only and 1 Claude-only correct on held-out data. The paired accuracy difference was 16.88 percentage points, with an exploratory 95% bootstrap interval of 7.79–25.97 points. Exact two-sided McNemar p was 0.0009765625. These calculations assume independent, exchangeable pairs. One example per class cannot estimate within-class variation. The results do not establish general superiority or production savings.
 
 To reproduce classical development scoring, run `uv run --locked --extra research python -m scripts.fetch_banking77` and `uv run --locked --extra research python -m scripts.run_quality_dev`. The fetch verifies pinned hashes. The local model runner requires the pinned cached MLX snapshot and a loopback server. The frozen runner retains its original reference to [the historical study entry point](V03_LIVE_RUN.md) to preserve the protocol fingerprint. The paid study requires explicit authorization and a persistent ledger. Do not rerun the completed study under its exhausted request allocation.
+
+## Development follow-up
+
+The offline B1 study compares nested logistic regression training budgets on
+the historical development partition. Its follow-up Claude prompts and B2
+pipeline are prepared for review. See the [evaluation instructions](B1_EVALUATION.md)
+for protocol and release boundaries.

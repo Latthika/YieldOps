@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add offline BANKING77 lexical and learning-curve analysis, private Claude
+  campaign rendering, and guarded B2 comparison and reporting. See
+  [evaluation instructions](docs/B1_EVALUATION.md).
+
 ## v0.4.1
 
 - Record the Linux AMD64 AWS provider checksum alongside macOS ARM64 for Terraform's read-only lockfile validation.
