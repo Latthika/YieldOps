@@ -2,6 +2,7 @@
 
 ## v0.4.1
 
+- Record the Linux AMD64 AWS provider checksum alongside macOS ARM64 for Terraform's read-only lockfile validation.
 - License YieldOps source code under Apache 2.0 and retain separate
   BANKING77 attribution under CC BY 4.0.
 - Align the Python package and OpenAPI metadata with the v0.4.1 release.
