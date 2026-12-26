@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Version the B2 protocol with the expanded 62-fit development curve, paired
+  bootstrap and operational reporting. Add snapshot-bound recovery using the
+  original ledger. Record the statistical specification in
+  [B2 statistics](docs/B2_STATISTICS.md) and verify it with synthetic tests and
+  the prespecified coverage study.
+
+- Add the zero-shot-only B2 pre-data protocol, private plan materializer,
+  exact-plan spending gates and two-model descriptive accuracy bound in
+  `src/yieldops/evaluation/b2_protocol.py` and
+  `scripts/prepare_b2_zero_shot.py`. Verify the gates with synthetic data in
+  `tests/unit/test_b2_protocol.py`.
+
 - Add offline BANKING77 lexical and learning-curve analysis, private Claude
   campaign rendering, and guarded B2 comparison and reporting. See
   [evaluation instructions](docs/B1_EVALUATION.md).

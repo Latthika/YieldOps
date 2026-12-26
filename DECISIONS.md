@@ -10,3 +10,18 @@
   bound to fingerprints. Keep row-level evidence outside the worktree.
 - Reserve the final test data for later approved execution. The statistical
   scoring interface awaits the owner's specification.
+- Defer full few-shot held-out evaluation based on B1 development evidence.
+  It improved paired accuracy by three answers on 153 examples and cost 2.32
+  times as much per completion. Its held-out effect is unknown.
+- Compare full-training logistic regression with zero-shot Claude as the
+  primary B2 result. Retain all five seeds at each reduced training size as
+  secondary evidence. Restrict the descriptive upper bound to the two primary
+  models.
+- Separate approval of the pre-data protocol and statistical specification
+  from spending approval tied to the rendered request fingerprint.
+- Preserve the original B2 protocol and use revision 2 for the expanded
+  learning curve, the fixed paired statistical method, and explicit resume
+  approval tied to the original ledger identity and attempt state.
+- Keep min_df=2 primary and report min_df=1 as sensitivity. A reduced cap
+  meets the descriptive benchmark only if every predetermined seed meets
+  both Claude metrics on the same examples.
