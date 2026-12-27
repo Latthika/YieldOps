@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Reproduce all 62 frozen B2 fits and verify the paired results offline.
+  Retain classical predictions in future private B2 reports. Add aggregate
+  results, reproducible figures, and the held-out benchmark interpretation.
+- Include the research dependencies in the Python CI checks so B2 regression
+  tests run in the locked environment.
+
 - Version the B2 protocol with the expanded 62-fit development curve, paired
   bootstrap and operational reporting. Add snapshot-bound recovery using the
   original ledger. Record the statistical specification in

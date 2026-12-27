@@ -25,3 +25,6 @@
 - Keep min_df=2 primary and report min_df=1 as sensitivity. A reduced cap
   meets the descriptive benchmark only if every predetermined seed meets
   both Claude metrics on the same examples.
+- Keep the live B2 report and ledger immutable. Reproduce in a separate
+  private location using the frozen revision and retain per-example classical
+  outcomes in future private reports. Publish only aggregate evidence.

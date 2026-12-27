@@ -1,0 +1,1385 @@
+{
+  "by_intent": {
+    "Refund_not_showing_up": {
+      "classical_correct": 37,
+      "claude_correct": 37,
+      "support": 39
+    },
+    "activate_my_card": {
+      "classical_correct": 37,
+      "claude_correct": 37,
+      "support": 39
+    },
+    "age_limit": {
+      "classical_correct": 39,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "apple_pay_or_google_pay": {
+      "classical_correct": 38,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "atm_support": {
+      "classical_correct": 30,
+      "claude_correct": 37,
+      "support": 37
+    },
+    "automatic_top_up": {
+      "classical_correct": 36,
+      "claude_correct": 36,
+      "support": 39
+    },
+    "balance_not_updated_after_bank_transfer": {
+      "classical_correct": 31,
+      "claude_correct": 13,
+      "support": 39
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+      "classical_correct": 37,
+      "claude_correct": 31,
+      "support": 39
+    },
+    "beneficiary_not_allowed": {
+      "classical_correct": 35,
+      "claude_correct": 11,
+      "support": 39
+    },
+    "cancel_transfer": {
+      "classical_correct": 37,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "card_about_to_expire": {
+      "classical_correct": 39,
+      "claude_correct": 29,
+      "support": 39
+    },
+    "card_acceptance": {
+      "classical_correct": 30,
+      "claude_correct": 33,
+      "support": 37
+    },
+    "card_arrival": {
+      "classical_correct": 34,
+      "claude_correct": 31,
+      "support": 39
+    },
+    "card_delivery_estimate": {
+      "classical_correct": 34,
+      "claude_correct": 21,
+      "support": 39
+    },
+    "card_linking": {
+      "classical_correct": 38,
+      "claude_correct": 33,
+      "support": 39
+    },
+    "card_not_working": {
+      "classical_correct": 35,
+      "claude_correct": 35,
+      "support": 39
+    },
+    "card_payment_fee_charged": {
+      "classical_correct": 33,
+      "claude_correct": 32,
+      "support": 39
+    },
+    "card_payment_not_recognised": {
+      "classical_correct": 29,
+      "claude_correct": 15,
+      "support": 39
+    },
+    "card_payment_wrong_exchange_rate": {
+      "classical_correct": 35,
+      "claude_correct": 33,
+      "support": 39
+    },
+    "card_swallowed": {
+      "classical_correct": 32,
+      "claude_correct": 36,
+      "support": 39
+    },
+    "cash_withdrawal_charge": {
+      "classical_correct": 36,
+      "claude_correct": 37,
+      "support": 39
+    },
+    "cash_withdrawal_not_recognised": {
+      "classical_correct": 36,
+      "claude_correct": 21,
+      "support": 39
+    },
+    "change_pin": {
+      "classical_correct": 35,
+      "claude_correct": 34,
+      "support": 38
+    },
+    "compromised_card": {
+      "classical_correct": 29,
+      "claude_correct": 35,
+      "support": 38
+    },
+    "contactless_not_working": {
+      "classical_correct": 30,
+      "claude_correct": 36,
+      "support": 39
+    },
+    "country_support": {
+      "classical_correct": 35,
+      "claude_correct": 37,
+      "support": 38
+    },
+    "declined_card_payment": {
+      "classical_correct": 37,
+      "claude_correct": 29,
+      "support": 39
+    },
+    "declined_cash_withdrawal": {
+      "classical_correct": 37,
+      "claude_correct": 27,
+      "support": 39
+    },
+    "declined_transfer": {
+      "classical_correct": 33,
+      "claude_correct": 25,
+      "support": 39
+    },
+    "direct_debit_payment_not_recognised": {
+      "classical_correct": 33,
+      "claude_correct": 20,
+      "support": 39
+    },
+    "disposable_card_limits": {
+      "classical_correct": 34,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "edit_personal_details": {
+      "classical_correct": 39,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "exchange_charge": {
+      "classical_correct": 33,
+      "claude_correct": 31,
+      "support": 39
+    },
+    "exchange_rate": {
+      "classical_correct": 38,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "exchange_via_app": {
+      "classical_correct": 36,
+      "claude_correct": 32,
+      "support": 39
+    },
+    "extra_charge_on_statement": {
+      "classical_correct": 33,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "failed_transfer": {
+      "classical_correct": 35,
+      "claude_correct": 37,
+      "support": 39
+    },
+    "fiat_currency_support": {
+      "classical_correct": 30,
+      "claude_correct": 19,
+      "support": 39
+    },
+    "get_disposable_virtual_card": {
+      "classical_correct": 32,
+      "claude_correct": 29,
+      "support": 39
+    },
+    "get_physical_card": {
+      "classical_correct": 35,
+      "claude_correct": 0,
+      "support": 39
+    },
+    "getting_spare_card": {
+      "classical_correct": 36,
+      "claude_correct": 36,
+      "support": 39
+    },
+    "getting_virtual_card": {
+      "classical_correct": 37,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "lost_or_stolen_card": {
+      "classical_correct": 33,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "lost_or_stolen_phone": {
+      "classical_correct": 38,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "order_physical_card": {
+      "classical_correct": 32,
+      "claude_correct": 13,
+      "support": 39
+    },
+    "passcode_forgotten": {
+      "classical_correct": 39,
+      "claude_correct": 37,
+      "support": 39
+    },
+    "pending_card_payment": {
+      "classical_correct": 36,
+      "claude_correct": 29,
+      "support": 39
+    },
+    "pending_cash_withdrawal": {
+      "classical_correct": 35,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "pending_top_up": {
+      "classical_correct": 31,
+      "claude_correct": 32,
+      "support": 39
+    },
+    "pending_transfer": {
+      "classical_correct": 27,
+      "claude_correct": 21,
+      "support": 39
+    },
+    "pin_blocked": {
+      "classical_correct": 30,
+      "claude_correct": 30,
+      "support": 38
+    },
+    "receiving_money": {
+      "classical_correct": 36,
+      "claude_correct": 24,
+      "support": 39
+    },
+    "request_refund": {
+      "classical_correct": 33,
+      "claude_correct": 32,
+      "support": 39
+    },
+    "reverted_card_payment?": {
+      "classical_correct": 34,
+      "claude_correct": 20,
+      "support": 39
+    },
+    "supported_cards_and_currencies": {
+      "classical_correct": 38,
+      "claude_correct": 23,
+      "support": 39
+    },
+    "terminate_account": {
+      "classical_correct": 39,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "top_up_by_bank_transfer_charge": {
+      "classical_correct": 30,
+      "claude_correct": 5,
+      "support": 39
+    },
+    "top_up_by_card_charge": {
+      "classical_correct": 36,
+      "claude_correct": 34,
+      "support": 39
+    },
+    "top_up_by_cash_or_cheque": {
+      "classical_correct": 34,
+      "claude_correct": 36,
+      "support": 39
+    },
+    "top_up_failed": {
+      "classical_correct": 32,
+      "claude_correct": 35,
+      "support": 39
+    },
+    "top_up_limits": {
+      "classical_correct": 37,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "top_up_reverted": {
+      "classical_correct": 32,
+      "claude_correct": 30,
+      "support": 39
+    },
+    "topping_up_by_card": {
+      "classical_correct": 28,
+      "claude_correct": 7,
+      "support": 39
+    },
+    "transaction_charged_twice": {
+      "classical_correct": 39,
+      "claude_correct": 39,
+      "support": 39
+    },
+    "transfer_fee_charged": {
+      "classical_correct": 35,
+      "claude_correct": 33,
+      "support": 39
+    },
+    "transfer_into_account": {
+      "classical_correct": 34,
+      "claude_correct": 27,
+      "support": 39
+    },
+    "transfer_not_received_by_recipient": {
+      "classical_correct": 31,
+      "claude_correct": 22,
+      "support": 39
+    },
+    "transfer_timing": {
+      "classical_correct": 32,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "unable_to_verify_identity": {
+      "classical_correct": 31,
+      "claude_correct": 29,
+      "support": 39
+    },
+    "verify_my_identity": {
+      "classical_correct": 33,
+      "claude_correct": 22,
+      "support": 39
+    },
+    "verify_source_of_funds": {
+      "classical_correct": 39,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "verify_top_up": {
+      "classical_correct": 39,
+      "claude_correct": 38,
+      "support": 39
+    },
+    "virtual_card_not_working": {
+      "classical_correct": 26,
+      "claude_correct": 32,
+      "support": 39
+    },
+    "visa_or_mastercard": {
+      "classical_correct": 36,
+      "claude_correct": 35,
+      "support": 39
+    },
+    "why_verify_identity": {
+      "classical_correct": 31,
+      "claude_correct": 33,
+      "support": 39
+    },
+    "wrong_amount_of_cash_received": {
+      "classical_correct": 35,
+      "claude_correct": 31,
+      "support": 39
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+      "classical_correct": 28,
+      "claude_correct": 24,
+      "support": 39
+    }
+  },
+  "class_support_distribution": {
+    "37": 2,
+    "38": 4,
+    "39": 71
+  },
+  "claude_model": "claude-haiku-4-5-20251001",
+  "completed_request_latency_ms": {
+    "mean": 487.9297866212077,
+    "median": 497.1293750277255,
+    "p95": 579.4232909975108
+  },
+  "curve": {
+    "1-df1": {
+      "accuracy": {
+        "max": 0.2667779632721202,
+        "mean": 0.2561602671118531,
+        "min": 0.24407345575959932
+      },
+      "macro_f1": {
+        "max": 0.2607065236157761,
+        "mean": 0.2507715981964946,
+        "min": 0.2381816365081644
+      },
+      "training_count": {
+        "max": 77,
+        "mean": 77,
+        "min": 77
+      }
+    },
+    "1-df2": {
+      "accuracy": {
+        "max": 0.2023372287145242,
+        "mean": 0.1867111853088481,
+        "min": 0.17796327212020033
+      },
+      "macro_f1": {
+        "max": 0.19335560842039304,
+        "mean": 0.18247039694436706,
+        "min": 0.17654453669268869
+      },
+      "training_count": {
+        "max": 77,
+        "mean": 77,
+        "min": 77
+      }
+    },
+    "10-df1": {
+      "accuracy": {
+        "max": 0.6801335559265442,
+        "mean": 0.6747913188647746,
+        "min": 0.6617696160267111
+      },
+      "macro_f1": {
+        "max": 0.6783779350236994,
+        "mean": 0.671427741712391,
+        "min": 0.6571958764795135
+      },
+      "training_count": {
+        "max": 770,
+        "mean": 770,
+        "min": 770
+      }
+    },
+    "10-df2": {
+      "accuracy": {
+        "max": 0.6684474123539232,
+        "mean": 0.6615692821368948,
+        "min": 0.6497495826377295
+      },
+      "macro_f1": {
+        "max": 0.6649387697118669,
+        "mean": 0.6584621096063755,
+        "min": 0.6460343334704861
+      },
+      "training_count": {
+        "max": 770,
+        "mean": 770,
+        "min": 770
+      }
+    },
+    "20-df1": {
+      "accuracy": {
+        "max": 0.7809682804674457,
+        "mean": 0.7700834724540901,
+        "min": 0.7606010016694491
+      },
+      "macro_f1": {
+        "max": 0.7808366214286993,
+        "mean": 0.7689558499243478,
+        "min": 0.7600761876320775
+      },
+      "training_count": {
+        "max": 1540,
+        "mean": 1540,
+        "min": 1540
+      }
+    },
+    "20-df2": {
+      "accuracy": {
+        "max": 0.7769616026711186,
+        "mean": 0.766143572621035,
+        "min": 0.7589315525876461
+      },
+      "macro_f1": {
+        "max": 0.7767705783208048,
+        "mean": 0.7655126355425111,
+        "min": 0.758424390355209
+      },
+      "training_count": {
+        "max": 1540,
+        "mean": 1540,
+        "min": 1540
+      }
+    },
+    "40-df1": {
+      "accuracy": {
+        "max": 0.8424040066777964,
+        "mean": 0.8329215358931553,
+        "min": 0.8267111853088481
+      },
+      "macro_f1": {
+        "max": 0.8423007032745471,
+        "mean": 0.8327032951790607,
+        "min": 0.8264880434612648
+      },
+      "training_count": {
+        "max": 3061,
+        "mean": 3061,
+        "min": 3061
+      }
+    },
+    "40-df2": {
+      "accuracy": {
+        "max": 0.8397328881469115,
+        "mean": 0.8305843071786311,
+        "min": 0.8213689482470785
+      },
+      "macro_f1": {
+        "max": 0.8401477827464126,
+        "mean": 0.8306845021287884,
+        "min": 0.8217334741052517
+      },
+      "training_count": {
+        "max": 3061,
+        "mean": 3061,
+        "min": 3061
+      }
+    },
+    "5-df1": {
+      "accuracy": {
+        "max": 0.5702838063439065,
+        "mean": 0.55559265442404,
+        "min": 0.5388981636060101
+      },
+      "macro_f1": {
+        "max": 0.5672787760102908,
+        "mean": 0.5510419343473802,
+        "min": 0.5301962455487524
+      },
+      "training_count": {
+        "max": 385,
+        "mean": 385,
+        "min": 385
+      }
+    },
+    "5-df2": {
+      "accuracy": {
+        "max": 0.5529215358931553,
+        "mean": 0.5293489148580969,
+        "min": 0.5165275459098497
+      },
+      "macro_f1": {
+        "max": 0.5525138498754243,
+        "mean": 0.5261805103601044,
+        "min": 0.5099532277547938
+      },
+      "training_count": {
+        "max": 385,
+        "mean": 385,
+        "min": 385
+      }
+    },
+    "70-df1": {
+      "accuracy": {
+        "max": 0.8667779632721202,
+        "mean": 0.8641068447412354,
+        "min": 0.8614357262103506
+      },
+      "macro_f1": {
+        "max": 0.8667881226682659,
+        "mean": 0.8643999939185482,
+        "min": 0.8618612430950296
+      },
+      "training_count": {
+        "max": 5262,
+        "mean": 5262,
+        "min": 5262
+      }
+    },
+    "70-df2": {
+      "accuracy": {
+        "max": 0.8651085141903172,
+        "mean": 0.8617028380634391,
+        "min": 0.8587646076794658
+      },
+      "macro_f1": {
+        "max": 0.8656335118058633,
+        "mean": 0.8620667206841109,
+        "min": 0.859179621270874
+      },
+      "training_count": {
+        "max": 5262,
+        "mean": 5262,
+        "min": 5262
+      }
+    },
+    "all-df1": {
+      "accuracy": {
+        "max": 0.8818030050083473,
+        "mean": 0.8818030050083473,
+        "min": 0.8818030050083473
+      },
+      "macro_f1": {
+        "max": 0.8821263569637604,
+        "mean": 0.8821263569637604,
+        "min": 0.8821263569637604
+      },
+      "training_count": {
+        "max": 8030,
+        "mean": 8030,
+        "min": 8030
+      }
+    },
+    "all-df2": {
+      "accuracy": {
+        "max": 0.879465776293823,
+        "mean": 0.879465776293823,
+        "min": 0.879465776293823
+      },
+      "macro_f1": {
+        "max": 0.8799233919339131,
+        "mean": 0.8799233919339131,
+        "min": 0.8799233919339131
+      },
+      "training_count": {
+        "max": 8030,
+        "mean": 8030,
+        "min": 8030
+      }
+    }
+  },
+  "dataset": "BANKING77",
+  "duplicate_requests": 0,
+  "local_reservation_usd": 15.8472,
+  "models": {
+    "LR-all-df1": {
+      "accuracy": 0.8818030050083473,
+      "cap": "all",
+      "macro_f1": 0.8821263569637604,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": null,
+      "training_count": 8030
+    },
+    "LR-all-df2": {
+      "accuracy": 0.879465776293823,
+      "cap": "all",
+      "macro_f1": 0.8799233919339131,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": null,
+      "training_count": 8030
+    },
+    "LR1-20261226-df1": {
+      "accuracy": 0.2647746243739566,
+      "cap": 1,
+      "macro_f1": 0.2607065236157761,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 77
+    },
+    "LR1-20261226-df2": {
+      "accuracy": 0.2023372287145242,
+      "cap": 1,
+      "macro_f1": 0.19335560842039304,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 77
+    },
+    "LR1-20261227-df1": {
+      "accuracy": 0.2667779632721202,
+      "cap": 1,
+      "macro_f1": 0.2563101578730192,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 77
+    },
+    "LR1-20261227-df2": {
+      "accuracy": 0.18964941569282137,
+      "cap": 1,
+      "macro_f1": 0.18248611479910984,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 77
+    },
+    "LR1-20261228-df1": {
+      "accuracy": 0.25242070116861437,
+      "cap": 1,
+      "macro_f1": 0.24628061204153343,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 77
+    },
+    "LR1-20261228-df2": {
+      "accuracy": 0.18363939899833054,
+      "cap": 1,
+      "macro_f1": 0.17654453669268869,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 77
+    },
+    "LR1-20261229-df1": {
+      "accuracy": 0.25275459098497494,
+      "cap": 1,
+      "macro_f1": 0.25237906094397977,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 77
+    },
+    "LR1-20261229-df2": {
+      "accuracy": 0.17796327212020033,
+      "cap": 1,
+      "macro_f1": 0.1805901088670274,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 77
+    },
+    "LR1-20261230-df1": {
+      "accuracy": 0.24407345575959932,
+      "cap": 1,
+      "macro_f1": 0.2381816365081644,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 77
+    },
+    "LR1-20261230-df2": {
+      "accuracy": 0.17996661101836395,
+      "cap": 1,
+      "macro_f1": 0.17937561594261636,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 77
+    },
+    "LR10-20261226-df1": {
+      "accuracy": 0.6784641068447412,
+      "cap": 10,
+      "macro_f1": 0.674646700777824,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 770
+    },
+    "LR10-20261226-df2": {
+      "accuracy": 0.6684474123539232,
+      "cap": 10,
+      "macro_f1": 0.6643700972035499,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 770
+    },
+    "LR10-20261227-df1": {
+      "accuracy": 0.6801335559265442,
+      "cap": 10,
+      "macro_f1": 0.6783779350236994,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 770
+    },
+    "LR10-20261227-df2": {
+      "accuracy": 0.6601001669449081,
+      "cap": 10,
+      "macro_f1": 0.6578788759104937,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 770
+    },
+    "LR10-20261228-df1": {
+      "accuracy": 0.674457429048414,
+      "cap": 10,
+      "macro_f1": 0.6712118862994667,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 770
+    },
+    "LR10-20261228-df2": {
+      "accuracy": 0.6664440734557596,
+      "cap": 10,
+      "macro_f1": 0.6649387697118669,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 770
+    },
+    "LR10-20261229-df1": {
+      "accuracy": 0.6617696160267111,
+      "cap": 10,
+      "macro_f1": 0.6571958764795135,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 770
+    },
+    "LR10-20261229-df2": {
+      "accuracy": 0.6497495826377295,
+      "cap": 10,
+      "macro_f1": 0.6460343334704861,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 770
+    },
+    "LR10-20261230-df1": {
+      "accuracy": 0.6791318864774625,
+      "cap": 10,
+      "macro_f1": 0.6757063099814513,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 770
+    },
+    "LR10-20261230-df2": {
+      "accuracy": 0.6631051752921536,
+      "cap": 10,
+      "macro_f1": 0.6590884717354808,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 770
+    },
+    "LR20-20261226-df1": {
+      "accuracy": 0.7706176961602671,
+      "cap": 20,
+      "macro_f1": 0.7685648834741728,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 1540
+    },
+    "LR20-20261226-df2": {
+      "accuracy": 0.769949916527546,
+      "cap": 20,
+      "macro_f1": 0.7685847441172805,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 1540
+    },
+    "LR20-20261227-df1": {
+      "accuracy": 0.7676126878130217,
+      "cap": 20,
+      "macro_f1": 0.7663863707761419,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 1540
+    },
+    "LR20-20261227-df2": {
+      "accuracy": 0.7589315525876461,
+      "cap": 20,
+      "macro_f1": 0.758424390355209,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 1540
+    },
+    "LR20-20261228-df1": {
+      "accuracy": 0.7706176961602671,
+      "cap": 20,
+      "macro_f1": 0.7689151863106478,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 1540
+    },
+    "LR20-20261228-df2": {
+      "accuracy": 0.7656093489148581,
+      "cap": 20,
+      "macro_f1": 0.7643950549150943,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 1540
+    },
+    "LR20-20261229-df1": {
+      "accuracy": 0.7809682804674457,
+      "cap": 20,
+      "macro_f1": 0.7808366214286993,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 1540
+    },
+    "LR20-20261229-df2": {
+      "accuracy": 0.7769616026711186,
+      "cap": 20,
+      "macro_f1": 0.7767705783208048,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 1540
+    },
+    "LR20-20261230-df1": {
+      "accuracy": 0.7606010016694491,
+      "cap": 20,
+      "macro_f1": 0.7600761876320775,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 1540
+    },
+    "LR20-20261230-df2": {
+      "accuracy": 0.7592654424040067,
+      "cap": 20,
+      "macro_f1": 0.7593884100041672,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 1540
+    },
+    "LR40-20261226-df1": {
+      "accuracy": 0.8293823038397329,
+      "cap": 40,
+      "macro_f1": 0.8285998821997628,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 3061
+    },
+    "LR40-20261226-df2": {
+      "accuracy": 0.8327212020033389,
+      "cap": 40,
+      "macro_f1": 0.8320775052063935,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 3061
+    },
+    "LR40-20261227-df1": {
+      "accuracy": 0.8343906510851419,
+      "cap": 40,
+      "macro_f1": 0.8341348174000595,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 3061
+    },
+    "LR40-20261227-df2": {
+      "accuracy": 0.8313856427378965,
+      "cap": 40,
+      "macro_f1": 0.8312226044945085,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 3061
+    },
+    "LR40-20261228-df1": {
+      "accuracy": 0.8267111853088481,
+      "cap": 40,
+      "macro_f1": 0.8264880434612648,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 3061
+    },
+    "LR40-20261228-df2": {
+      "accuracy": 0.8213689482470785,
+      "cap": 40,
+      "macro_f1": 0.8217334741052517,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 3061
+    },
+    "LR40-20261229-df1": {
+      "accuracy": 0.8424040066777964,
+      "cap": 40,
+      "macro_f1": 0.8423007032745471,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 3061
+    },
+    "LR40-20261229-df2": {
+      "accuracy": 0.8397328881469115,
+      "cap": 40,
+      "macro_f1": 0.8401477827464126,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 3061
+    },
+    "LR40-20261230-df1": {
+      "accuracy": 0.8317195325542571,
+      "cap": 40,
+      "macro_f1": 0.8319930295596697,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 3061
+    },
+    "LR40-20261230-df2": {
+      "accuracy": 0.8277128547579299,
+      "cap": 40,
+      "macro_f1": 0.828241144091376,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 3061
+    },
+    "LR5-20261226-df1": {
+      "accuracy": 0.5646076794657763,
+      "cap": 5,
+      "macro_f1": 0.5630748001664942,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 385
+    },
+    "LR5-20261226-df2": {
+      "accuracy": 0.5529215358931553,
+      "cap": 5,
+      "macro_f1": 0.5525138498754243,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 385
+    },
+    "LR5-20261227-df1": {
+      "accuracy": 0.5702838063439065,
+      "cap": 5,
+      "macro_f1": 0.5672787760102908,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 385
+    },
+    "LR5-20261227-df2": {
+      "accuracy": 0.5352253756260434,
+      "cap": 5,
+      "macro_f1": 0.5334071222045708,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 385
+    },
+    "LR5-20261228-df1": {
+      "accuracy": 0.5482470784641068,
+      "cap": 5,
+      "macro_f1": 0.5429261558059683,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 385
+    },
+    "LR5-20261228-df2": {
+      "accuracy": 0.5245409015025042,
+      "cap": 5,
+      "macro_f1": 0.5243337827230791,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 385
+    },
+    "LR5-20261229-df1": {
+      "accuracy": 0.5388981636060101,
+      "cap": 5,
+      "macro_f1": 0.5301962455487524,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 385
+    },
+    "LR5-20261229-df2": {
+      "accuracy": 0.5175292153589316,
+      "cap": 5,
+      "macro_f1": 0.5099532277547938,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 385
+    },
+    "LR5-20261230-df1": {
+      "accuracy": 0.5559265442404007,
+      "cap": 5,
+      "macro_f1": 0.5517336942053954,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 385
+    },
+    "LR5-20261230-df2": {
+      "accuracy": 0.5165275459098497,
+      "cap": 5,
+      "macro_f1": 0.510694569242654,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 385
+    },
+    "LR70-20261226-df1": {
+      "accuracy": 0.8667779632721202,
+      "cap": 70,
+      "macro_f1": 0.8667881226682659,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 5262
+    },
+    "LR70-20261226-df2": {
+      "accuracy": 0.8634390651085142,
+      "cap": 70,
+      "macro_f1": 0.8635081039928587,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261226,
+      "training_count": 5262
+    },
+    "LR70-20261227-df1": {
+      "accuracy": 0.8614357262103506,
+      "cap": 70,
+      "macro_f1": 0.8618612430950296,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 5262
+    },
+    "LR70-20261227-df2": {
+      "accuracy": 0.8587646076794658,
+      "cap": 70,
+      "macro_f1": 0.859179621270874,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261227,
+      "training_count": 5262
+    },
+    "LR70-20261228-df1": {
+      "accuracy": 0.8634390651085142,
+      "cap": 70,
+      "macro_f1": 0.8637675760381597,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 5262
+    },
+    "LR70-20261228-df2": {
+      "accuracy": 0.8614357262103506,
+      "cap": 70,
+      "macro_f1": 0.861679653354199,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261228,
+      "training_count": 5262
+    },
+    "LR70-20261229-df1": {
+      "accuracy": 0.8634390651085142,
+      "cap": 70,
+      "macro_f1": 0.8640059725299063,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 5262
+    },
+    "LR70-20261229-df2": {
+      "accuracy": 0.8597662771285476,
+      "cap": 70,
+      "macro_f1": 0.8603327129967595,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261229,
+      "training_count": 5262
+    },
+    "LR70-20261230-df1": {
+      "accuracy": 0.8654424040066778,
+      "cap": 70,
+      "macro_f1": 0.8655770552613795,
+      "min_df": 1,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 5262
+    },
+    "LR70-20261230-df2": {
+      "accuracy": 0.8651085141903172,
+      "cap": 70,
+      "macro_f1": 0.8656335118058633,
+      "min_df": 2,
+      "sample_count": 2995,
+      "seed": 20261230,
+      "training_count": 5262
+    }
+  },
+  "primary": {
+    "accuracy_difference_pp": 10.717863105175292,
+    "accuracy_interval_pp": [
+      9.181969949916526,
+      12.220367278797998
+    ],
+    "classical": {
+      "accuracy": 0.879465776293823,
+      "macro_f1": 0.8799233919339131,
+      "outcomes": {
+        "failed": 0,
+        "invalid": 0,
+        "missing": 0,
+        "uncertain": 0,
+        "valid": 2995
+      }
+    },
+    "claude": {
+      "accuracy": 0.7722871452420701,
+      "macro_f1": 0.762685608010852,
+      "outcomes": {
+        "failed": 0,
+        "invalid": 0,
+        "missing": 0,
+        "uncertain": 0,
+        "valid": 2995
+      }
+    },
+    "complete_pairs": {
+      "classical_correct": 2634,
+      "claude_correct": 2313,
+      "count": 2995
+    },
+    "decision": "BETTER",
+    "denominator": 2995,
+    "evidence": "complete",
+    "hypothetical_accuracy_difference_pp": {
+      "all_unresolved_correct": 10.717863105175292,
+      "classical_best": 10.717863105175292,
+      "classical_worst": 10.717863105175292
+    },
+    "macro_f1_difference_pp": 11.723778392306116,
+    "macro_f1_interval_pp": [
+      10.188543961870765,
+      13.31487349559239
+    ],
+    "mcnemar_p": 3.2088107399644944e-36,
+    "paired_counts": {
+      "both_correct": 2136,
+      "both_incorrect": 184,
+      "classical_only": 498,
+      "claude_only": 177
+    },
+    "perfect_router": {
+      "accuracy": 0.9385642737896495,
+      "conditional_on_observed_outcomes": false,
+      "gain_over_classical_pp": 5.909849749582638,
+      "gain_over_claude_pp": 16.62771285475793,
+      "unresolved_optimistic_accuracy": 0.9385642737896495
+    },
+    "singleton_labels": []
+  },
+  "protocol_fingerprint": "5219c5ebc8fb74e04203d75278030782262d7919e9c34913dd020e2efe426c0d",
+  "reproduced_stable_fields": 604,
+  "request_plan_fingerprint": "3ae7d8f29b62020885b84b777066e2946821f0ae482dc19001ace6ac4378e82d",
+  "retries": 0,
+  "sample": "previously unscored eligible official-test rows",
+  "smallest": {
+    "1": 40,
+    "2": 40
+  },
+  "top_confusions": {
+    "classical": [
+      {
+        "count": 8,
+        "predicted": "verify_my_identity",
+        "true": "why_verify_identity"
+      },
+      {
+        "count": 7,
+        "predicted": "verify_my_identity",
+        "true": "unable_to_verify_identity"
+      },
+      {
+        "count": 6,
+        "predicted": "get_physical_card",
+        "true": "pin_blocked"
+      },
+      {
+        "count": 5,
+        "predicted": "card_not_working",
+        "true": "contactless_not_working"
+      },
+      {
+        "count": 5,
+        "predicted": "exchange_via_app",
+        "true": "fiat_currency_support"
+      },
+      {
+        "count": 5,
+        "predicted": "top_up_failed",
+        "true": "top_up_reverted"
+      },
+      {
+        "count": 5,
+        "predicted": "getting_virtual_card",
+        "true": "virtual_card_not_working"
+      },
+      {
+        "count": 4,
+        "predicted": "transfer_not_received_by_recipient",
+        "true": "balance_not_updated_after_bank_transfer"
+      },
+      {
+        "count": 4,
+        "predicted": "card_not_working",
+        "true": "card_acceptance"
+      },
+      {
+        "count": 4,
+        "predicted": "top_up_failed",
+        "true": "pending_top_up"
+      }
+    ],
+    "claude": [
+      {
+        "count": 23,
+        "predicted": "passcode_forgotten",
+        "true": "get_physical_card"
+      },
+      {
+        "count": 17,
+        "predicted": "card_arrival",
+        "true": "card_delivery_estimate"
+      },
+      {
+        "count": 17,
+        "predicted": "why_verify_identity",
+        "true": "verify_my_identity"
+      },
+      {
+        "count": 16,
+        "predicted": "change_pin",
+        "true": "get_physical_card"
+      },
+      {
+        "count": 16,
+        "predicted": "transfer_timing",
+        "true": "pending_transfer"
+      },
+      {
+        "count": 15,
+        "predicted": "pending_transfer",
+        "true": "balance_not_updated_after_bank_transfer"
+      },
+      {
+        "count": 14,
+        "predicted": "transfer_fee_charged",
+        "true": "top_up_by_bank_transfer_charge"
+      },
+      {
+        "count": 12,
+        "predicted": "extra_charge_on_statement",
+        "true": "card_payment_not_recognised"
+      },
+      {
+        "count": 11,
+        "predicted": "compromised_card",
+        "true": "card_payment_not_recognised"
+      },
+      {
+        "count": 11,
+        "predicted": "extra_charge_on_statement",
+        "true": "direct_debit_payment_not_recognised"
+      }
+    ]
+  },
+  "usage": {
+    "estimated_cost_usd": 4.70408,
+    "input_tokens": 4513270,
+    "output_tokens": 38162
+  }
+}

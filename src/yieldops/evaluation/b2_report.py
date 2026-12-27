@@ -27,9 +27,15 @@ def build_report(protocol, plan, ledger, population, training):
     if set(truth) != set(cloud):
         raise ValueError("planned and report populations differ")
     models = {}
+    classical_predictions = {}
     groups = defaultdict(list)
     for name, run in predictions(training, population):
         predicted = run.pop("predictions")
+        if predicted.keys() != truth.keys():
+            raise ValueError(
+                "classical prediction IDs differ from the planned population"
+            )
+        classical_predictions[name] = predicted
         metrics = classification_metrics(
             truth.values(), [predicted[key] for key in truth], labels=m["labels"]
         )
@@ -82,4 +88,8 @@ def build_report(protocol, plan, ledger, population, training):
         "curve_summary": summaries,
         "smallest_tested_cap_all_seeds_meet_both_metrics": smallest,
         "cloud_operational_records": cloud,
+        "classical_prediction_records": {
+            "truth": truth,
+            "configurations": classical_predictions,
+        },
     }

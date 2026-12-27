@@ -48,13 +48,13 @@ jobs:
         run: uv python install
 
       - name: Sync locked dependencies
-        run: uv sync --locked --all-groups --extra agents --extra tracing --extra postgres --extra shared-agents
+        run: uv sync --locked --all-groups --extra agents --extra tracing --extra postgres --extra shared-agents --extra research
 
       - name: Lint
-        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents ruff check src tests scripts
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents --extra research ruff check src tests scripts
 
       - name: Check formatting
-        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents ruff format --check src tests scripts
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents --extra research ruff format --check src tests scripts
 
       - name: Check lockfile
         run: uv lock --check
@@ -63,7 +63,7 @@ jobs:
         run: python3 scripts/check_publication.py
 
       - name: Run tests
-        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents pytest -q
+        run: uv run --locked --extra agents --extra tracing --extra postgres --extra shared-agents --extra research pytest -q
 
       - name: Run isolated portfolio demonstration
         run: uv run --locked --extra agents --extra tracing python -m scripts.run_portfolio_demo
