@@ -82,3 +82,80 @@ Macro-F1 point estimates score the full observed sample and remain valid descrip
 Classical versus Claude had 14 classical-only and 1 Claude-only correct on held-out data. The paired accuracy difference was 16.88 percentage points, with an exploratory 95% bootstrap interval of 7.79–25.97 points. Exact two-sided McNemar p was 0.0009765625. These calculations assume independent, exchangeable pairs. One example per class cannot estimate within-class variation. The results do not establish general superiority or production savings.
 
 To reproduce classical development scoring, run `uv run --locked --extra research python -m scripts.fetch_banking77` and `uv run --locked --extra research python -m scripts.run_quality_dev`. The fetch verifies pinned hashes. The local model runner requires the pinned cached MLX snapshot and a loopback server. The frozen runner retains its original reference to [the historical study entry point](V03_LIVE_RUN.md) to preserve the protocol fingerprint. The paid study requires explicit authorization and a persistent ledger. Do not rerun the completed study under its exhausted request allocation.
+
+## B2 held-out intent evaluation
+
+B2 used the other 2,995 eligible official-test rows after filtering exact
+normalized overlaps and duplicates and excluding all 77 previously scored
+examples. All 77 intents had 37–39 examples. The frozen primary comparison
+used full-training logistic regression with word TF-IDF (`min_df=2`) and
+zero-shot Claude Haiku 4.5 (`claude-haiku-4-5-20251001`). All 2,995 provider
+requests returned a valid label, with zero retries, duplicates or missing
+outcomes. The measured cloud usage was 4,513,270 input and 38,162 output
+tokens, an estimated **$4.704080** at the frozen rates. Median request
+latency was **497.1 ms** and p95 was **579.4 ms**. The **$15.847200** ledger
+reservation was a local accounting cap. Provider billing was not reviewed.
+
+| Model | Correct | Accuracy | Macro-F1 |
+| --- | ---: | ---: | ---: |
+| Logistic regression (8,030 labeled training examples) | 2,634/2,995 | 87.95% | 0.8799 |
+| Claude Haiku 4.5 (zero-shot) | 2,313/2,995 | 77.23% | 0.7627 |
+
+Logistic regression led by **10.72 accuracy points** (paired 95% interval
+**9.18–12.22**) and **0.1172 macro-F1** (paired 95% interval **0.1019–0.1331**).
+The lower accuracy bound exceeded zero, meeting the frozen **BETTER** rule.
+Both models were correct on 2,136 questions. Logistic regression alone was
+correct on 498, Claude alone on 177, and both were wrong on 184. The exact
+two-sided McNemar p-value was 3.21 × 10⁻³⁶ on 675 discordant pairs.
+Selecting a correct answer whenever either model was correct would reach
+**93.86%**, an observed descriptive upper bound.
+
+![Primary paired accuracy and macro-F1 differences with 95% intervals](figures/b2-primary-comparison.svg)
+
+The smallest tested condition where all five fixed seeds met Claude on
+both metrics used **3,061 labeled training examples**, under both
+`min_df` settings. The full curve shows all prespecified conditions. Its
+bands show the spread across seeds, not confidence intervals.
+
+![Held-out learning curves with five-seed ranges and the Claude baseline](figures/b2-learning-curve.svg)
+
+### Retrospective errors and limitations
+
+Logistic regression had more correct answers in **46 intents**, Claude in
+**19**, and **12** tied. The most frequent directional classical confusion
+was `why_verify_identity` → `verify_my_identity` (8 of 39). Claude predicted
+`passcode_forgotten` for 23 of 39 `get_physical_card` examples, and predicted
+`card_arrival` for 17 of 39 `card_delivery_estimate` examples. These counts
+identify where errors clustered. They do not establish why individual
+predictions failed. No post-hoc changes were made.
+
+The comparison uses unequal training exposure, one dataset, one Claude
+snapshot and prompt, and fixed fitted classifiers. Prior Claude exposure is
+unknown. Exact overlap filtering cannot rule out paraphrases. The paired
+bootstrap conditions on observed class counts and does not estimate
+variability across training splits, retraining, prompt choices or provider
+changes. The two-point non-inferiority margin was specified for this study.
+The large paired difference establishes evidence for this workload. The
+perfect-selection bound supplies no deployment, routing or financial result.
+Few-shot was deferred based on development evidence. Its held-out effect
+remains unknown.
+
+### Reproduce and inspect
+
+- [Publication-safe aggregate data](b2-aggregates.json) includes all 62
+  configurations, per-seed point estimates and class-level error counts.
+  Run `python -m scripts.plot_b2_results` with Matplotlib 3.10.6 to redraw
+  both figures directly from those aggregates. This does not require data
+  files or provider access.
+- The original report and ledger remain immutable. With authorized local
+  access to the pinned BANKING77 cache and original B2 plan, approval files
+  and ledger, use the frozen execution revision and its `--report-only`
+  mode with a new private output path. The retained statistical spec and
+  the original runtime versions are listed in the
+  [reproduction notes](B2_REPRODUCIBILITY.md).
+- The offline reproduction recovered all 185,690 classical predictions.
+  Independently scored metrics matched 604 deterministic fields of the
+  original report, including both bootstrap intervals. Refit timings are
+  recorded separately because they vary by run.
+
+[Statistical specification](B2_STATISTICS.md) · [Dataset attribution](#banking77-intent-study)

@@ -1,0 +1,30 @@
+# Engineering decisions
+
+- Compare B1 classical conditions on the full development partition and on
+  the same predefined balanced query sets offered for the Claude campaign.
+- Keep TF-IDF and classifier fitting inside each training subset. Use five
+  fixed nested subset seeds and a single full-data fit.
+- Match the first classical subset and the few-shot prompt demonstration set.
+  Use lexical similarity for review and leave semantic judgments to readers.
+- Keep scientific settings, prompt hashes, approvals and billing assumptions
+  bound to fingerprints. Keep row-level evidence outside the worktree.
+- Reserve the final test data for later approved execution. The statistical
+  scoring interface awaits the owner's specification.
+- Defer full few-shot held-out evaluation based on B1 development evidence.
+  It improved paired accuracy by three answers on 153 examples and cost 2.32
+  times as much per completion. Its held-out effect is unknown.
+- Compare full-training logistic regression with zero-shot Claude as the
+  primary B2 result. Retain all five seeds at each reduced training size as
+  secondary evidence. Restrict the descriptive upper bound to the two primary
+  models.
+- Separate approval of the pre-data protocol and statistical specification
+  from spending approval tied to the rendered request fingerprint.
+- Preserve the original B2 protocol and use revision 2 for the expanded
+  learning curve, the fixed paired statistical method, and explicit resume
+  approval tied to the original ledger identity and attempt state.
+- Keep min_df=2 primary and report min_df=1 as sensitivity. A reduced cap
+  meets the descriptive benchmark only if every predetermined seed meets
+  both Claude metrics on the same examples.
+- Keep the live B2 report and ledger immutable. Reproduce in a separate
+  private location using the frozen revision and retain per-example classical
+  outcomes in future private reports. Publish only aggregate evidence.

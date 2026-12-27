@@ -15,6 +15,17 @@ The default backend simulates inference. Optional adapters connect to OpenAI-com
 
 ## What the experiments showed
 
+**B2 held-out result.** On 2,995 previously unscored BANKING77 examples,
+full-training logistic regression achieved **87.95% accuracy** and **0.8799 macro-F1**.
+Zero-shot Claude Haiku 4.5 achieved **77.23% accuracy** and **0.7627 macro-F1**.
+The paired accuracy difference was **+10.72 percentage points**
+(95% interval **+9.18 to +12.22**), meeting the prespecified **BETTER** rule
+for this task. The test compared a classifier fitted on 8,030 labeled
+examples with a zero-shot prompt. It included no held-out few-shot condition.
+[Methods, learning curves and limitations](docs/BENCHMARKS.md#b2-held-out-intent-evaluation)
+
+### Earlier 77-example study
+
 **Development data.** Logistic regression correctly classified **1,735 of 1,969 examples (88.1%)** on the full development partition. The held-out comparison below uses a separate 77-example sample. [Saved development result](experiments/quality_v03/results/dev_classical.json)
 
 | BANKING77 held-out policy | Correct | Accuracy | Macro-F1 |
@@ -33,7 +44,7 @@ The development-selected routing threshold was zero. Offline replay used the cla
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked dependencies and start the simulated API.
 
 ```sh
-uv sync --locked --extra agents --extra tracing --extra postgres --extra shared-agents
+uv sync --locked --extra agents --extra tracing --extra postgres --extra shared-agents --extra research
 YIELDOPS_INFERENCE_BACKEND=simulated uv run --locked --no-sync uvicorn yieldops.api.main:app --host 127.0.0.1 --port 8000
 ```
 
