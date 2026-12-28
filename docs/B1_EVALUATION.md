@@ -42,8 +42,8 @@ This development difference is inconclusive. Its estimated cost per completion
 was 2.32 times that of zero-shot. The owner deferred full few-shot evaluation
 using development evidence. Its held-out effect is unknown.
 
-B2 designates full-training logistic regression and Claude Haiku 4.5 zero-shot
-as the primary comparison. All five predetermined seeds at each reduced
+The published B2 evaluation used full-training logistic regression and Claude Haiku 4.5 zero-shot
+as the primary comparison. See the [held-out results](BENCHMARKS.md#b2-held-out-intent-evaluation). All five predetermined seeds at each reduced
 training size are secondary evaluations. Report results for every seed without
 selecting a winner on final data.
 

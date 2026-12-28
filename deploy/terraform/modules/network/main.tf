@@ -1,4 +1,5 @@
 variable "name" { type = string }
+variable "availability_zone" { type = string }
 
 resource "aws_vpc" "this" {
   cidr_block           = "10.42.0.0/16"
@@ -13,9 +14,10 @@ resource "aws_internet_gateway" "this" {
 }
 
 resource "aws_subnet" "this" {
-  vpc_id     = aws_vpc.this.id
-  cidr_block = "10.42.1.0/24"
-  tags       = { Name = var.name }
+  vpc_id            = aws_vpc.this.id
+  cidr_block        = "10.42.1.0/24"
+  availability_zone = var.availability_zone
+  tags              = { Name = var.name }
 }
 
 resource "aws_route_table" "this" {

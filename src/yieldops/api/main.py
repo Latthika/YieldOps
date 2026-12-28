@@ -86,7 +86,7 @@ def _initialize_shared_agents() -> None:
 app = FastAPI(
     title="YieldOps",
     description="Inference operations and optimization platform",
-    version="0.4.1",
+    version="0.5.0",
     lifespan=lifespan,
     docs_url=None if api_environment == "production" else "/docs",
     redoc_url=None if api_environment == "production" else "/redoc",

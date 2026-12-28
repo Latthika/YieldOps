@@ -9,7 +9,8 @@
 - Keep scientific settings, prompt hashes, approvals and billing assumptions
   bound to fingerprints. Keep row-level evidence outside the worktree.
 - Reserve the final test data for later approved execution. The statistical
-  scoring interface awaits the owner's specification.
+  scoring specification was later recorded in [B2 statistics](docs/B2_STATISTICS.md)
+  and used for B2.
 - Defer full few-shot held-out evaluation based on B1 development evidence.
   It improved paired accuracy by three answers on 153 examples and cost 2.32
   times as much per completion. Its held-out effect is unknown.
@@ -28,3 +29,7 @@
 - Keep the live B2 report and ledger immutable. Reproduce in a separate
   private location using the frozen revision and retain per-example classical
   outcomes in future private reports. Publish only aggregate evidence.
+
+## AWS staging placement and teardown evidence
+
+The staging subnet defaults to `us-east-1d` and exposes a configurable Availability Zone. Operators check the instance offering in their own account before planning. Launch volumes carry the deployment ownership tag. The live acceptance report records manual cleanup as the observed result because the corrected private automatic path has not been retested live. [AWS validation](docs/AWS_STAGING_VALIDATION.md)

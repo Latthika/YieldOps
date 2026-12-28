@@ -55,7 +55,7 @@ docker compose exec -T yieldops-api python -c "from yieldops.storage.sqlite_back
 docker compose cp yieldops-api:/tmp/agents.sqlite3 ./backups/agents.sqlite3
 ```
 
-The Compose backup commands have not been independently exercised in CI. Protect and copy the resulting files off-host. The restore helper below removes stale sidecars only after explicit stopped-service confirmation. The local application recovery drill exercises both databases across a process restart. Run it with `uv run --locked --extra agents python scripts/run_recovery_drill.py`. It uses temporary databases and synthetic inputs. Container recovery remains unverified.
+The Compose backup commands have not been independently exercised in CI. Protect and copy the resulting files off-host. The restore helper below removes stale sidecars only after explicit stopped-service confirmation. The local application recovery drill exercises both databases across a process restart. Run it with `uv run --locked --extra agents python scripts/run_recovery_drill.py`. It uses temporary databases and synthetic inputs. The AWS staging smoke test verified telemetry persistence across an operator-run service restart. The container backup and restore procedure below remains unverified. [AWS validation](AWS_STAGING_VALIDATION.md)
 
 The image includes a restore helper that requires an explicit stopped-service confirmation, validates a staged snapshot, and creates a rollback snapshot when replacing an existing database:
 

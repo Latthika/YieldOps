@@ -11,6 +11,17 @@ variable "region" {
   }
 }
 
+variable "availability_zone" {
+  type        = string
+  description = "Availability Zone for the staging subnet."
+  default     = "us-east-1d"
+
+  validation {
+    condition     = can(regex("^us-east-1[a-z]$", var.availability_zone))
+    error_message = "Choose a standard Availability Zone in us-east-1."
+  }
+}
+
 variable "name" {
   type    = string
   default = "yieldops"

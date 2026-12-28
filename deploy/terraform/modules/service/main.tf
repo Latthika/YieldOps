@@ -68,7 +68,7 @@ resource "aws_instance" "host" {
     http_endpoint = "enabled"
     http_tokens   = "required"
   }
-  volume_tags = { Project = "yieldops", Environment = "staging" }
+  volume_tags = { Project = "yieldops", Environment = "staging", DeploymentId = var.deployment_id }
   root_block_device {
     volume_type           = "gp3"
     volume_size           = 16

@@ -22,7 +22,7 @@ The paired accuracy difference was **+10.72 percentage points**
 (95% interval **+9.18 to +12.22**), meeting the prespecified **BETTER** rule
 for this task. The test compared a classifier fitted on 8,030 labeled
 examples with a zero-shot prompt. It included no held-out few-shot condition.
-[Methods, learning curves and limitations](docs/BENCHMARKS.md#b2-held-out-intent-evaluation)
+[Published B2 results, methods and learning curves](docs/BENCHMARKS.md#b2-held-out-intent-evaluation)
 
 ### Earlier 77-example study
 
@@ -61,7 +61,7 @@ uv run --locked --no-sync pytest -q
 
 - The local demo and the anomaly and forecasting fixtures use synthetic inputs. They do not establish real-world detection or forecasting effectiveness.
 - Saved MLX runs and Anthropic smoke tests include measured latency. Cloud charges are estimated from reported token usage. The original MLX concurrency pattern remains unexplained and is unreliable pending reproduction. [Benchmarks](docs/BENCHMARKS.md)
-- Terraform describes private AWS staging on a single EC2 host. Full end-to-end AWS application deployment remains unverified. The staging design and local tests provide limited evidence about availability, capacity and production operations. [AWS staging](docs/AWS_STAGING.md)
+- A short-lived single-server AWS staging deployment passed acceptance with one simulated inference request. Automatic teardown failed, and the operator corrected the helper and verified manual cleanup. The corrected automatic path has not been retested live. [AWS validation report](docs/AWS_STAGING_VALIDATION.md)
 
 ## Attribution
 
