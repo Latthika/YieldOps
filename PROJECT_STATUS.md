@@ -1,19 +1,12 @@
 # Project status
 
-YieldOps v0.4.1 remains published. The B2 evaluation and offline reproduction
-are complete on the local `codex/yieldops-b1` branch.
+YieldOps v0.5.0 is the current release. The BANKING77 B2 evaluation is published, and the AWS staging validation is complete.
 
-- B1 development and B2 live evaluation are closed. B2 recorded 2,995 valid
-  zero-shot Claude outcomes, zero retries and $4.704080 in estimated API use.
-- Reproduced all 62 frozen classical fits and saved 185,690 predictions
-  privately. All 604 checked deterministic fields matched the original
-  report. The report now retains per-example classical records for future
-  campaigns.
-- Full-training logistic regression met the frozen BETTER rule on BANKING77.
-  See the [benchmark and limitations](docs/BENCHMARKS.md#b2-held-out-intent-evaluation).
-- The publication candidate includes aggregate results and figures.
-  Publication awaits explicit approval. Full-stack AWS deployment remains
-  unverified.
-- Local regression passed 322 tests. Three PostgreSQL tests were skipped
-  because a dedicated test database was unavailable. Ruff, formatting,
-  lockfile, local documentation links and publication checks passed.
+- B2 evaluated 2,995 held-out examples. Full-training logistic regression scored 87.95% accuracy, and zero-shot Claude Haiku 4.5 scored 77.23%. The paired difference was +10.72 percentage points with a 95% interval of +9.18 to +12.22. Offline reproduction covered 62 classical configurations and 185,690 predictions, with agreement across 604 deterministic fields. [Published B2 results and limitations](docs/BENCHMARKS.md#b2-held-out-intent-evaluation)
+- AWS staging verified ECR delivery, a single EC2 host, Session Manager port forwarding, CloudWatch logs, authenticated simulated inference, and telemetry persistence across an operator-run service restart. Automatic cleanup failed. The operator fixed the alarm field lookup and verified manual teardown. The corrected automatic path has not been retested live. [AWS validation report](docs/AWS_STAGING_VALIDATION.md)
+- The AWS test covered one simulated inference request. Load, GPU execution, and rollback remain untested on AWS.
+
+## Possible future work
+
+- Real vLLM telemetry.
+- A controlled NVIDIA GPU benchmark.

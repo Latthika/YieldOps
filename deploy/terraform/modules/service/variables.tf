@@ -9,3 +9,4 @@ variable "vpc_id" { type = string }
 variable "role_arn" { type = string }
 variable "instance_profile_name" { type = string }
 variable "security_group_id" { type = string }
+variable "deployment_id" { type = string }

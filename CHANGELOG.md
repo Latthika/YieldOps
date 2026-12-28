@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## v0.5.0
+
+- Document the completed EC2 staging validation, including ECR delivery, scoped
+  Session Manager access, CloudWatch logging, and telemetry persistence across
+  an operator-run service restart. Record the failed automatic teardown and
+  successful manual cleanup in the [AWS validation report](docs/AWS_STAGING_VALIDATION.md).
+- Make the Terraform staging subnet Availability Zone configurable with
+  `us-east-1d` as the default. Apply the deployment ownership tag to launch
+  volumes. Update the staging instructions and example variables.
+- Align the package, OpenAPI metadata, and dependency lockfile at v0.5.0.
 
 - Reproduce all 62 frozen B2 fits and verify the paired results offline.
   Retain classical predictions in future private B2 reports. Add aggregate

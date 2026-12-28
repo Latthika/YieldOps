@@ -14,6 +14,10 @@ Set `YIELDOPS_METRICS_API_KEY` and `GRAFANA_ADMIN_PASSWORD` securely before runn
 
 The manifests in `deploy/kubernetes` provide a single-replica example. Supply a verified image and the `yieldops-runtime` secret with `api-keys-json` and `postgres-dsn` keys through an approved secret manager. Render with `kubectl kustomize deploy/kubernetes` before any authorized deployment. Cluster deployment and multi-host failover remain unverified.
 
+## AWS staging
+
+The single-host staging deployment passed its acceptance checks. The operator completed teardown manually after an automatic cleanup failure. See the [validation report](AWS_STAGING_VALIDATION.md) and [Terraform staging guide](AWS_STAGING.md).
+
 ## Validation scope
 
 GitHub CI builds the container, runs isolated smoke tests and checks Prometheus rules. Full production identity, cluster admission, failover and operational billing remain outside the verified scope. See the [runbook](RUNBOOK.md) for recovery procedures.

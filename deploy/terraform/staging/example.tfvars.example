@@ -1,5 +1,6 @@
 # Copy to an ignored *.tfvars file. Supply your region's approved AL2023 x86_64 AMI.
 region                = "us-east-1"
+availability_zone     = "us-east-1d" # Check the instance offering in your account.
 name                  = "yieldops"
 ami_id                = "ami-00000000000000000"
 secret_parameter_name = "/yieldops/staging/api-key"
