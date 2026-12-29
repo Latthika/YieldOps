@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YieldOps — Inference engineering by Latthika Selvamurugan</title>
+<meta name="description" content="A research and engineering portfolio on model evaluation, GPU inference, detection, and private AWS staging.">
+<meta property="og:title" content="YieldOps — When is an AI model worth deploying?">
+<meta property="og:description" content="Explore a paired BANKING77 evaluation, measured vLLM performance, and an AWS staging case study.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://latthika.github.io/YieldOps/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BANKING77 held-out accuracy: logistic regression 87.95%, zero-shot Claude Haiku 4.5 77.23%. Training exposure differed.">
+<meta property="og:url" content="https://latthika.github.io/YieldOps/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YieldOps — When is an AI model worth deploying?">
+<meta name="twitter:description" content="Explore a paired BANKING77 evaluation, measured vLLM performance, and an AWS staging case study.">
+<meta name="twitter:image" content="https://latthika.github.io/YieldOps/portfolio/preview.png">
+<meta name="twitter:image:alt" content="BANKING77 held-out accuracy: logistic regression 87.95%, zero-shot Claude Haiku 4.5 77.23%. Training exposure differed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2331665b%27/%3E%3Ctext x=%277%27 y=%2724%27 fill=%27white%27 font-size=%2724%27%3EY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="portfolio/style.css">
+<script src="portfolio/explorers.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to evidence</a>
+<header class="mast wrap">
+  <a class="wordmark" href="#top">YieldOps<span>.</span></a>
+  <nav aria-label="Sections"><a href="#system">System</a><a href="#models">Model quality</a><a href="#gpu">GPU</a><a href="#detection">Detection</a><a href="#aws">AWS</a><a href="#skills">Skills</a></nav>
+  <a class="external" href="https://github.com/Latthika/YieldOps">GitHub ↗</a>
+</header>
+<main id="main">
+<section id="top" class="hero wrap">
+  <div>
+  <h1>When is an AI model worth deploying?</h1>
+  <p class="intro">YieldOps measures model quality, inference speed and operational reliability so a deployment decision can be traced back to evidence.</p>
+  <p class="byline"><strong>Latthika Selvamurugan</strong><br>M.S. in Electrical and Computer Engineering, Rice University</p>
+  <div class="actions"><a class="button" href="#models">Explore the evidence</a><a href="https://github.com/Latthika/YieldOps/releases/tag/v0.6.0">Published v0.6.0 ↗</a></div></div>
+  <figure class="hero-figure">
+    <figcaption><span class="chart-label">BANKING77 held-out accuracy</span><strong>+10.72 <small>percentage points</small></strong></figcaption>
+    <div class="hero-bar"><span>Logistic regression</span><b>87.95%</b><i style="--size:87.95%"></i></div>
+    <div class="hero-bar comparison"><span>Claude Haiku 4.5 · zero-shot</span><b>77.23%</b><i style="--size:77.23%"></i></div>
+    <div class="axis"><span>0%</span><span>100%</span></div>
+    <p>Same 2,995 test examples. Training exposure differed.</p>
+  </figure>
+</section>
+<div class="proof wrap" aria-label="Verified results">
+  <a href="#models"><strong>3,061 labeled examples</strong><span>Smallest tested training size that beat zero-shot Claude Haiku 4.5 on both metrics across every seed.</span></a>
+  <a href="#gpu"><strong>13.1× aggregate throughput</strong><span>16 simultaneous requests versus 1, with short prompts on the default scheduler. Median latency rose 22%.</span></a>
+  <a href="#detection"><strong>10/10 load changes caught</strong><span>The rolling alert caught 0 of 5 server stops and flagged 6 of 15 normal runs.</span></a>
+  <a href="#aws"><strong>Secure AWS staging deployment</strong><span>Stored data survived a service restart.</span></a>
+</div>
+<section id="ownership" class="wrap section brief">
+  <div class="section-title"><h2>What I did</h2><p>I planned the experiments and investigated deployment and GPU startup failures.</p></div>
+  <p class="muted">I designed the overall system architecture, defined the technical roadmap, carried out AWS staging and GPU benchmark sessions, reviewed the code, and manually verified experimental results. OpenAI Codex generated the initial implementation, which I subsequently reviewed, validated, refined, and improved through my own technical analysis and iterative development.</p>
+</section>
+<section id="system" class="wrap section">
+  <div class="section-title"><h2>From request to review</h2><p>YieldOps records how each request performed and brings the evidence to a human reviewer.</p></div>
+  <div class="architecture">
+    <div class="flow" aria-label="System diagram">
+
+      <div class="lane"><p>Request path</p><div class="nodes"><a href="#node-api">API</a><span aria-hidden="true">→</span><a href="#node-provider">Provider adapter</a><span aria-hidden="true">→</span><a href="#node-telemetry">Telemetry</a></div></div>
+
+      <div class="lane"><p>Evidence and review</p><div class="nodes"><a href="#node-eval">Offline evaluation</a><span aria-hidden="true">→</span><a href="#node-review">Human approval</a></div></div>
+      <p class="muted">Telemetry also feeds review. Approval records intent for future action.</p>
+    </div>
+    <div class="component-list" aria-label="Component details">
+      <details id="node-api"><summary>API · FastAPI and Pydantic</summary><p>Typed requests and configurable bearer authentication and rate limits. AWS acceptance covered auth, health, and simulated inference.</p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/api/main.py">API source ↗</a></details>
+      <details id="node-provider"><summary>Provider adapter · Python and HTTPX</summary><p>Simulation, Anthropic and OpenAI-compatible backends share an inference boundary. Live Anthropic smoke tests exercised streaming and nonstreaming requests.</p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/inference/backend.py">Backend contract ↗</a></details>
+      <details id="node-telemetry"><summary>Telemetry · SQLite, PostgreSQL, Prometheus</summary><p>Stores timing, token and error metadata. Prompt and completion text are outside the telemetry records. A local GPU smoke checked the native vLLM gauge mapper.</p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/telemetry/vllm.py">Native metric parser ↗</a></details>
+      <details id="node-eval"><summary>Offline evaluation · scikit-learn and Python</summary><p>Classical and LLM predictions are compared over matched IDs with frozen scoring and explicit failure accounting. BANKING77 is the published evidence.</p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/evaluation/b2_statistics.py">Paired statistics ↗</a></details>
+      <details id="node-review"><summary>Human approval · LangGraph</summary><p>Deterministic tools check evidence and can withhold a recommendation. The workflow pauses for review and records approval or rejection. The implementation has no change execution tool.</p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/agents/workflow.py">Review workflow ↗</a></details>
+    </div>
+  </div>
+  <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/ARCHITECTURE.md">Full architecture ↗</a>
+</section>
+<section id="models" class="band"><div class="wrap section">
+  <div class="section-title"><h2>How much labeled data did the task need?</h2><p>With enough labeled examples, a simple classifier beat zero-shot Claude on the same banking questions.</p></div>
+  <div class="explorer">
+    <figure class="plot"><figcaption>Held-out accuracy by training size <small>Training sizes spaced by log scale</small></figcaption>
+    <svg viewBox="0 0 552 280" role="img" aria-labeledby="curve-title" class="curve"><title id="curve-title">Logistic regression held-out accuracy rose with training size. Claude zero-shot accuracy was 77.23%. The table gives exact values.</title>
+<path class="grid" d="M62 240H516"/><text x="54" y="245" text-anchor="end">0%</text>
+<path class="grid" d="M62 187.5H516"/><text x="54" y="192.5" text-anchor="end">25%</text>
+<path class="grid" d="M62 135.0H516"/><text x="54" y="140.0" text-anchor="end">50%</text>
+<path class="grid" d="M62 82.5H516"/><text x="54" y="87.5" text-anchor="end">75%</text>
+<path class="grid" d="M62 30H516"/><text x="54" y="35" text-anchor="end">100%</text>
+<polygon class="range" points="62.00,202.63 219.23,131.53 286.95,103.55 354.67,80.62 421.78,67.51 474.71,59.66 516.00,55.31 516.00,55.31 474.71,58.33 421.78,63.66 354.67,76.84 286.95,99.63 219.23,123.89 62.00,197.51"/>
+<path class="baseline" d="M62 77.82H516"/>
+<polyline class="series" points="62.00,200.79 219.23,128.84 286.95,101.07 354.67,79.11 421.78,65.58 474.71,59.04 516.00,55.31"/>
+<circle data-size="77" cx="62.00" cy="200.79" r="5"/>
+<circle data-size="385" cx="219.23" cy="128.84" r="5"/>
+<circle data-size="770" cx="286.95" cy="101.07" r="5"/>
+<circle data-size="1540" cx="354.67" cy="79.11" r="5"/>
+<circle data-size="3061" cx="421.78" cy="65.58" r="5"/>
+<circle data-size="5262" cx="474.71" cy="59.04" r="5"/>
+<circle data-size="8030" cx="516.00" cy="55.31" r="5" class="selected"/>
+<text x="62.00" y="266" text-anchor="middle">77</text>
+<text x="286.95" y="266" text-anchor="middle">770</text>
+<text x="421.78" y="266" text-anchor="middle">3,061</text>
+<text x="516.00" y="266" text-anchor="middle">8,030</text>
+</svg>
+    <div class="key"><span><i></i> Logistic regression</span><span><i class="secondary"></i> Claude baseline</span></div></figure>
+    <div class="readout"><div data-controls hidden><label for="training">Training examples</label><select id="training"><option value="77">77</option><option value="385">385</option><option value="770">770</option><option value="1540">1,540</option><option value="3061">3,061</option><option value="5262">5,262</option><option value="8030" selected>8,030</option></select></div><div id="model-readout" aria-live="polite">
+      <dl><dt>Logistic regression accuracy</dt><dd>87.95%</dd><dt>Claude zero-shot accuracy</dt><dd>77.23%</dd><dt>Accuracy difference</dt><dd>+10.72 pp</dd></dl>
+    </div><details class="table-detail"><summary>Selected score details</summary><div id="model-details" aria-live="polite"><dl><dt>Macro-F1 · LR / Claude</dt><dd>0.8799 / 0.7627</dd><dt>Paired 95% accuracy interval</dt><dd>+9.18 to +12.22 pp</dd></dl></div></details></div>
+  </div>
+  <details class="table-detail"><summary>Study design and where the models disagreed</summary><p>Both models answered the same 2,995 held-out examples across 77 intents. At 3,061 training examples, every seed in this configuration met both Claude scores. Lexical similarity remains possible. The full classifier used 8,030 labeled training examples. Claude answered zero-shot. Accuracy is the share of correct predictions. Macro-F1 weights each intent equally. The full-model accuracy lead was +10.72 percentage points, with a paired 95% interval of +9.18 to +12.22 points. Reduced datasets use five fixed seeds. Their ranges describe seed variation.</p><div class="paired" aria-label="Paired correctness counts"><div><strong>2,136</strong>Both correct</div><div><strong>498</strong>Logistic only</div><div><strong>177</strong>Claude only</div><div><strong>184</strong>Neither</div></div></details>
+  <details class="table-detail"><summary>All training sizes and seed ranges</summary><div class="table-wrap" role="region" aria-label="BANKING77 learning curve · default classical configuration" tabindex="0">
+<table id="model-table" class="responsive" role="table"><caption>BANKING77 learning curve · default classical configuration</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Training examples</th><th scope="col" role="columnheader">Logistic accuracy</th><th scope="col" role="columnheader">Claude accuracy</th><th scope="col" role="columnheader">Accuracy difference</th><th scope="col" role="columnheader">Macro-F1 LR / Claude</th><th scope="col" role="columnheader">Logistic seed accuracy range</th><th scope="col" role="columnheader">Paired 95% accuracy interval</th></tr></thead><tbody role="rowgroup">
+<tr role="row" data-size="77"><th scope="row" role="rowheader">77</th><td role="cell" data-label="Logistic accuracy">18.67%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">-58.56 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.1825 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">17.80%–20.23%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="385"><th scope="row" role="rowheader">385</th><td role="cell" data-label="Logistic accuracy">52.93%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">-24.29 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.5262 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">51.65%–55.29%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="770"><th scope="row" role="rowheader">770</th><td role="cell" data-label="Logistic accuracy">66.16%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">-11.07 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.6585 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">64.97%–66.84%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="1540"><th scope="row" role="rowheader">1,540</th><td role="cell" data-label="Logistic accuracy">76.61%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">-0.61 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.7655 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">75.89%–77.70%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="3061"><th scope="row" role="rowheader">3,061</th><td role="cell" data-label="Logistic accuracy">83.06%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">+5.83 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.8307 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">82.14%–83.97%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="5262"><th scope="row" role="rowheader">5,262</th><td role="cell" data-label="Logistic accuracy">86.17%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">+8.94 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.8621 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">85.88%–86.51%</td><td role="cell" data-label="Paired 95% accuracy interval">Unavailable for this training size</td></tr>
+<tr role="row" data-size="8030"><th scope="row" role="rowheader">8,030</th><td role="cell" data-label="Logistic accuracy">87.95%</td><td role="cell" data-label="Claude accuracy">77.23%</td><td role="cell" data-label="Accuracy difference">+10.72 pp</td><td role="cell" data-label="Macro-F1 LR / Claude">0.8799 / 0.7627</td><td role="cell" data-label="Logistic seed accuracy range">Full training</td><td role="cell" data-label="Paired 95% accuracy interval">+9.18 to +12.22 pp</td></tr>
+</tbody></table></div></details>
+  <p class="muted">One banking task, unequal training exposure, and no held-out few-shot test.</p>
+  <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/BENCHMARKS.md#b2-held-out-intent-evaluation">Published benchmark report ↗</a> · <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/b2-aggregates.json">Aggregate data ↗</a>
+</div></section>
+<section id="gpu" class="wrap section">
+  <div class="section-title"><h2>GPU inference performance and batching</h2><p>The GPU generated far more text when requests ran together, but long prompts took longer to finish.</p></div>
+  <div class="explorer gpu">
+    <div class="plot"><h3 id="gpu-chart-title">Output tokens per second</h3><div id="gpu-bars" aria-describedby="gpu-caption"><div class="bar"><span>Default · 1</span><b>40.7 tok/s</b><i style="--size:6.785%"></i></div>
+<div class="bar"><span>Default · 4</span><b>152.9 tok/s</b><i style="--size:25.481%"></i></div>
+<div class="bar"><span>Default · 8</span><b>288.9 tok/s</b><i style="--size:48.148%"></i></div>
+<div class="bar"><span>Default · 16</span><b>531.9 tok/s</b><i style="--size:88.652%"></i></div>
+<div class="bar secondary"><span>Cap four · 8</span><b>157.9 tok/s</b><i style="--size:26.311%"></i></div>
+<div class="bar secondary"><span>Cap four · 16</span><b>158.6 tok/s</b><i style="--size:26.430%"></i></div><div class="axis"><span>0</span><span>600 tok/s</span></div></div><p id="gpu-caption" class="muted">Output per second measures the whole server. Latency measures one request.</p></div>
+    <div class="readout"><div data-controls hidden class="selectors">
+      <div><label for="prompt">Prompt</label><select id="prompt"><option value="short">Short</option><option value="long">Long</option></select></div>
+      <div><label for="scheduler">Scheduler</label><select id="scheduler"><option value="default">Default</option><option value="cap4">Cap four</option></select></div>
+      <div><label for="concurrency">Concurrency</label><select id="concurrency"><option>1</option><option>4</option><option>8</option><option selected>16</option></select></div>
+      <div><label for="metric">Chart metric</label><select id="metric"><option value="tokens">Output throughput</option><option value="requests">Requests per second</option><option value="e2e">End-to-end latency</option><optgroup label="Detailed latency metrics"><option value="ttft">Time to first token</option><option value="tpot">Time per output token</option></optgroup></select></div>
+    </div><div id="gpu-readout" aria-live="polite"><h3>Short · Default · 16</h3><p>531.9 output tokens/s and 1.011 s p95 end-to-end latency. This setting met the 5 s benchmark limit.</p></div></div>
+  </div>
+  <p class="takeaway"><strong>No clear winner for long prompts at 16 requests.</strong> Both settings missed the five-second limit for slower requests.</p>
+  <details class="table-detail"><summary>All 12 benchmark conditions</summary><div class="table-wrap" role="region" aria-label="Native vLLM benchmark · latency cells show p50 / p95" tabindex="0">
+<table id="gpu-table" class="responsive" role="table"><caption>Native vLLM benchmark · latency cells show p50 / p95</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Condition</th><th scope="col" role="columnheader">Valid responses</th><th scope="col" role="columnheader">Requests/s</th><th scope="col" role="columnheader">Output tokens/s</th><th scope="col" role="columnheader">TTFT (s)</th><th scope="col" role="columnheader">TPOT (s)</th><th scope="col" role="columnheader">E2E (s)</th></tr></thead><tbody role="rowgroup">
+<tr role="row" data-prompt="short" data-scheduler="default" data-concurrency="1" data-tokens="40.71111111111111" data-requests="1.2722222222222221" data-ttft="0.031362930000341294" data-tpot="0.024757035419351005" data-e2e="0.7990584200001649"><th scope="row" role="rowheader">Short · Default · 1</th><td role="cell" data-label="Valid responses">232</td><td role="cell" data-label="Requests/s">1.27</td><td role="cell" data-label="Output tokens/s">40.7</td><td role="cell" data-label="TTFT (s)">0.030 / 0.031</td><td role="cell" data-label="TPOT (s)">0.024 / 0.025</td><td role="cell" data-label="E2E (s)">0.782 / 0.799</td></tr>
+<tr role="row" data-prompt="short" data-scheduler="default" data-concurrency="4" data-tokens="152.88888888888889" data-requests="4.777777777777778" data-ttft="0.06299988700038739" data-tpot="0.025679773483877778" data-e2e="0.8566807619999963"><th scope="row" role="rowheader">Short · Default · 4</th><td role="cell" data-label="Valid responses">872</td><td role="cell" data-label="Requests/s">4.78</td><td role="cell" data-label="Output tokens/s">152.9</td><td role="cell" data-label="TTFT (s)">0.060 / 0.063</td><td role="cell" data-label="TPOT (s)">0.025 / 0.026</td><td role="cell" data-label="E2E (s)">0.829 / 0.857</td></tr>
+<tr role="row" data-prompt="short" data-scheduler="default" data-concurrency="8" data-tokens="288.8888888888889" data-requests="9.027777777777779" data-ttft="0.09352216199977192" data-tpot="0.026800521870970238" data-e2e="0.9069793120002032"><th scope="row" role="rowheader">Short · Default · 8</th><td role="cell" data-label="Valid responses">1,649</td><td role="cell" data-label="Requests/s">9.03</td><td role="cell" data-label="Output tokens/s">288.9</td><td role="cell" data-label="TTFT (s)">0.086 / 0.094</td><td role="cell" data-label="TPOT (s)">0.026 / 0.027</td><td role="cell" data-label="E2E (s)">0.877 / 0.907</td></tr>
+<tr role="row" data-prompt="short" data-scheduler="default" data-concurrency="16" data-tokens="531.9111111111112" data-requests="16.622222222222224" data-ttft="0.17404273000011017" data-tpot="0.029318281806442224" data-e2e="1.0113630350001586"><th scope="row" role="rowheader">Short · Default · 16</th><td role="cell" data-label="Valid responses">3,040</td><td role="cell" data-label="Requests/s">16.62</td><td role="cell" data-label="Output tokens/s">531.9</td><td role="cell" data-label="TTFT (s)">0.099 / 0.174</td><td role="cell" data-label="TPOT (s)">0.027 / 0.029</td><td role="cell" data-label="E2E (s)">0.954 / 1.011</td></tr>
+<tr role="row" data-prompt="short" data-scheduler="cap4" data-concurrency="8" data-tokens="157.86666666666667" data-requests="4.933333333333334" data-ttft="0.8630551760002163" data-tpot="0.02565483387096749" data-e2e="1.6639469740002824"><th scope="row" role="rowheader">Short · Cap four · 8</th><td role="cell" data-label="Valid responses">912</td><td role="cell" data-label="Requests/s">4.93</td><td role="cell" data-label="Output tokens/s">157.9</td><td role="cell" data-label="TTFT (s)">0.833 / 0.863</td><td role="cell" data-label="TPOT (s)">0.025 / 0.026</td><td role="cell" data-label="E2E (s)">1.602 / 1.664</td></tr>
+<tr role="row" data-prompt="short" data-scheduler="cap4" data-concurrency="16" data-tokens="158.57777777777778" data-requests="4.955555555555556" data-ttft="2.4738434299997607" data-tpot="0.025354561096770752" data-e2e="3.248516073000019"><th scope="row" role="rowheader">Short · Cap four · 16</th><td role="cell" data-label="Valid responses">940</td><td role="cell" data-label="Requests/s">4.96</td><td role="cell" data-label="Output tokens/s">158.6</td><td role="cell" data-label="TTFT (s)">2.433 / 2.474</td><td role="cell" data-label="TPOT (s)">0.025 / 0.025</td><td role="cell" data-label="E2E (s)">3.202 / 3.249</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="default" data-concurrency="1" data-tokens="30.044444444444444" data-requests="0.9388888888888889" data-ttft="0.3008716540000478" data-tpot="0.02510997309676925" data-e2e="1.0749532179997914"><th scope="row" role="rowheader">Long · Default · 1</th><td role="cell" data-label="Valid responses">172</td><td role="cell" data-label="Requests/s">0.94</td><td role="cell" data-label="Output tokens/s">30.0</td><td role="cell" data-label="TTFT (s)">0.296 / 0.301</td><td role="cell" data-label="TPOT (s)">0.024 / 0.025</td><td role="cell" data-label="E2E (s)">1.053 / 1.075</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="default" data-concurrency="4" data-tokens="66.13333333333334" data-requests="2.066666666666667" data-ttft="0.5924585369998567" data-tpot="0.0509616523225803" data-e2e="1.916291438999906"><th scope="row" role="rowheader">Long · Default · 4</th><td role="cell" data-label="Valid responses">384</td><td role="cell" data-label="Requests/s">2.07</td><td role="cell" data-label="Output tokens/s">66.1</td><td role="cell" data-label="TTFT (s)">0.583 / 0.592</td><td role="cell" data-label="TPOT (s)">0.042 / 0.051</td><td role="cell" data-label="E2E (s)">1.888 / 1.916</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="default" data-concurrency="8" data-tokens="82.13333333333334" data-requests="2.566666666666667" data-ttft="1.4227723279996098" data-tpot="0.08613566158064422" data-e2e="3.309127930999921"><th scope="row" role="rowheader">Long · Default · 8</th><td role="cell" data-label="Valid responses">486</td><td role="cell" data-label="Requests/s">2.57</td><td role="cell" data-label="Output tokens/s">82.1</td><td role="cell" data-label="TTFT (s)">0.586 / 1.423</td><td role="cell" data-label="TPOT (s)">0.077 / 0.086</td><td role="cell" data-label="E2E (s)">2.985 / 3.309</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="default" data-concurrency="16" data-tokens="88.53333333333333" data-requests="2.7666666666666666" data-ttft="2.5971378999997796" data-tpot="0.1609652208709679" data-e2e="6.5464323749997675"><th scope="row" role="rowheader">Long · Default · 16</th><td role="cell" data-label="Valid responses">546</td><td role="cell" data-label="Requests/s">2.77</td><td role="cell" data-label="Output tokens/s">88.5</td><td role="cell" data-label="TTFT (s)">1.127 / 2.597</td><td role="cell" data-label="TPOT (s)">0.136 / 0.161</td><td role="cell" data-label="E2E (s)">5.337 / 6.546</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="cap4" data-concurrency="8" data-tokens="66.84444444444445" data-requests="2.088888888888889" data-ttft="2.203035425000053" data-tpot="0.05155167554838983" data-e2e="3.7997979570000098"><th scope="row" role="rowheader">Long · Cap four · 8</th><td role="cell" data-label="Valid responses">400</td><td role="cell" data-label="Requests/s">2.09</td><td role="cell" data-label="Output tokens/s">66.8</td><td role="cell" data-label="TTFT (s)">2.153 / 2.203</td><td role="cell" data-label="TPOT (s)">0.051 / 0.052</td><td role="cell" data-label="E2E (s)">3.726 / 3.800</td></tr>
+<tr role="row" data-prompt="long" data-scheduler="cap4" data-concurrency="16" data-tokens="67.2" data-requests="2.1" data-ttft="6.066932917000031" data-tpot="0.0512639789354844" data-e2e="7.649122102000092"><th scope="row" role="rowheader">Long · Cap four · 16</th><td role="cell" data-label="Valid responses">426</td><td role="cell" data-label="Requests/s">2.10</td><td role="cell" data-label="Output tokens/s">67.2</td><td role="cell" data-label="TTFT (s)">5.872 / 6.067</td><td role="cell" data-label="TPOT (s)">0.051 / 0.051</td><td role="cell" data-label="E2E (s)">7.439 / 7.649</td></tr>
+</tbody></table></div></details>
+  <details class="table-detail"><summary>GPU setup, timing definitions and measurement checks</summary>
+    <p>One NVIDIA Tesla T4 ran Qwen2.5-1.5B-Instruct on vLLM 0.11.2 with Triton attention. Twelve conditions ran in three 60-second windows each. All 36 windows completed with 10,059 successful requests. Throughput counts the 9,741 completions within those windows. Client and server shared the VM. The synthetic prompts produced fixed 32-token outputs.</p>
+    <p>Five scored requests yielded 160 output tokens on both sides. The differences between client and server means were 5.531 ms TTFT, 0.011 ms TPOT and 6.319 ms E2E, all within tolerance. TTFT measures time to first delivered text, TPOT measures time per output token, and E2E covers the full stream. Prometheus and Grafana were outside the live test.</p>
+    <p>Setup used the hash-checked pip lock and switched from FlashInfer to Triton after startup failed without the CUDA compiler. Both changes preceded measurements. For long prompts at 16 requests, default p95 was 6.546 s and cap four was 7.649 s. Default won the other three matched comparisons.</p>
+  </details>
+  <p class="muted">One GPU, one model, synthetic prompts, fixed-length outputs. The client ran on the same machine.</p>
+  <p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/VLLM_T4_RESULTS.md">Published results report ↗</a> · <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/experiments/vllm_t4/aggregates.json">Aggregate data ↗</a></p>
+</section>
+<section id="detection" class="band"><div class="wrap section">
+  <div class="section-title"><h2>Two alerts caught different problems</h2><p>The rolling alert caught changes in load, and the fixed alert caught every server stop.</p></div>
+  <div class="detection-explorer"><div class="plot"><div data-controls hidden><label for="scenario">Scenario</label><select id="scenario"><option value="spike">Traffic spike</option><option value="long">Longer prompts</option><option value="stop">Server stop</option><option value="normal">Normal traffic</option></select></div><div id="detection-bars"><div class="bar"><span>Rolling alert</span><b>5/5</b><i style="--size:100%"></i></div><div class="bar secondary"><span>Fixed rule</span><b>0/5</b><i style="--size:0%"></i></div><div class="axis"><span>0%</span><span>100% of runs</span></div></div>
+  <div id="detection-readout" class="muted" aria-live="polite"><p>Missed trials: rolling alert 0 of 5, fixed alert 5 of 5.</p></div></div></div>
+  <details class="table-detail"><summary>Alert rules, counts and confidence intervals</summary><p>The rolling median absolute deviation (MAD) rule scored successful responses. The fixed rule alerted on a request error or an end-to-end time of at least 1,563.838 ms, frozen before detection. Intervals are 95% Wilson intervals. The study ran 30 trials. The spike and longer prompts raised median latency by 23.7% and 34.0%. The idea of combining the alerts came after the tests.</p><div class="table-wrap" role="region" aria-label="Recorded alerts and conditional median delay" tabindex="0">
+<table id="detection-table" class="responsive" role="table"><caption>Recorded alerts and conditional median delay</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Scenario</th><th scope="col" role="columnheader">MAD alarms (95% CI)</th><th scope="col" role="columnheader">MAD median delay</th><th scope="col" role="columnheader">Fixed alarms (95% CI)</th><th scope="col" role="columnheader">Fixed median delay</th></tr></thead><tbody role="rowgroup">
+<tr role="row" data-case="spike" data-mad="5" data-mad-delay="0.971 s" data-fixed="0" data-fixed-delay="No alarm" data-runs="5"><th scope="row" role="rowheader">Traffic spike</th><td role="cell" data-label="MAD alarms (95% CI)">5/5 (56.6–100.0%)</td><td role="cell" data-label="MAD median delay">0.971 s</td><td role="cell" data-label="Fixed alarms (95% CI)">0/5 (0.0–43.4%)</td><td role="cell" data-label="Fixed median delay">No alarm</td></tr>
+<tr role="row" data-case="long" data-mad="5" data-mad-delay="1.042 s" data-fixed="0" data-fixed-delay="No alarm" data-runs="5"><th scope="row" role="rowheader">Longer prompts</th><td role="cell" data-label="MAD alarms (95% CI)">5/5 (56.6–100.0%)</td><td role="cell" data-label="MAD median delay">1.042 s</td><td role="cell" data-label="Fixed alarms (95% CI)">0/5 (0.0–43.4%)</td><td role="cell" data-label="Fixed median delay">No alarm</td></tr>
+<tr role="row" data-case="stop" data-mad="0" data-mad-delay="No alarm" data-fixed="5" data-fixed-delay="0.868 s" data-runs="5"><th scope="row" role="rowheader">Server stop</th><td role="cell" data-label="MAD alarms (95% CI)">0/5 (0.0–43.4%)</td><td role="cell" data-label="MAD median delay">No alarm</td><td role="cell" data-label="Fixed alarms (95% CI)">5/5 (56.6–100.0%)</td><td role="cell" data-label="Fixed median delay">0.868 s</td></tr>
+<tr role="row" data-case="normal" data-mad="6" data-mad-delay="8.686 s" data-fixed="0" data-fixed-delay="No alarm" data-runs="15"><th scope="row" role="rowheader">Normal traffic</th><td role="cell" data-label="MAD alarms (95% CI)">6/15 (19.8–64.3%)</td><td role="cell" data-label="MAD median delay">8.686 s</td><td role="cell" data-label="Fixed alarms (95% CI)">0/15 (0.0–20.4%)</td><td role="cell" data-label="Fixed median delay">No alarm</td></tr>
+</tbody></table></div></details>
+  <p class="takeaway">The rolling alert flagged <strong>10 of 390 normal requests</strong> and 6 of 15 normal runs. The fixed alert flagged none. The faults were injected. User harm and real-incident performance remain unverified. Combining the alerts remains untested.</p>
+  <p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/VLLM_T4_RESULTS.md">Published results report ↗</a> · <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/experiments/vllm_t4/aggregates.json">Aggregate data ↗</a></p>
+</div></section>
+<section id="aws" class="wrap section">
+  <div class="section-title"><h2>Secure AWS staging deployment</h2><p>YieldOps kept its saved data after a service restart on AWS.</p></div>
+  <ol class="stages">
+    <li><h3>Build and deliver</h3><p>ECR held the approved Docker image, and Terraform provisioned the EC2 host, network and encrypted storage.</p></li>
+    <li><h3>Verify secure access</h3><p>Scoped AWS Systems Manager port forwarding reached the host with zero inbound security-group rules.</p></li>
+    <li><h3>Verify the application</h3><p>The acceptance checks passed, telemetry was saved, and the record survived an owner-operated service restart.</p></li>
+    <li><h3>Verify resource absence</h3><p>After automatic cleanup failed, I tore down the stack manually and verified resource absence using native AWS checks.</p></li>
+  </ol>
+  <p class="muted">One short-lived server and one simulated inference request. AWS load and rollback remain untested, as does the corrected automatic cleanup path.</p>
+  <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/AWS_STAGING_VALIDATION.md">Staging validation report ↗</a>
+</section>
+<section id="recovery" class="band"><div class="wrap section">
+  <div class="section-title"><h2>What broke and how I fixed it</h2><p>Three failures tested the deployment and benchmark setup before the work could finish.</p></div>
+  <ul class="recovery">
+    <li><h3>vLLM startup</h3><p>FlashInfer tried to compile without the required CUDA compiler. I switched to Triton attention before collecting measurements, and the campaign ran successfully.</p></li>
+    <li><h3>AWS cleanup</h3><p>The automatic cleanup helper read the wrong Terraform field for the CloudWatch alarm name. I corrected the lookup, tore down the stack manually, and verified resource absence.</p></li>
+    <li><h3>Container image uploads</h3><p>Image uploads failed on the home connection and succeeded after I switched to a mobile hotspot. The underlying network failure remains unconfirmed.</p></li>
+  </ul>
+</div></section>
+<section id="skills" class="band"><div class="wrap section">
+  <div class="section-title"><h2>Skills in practice</h2><p>Each skill links to the work that shows it.</p></div>
+  <ul class="skills">
+    <li><a href="#system">Python and FastAPI for request handling</a></li>
+    <li><a href="#models">scikit-learn for paired model evaluation</a></li>
+    <li><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/telemetry/postgres.py">PostgreSQL for shared telemetry storage</a></li>
+    <li><a href="#aws">Docker, Terraform and AWS staging</a> · EC2, ECR, IAM, Systems Manager, CloudWatch</li>
+    <li><a href="#gpu">vLLM for GPU inference</a> · <a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/telemetry/prometheus.py">Prometheus metrics export</a></li>
+    <li><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/src/yieldops/agents/workflow.py">LangGraph for human approval</a></li>
+    <li><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/.github/workflows/ci.yml">GitHub Actions for release checks</a></li>
+  </ul>
+</div></section>
+<section class="wrap section end" id="reproduce">
+  <div><h2>Try YieldOps locally</h2><p>The simulated demo shows how YieldOps records a request and checks a recommendation.</p><p class="muted"><a href="https://github.com/Latthika/YieldOps/actions/runs/52621110256">Release CI</a> passed 338 Python tests.</p><details class="table-detail"><summary>Local demo commands</summary><p>Use Python 3.12 and uv from the root of the v0.6.0 checkout.</p><pre><code id="commands">uv sync --locked --extra agents --extra tracing --extra postgres --extra shared-agents --extra research
+uv run --locked --no-sync python -m scripts.run_release_demo</code></pre><button type="button" id="copy" data-controls hidden>Copy commands</button><span id="copy-status" role="status"></span></details><p><a href="https://github.com/Latthika/YieldOps/blob/v0.6.0/docs/B2_REPRODUCIBILITY.md">B2 reproduction guide ↗</a></p></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><strong>Latthika Selvamurugan</strong><p>BANKING77 by PolyAI and Casanueva et al. · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/Latthika/YieldOps">Source repository</a></p></div></footer>
+</body>
+</html>
