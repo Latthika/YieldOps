@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Prepare the single-T4 vLLM smoke, fixed-window benchmark and detection protocol in
+  `scripts/vllm_campaign/`, with offline rehearsal tests and a separate-disk setup guard.
+  Pin the dated Linux runtime, checkpoint setup, retain server-start failures, and freeze
+  the detection threshold from the completed benchmark. No live GPU measurements are recorded.
+
 ## v0.5.0
 
 - Document the completed EC2 staging validation, including ECR delivery, scoped

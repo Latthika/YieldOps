@@ -10,3 +10,7 @@ YieldOps v0.5.0 is the current release. The BANKING77 B2 evaluation is published
 
 - Real vLLM telemetry.
 - A controlled NVIDIA GPU benchmark.
+
+## vLLM campaign preparation
+
+The single-T4 campaign has a dated Linux dependency lock and mock coverage for resumable setup, startup retry, telemetry settling, and detection threshold freezing. GPU compatibility, real metric agreement, and all benchmark and detection outcomes await an approved live smoke test. See the [campaign protocol](docs/VLLM_T4_CAMPAIGN.md).

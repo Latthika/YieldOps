@@ -1,0 +1,5 @@
+vllm==0.11.2
+torch @ https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=e97c264478c9fc48f91832749d960f1e349aeb214224ebe65fb09435dd64c59a
+torchvision @ https://download.pytorch.org/whl/cu128/torchvision-0.24.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=8af994ac56868f939fb1314eb99f5282951c9a12aae34b9dde00a78e42e59d21
+torchaudio @ https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=b0f04dec9117779a6377c5501c86fc069a427af002c85f0846943d684bba2f23
+httpx==0.28.1
