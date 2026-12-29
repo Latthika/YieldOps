@@ -24,6 +24,13 @@ for this task. The test compared a classifier fitted on 8,030 labeled
 examples with a zero-shot prompt. It included no held-out few-shot condition.
 [Published B2 results, methods and learning curves](docs/BENCHMARKS.md#b2-held-out-intent-evaluation)
 
+**Single-T4 vLLM campaign.** YieldOps checked native telemetry against a real
+vLLM 0.11.2 server and measured 36 load windows across 12 conditions. The default
+scheduler won three of four matched comparisons. Neither setting met the
+five-second p95 limit for long prompts at concurrency 16. Controlled detection
+trials used injected faults and synthetic prompts.
+[GPU and detection results](docs/VLLM_T4_RESULTS.md)
+
 ### Earlier 77-example study
 
 **Development data.** Logistic regression correctly classified **1,735 of 1,969 examples (88.1%)** on the full development partition. The held-out comparison below uses a separate 77-example sample. [Saved development result](experiments/quality_v03/results/dev_classical.json)
@@ -65,7 +72,7 @@ uv run --locked --no-sync pytest -q
 
 ## Attribution
 
-I designed the overall system architecture, defined the technical roadmap, carried out AWS staging operations, reviewed the code, and manually verified experimental results. OpenAI Codex generated the initial implementation, which I subsequently reviewed, validated, refined, and improved through my own technical analysis and iterative development.
+I designed the overall system architecture, defined the technical roadmap, carried out AWS staging and GPU benchmark sessions, reviewed the code, and manually verified experimental results. OpenAI Codex generated the initial implementation, which I subsequently reviewed, validated, refined, and improved through my own technical analysis and iterative development.
 
 BANKING77 is credited to PolyAI and Casanueva et al. under CC BY 4.0. The benchmark notes describe how the data was transformed and evaluated. [Dataset attribution](docs/BENCHMARKS.md#banking77-intent-study)
 

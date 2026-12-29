@@ -1,0 +1,10 @@
+vllm:num_requests_running{engine="0",model_name="qwen-staging"} 0.0
+vllm:num_requests_waiting{engine="0",model_name="qwen-staging"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen-staging"} 0.0
+vllm:generation_tokens_total{engine="0",model_name="qwen-staging"} 192.0
+vllm:time_to_first_token_seconds_count{engine="0",model_name="qwen-staging"} 6.0
+vllm:time_to_first_token_seconds_sum{engine="0",model_name="qwen-staging"} 2.914890766143799
+vllm:request_time_per_output_token_seconds_count{engine="0",model_name="qwen-staging"} 6.0
+vllm:request_time_per_output_token_seconds_sum{engine="0",model_name="qwen-staging"} 0.19753790712903657
+vllm:e2e_request_latency_seconds_count{engine="0",model_name="qwen-staging"} 6.0
+vllm:e2e_request_latency_seconds_sum{engine="0",model_name="qwen-staging"} 9.037919998168945
