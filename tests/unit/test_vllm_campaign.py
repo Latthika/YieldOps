@@ -245,7 +245,7 @@ def test_setup_rejects_low_space_and_nonseparate_disk(tmp_path):
     mount.mkdir()
     for name, body in {
         "mountpoint": "exit 0",
-        "stat": 'if [[ "$2" == / ]]; then echo 1; else echo "${MOCK_DEVICE}"; fi',
+        "stat": 'if [[ "$3" == / ]]; then echo 1; else echo "${MOCK_DEVICE}"; fi',
         "df": 'printf "available\\n%s\\n" "$MOCK_AVAILABLE"',
         "sudo": 'touch "$SHUTDOWN_MARKER"; exit 1',
     }.items():
@@ -312,7 +312,7 @@ def test_shell_setup_and_cleanup_rehearsal(tmp_path, monkeypatch):
     (source / "requirements-linux-x86_64-py311.txt").write_text("mock pins")
     commands = {
         "mountpoint": "exit 0",
-        "stat": 'if [[ "$2" == / ]]; then echo 1; else echo 2; fi',
+        "stat": 'if [[ "$3" == / ]]; then echo 1; else echo 2; fi',
         "df": "echo 50000000000",
         "uname": "echo x86_64",
         "date": 'echo "${MOCK_NOW:-1800000000}"',
