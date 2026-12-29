@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import pytest
 
+from yieldops.agents.vllm_signals import vllm_infrastructure_signals
 from yieldops.telemetry.vllm import parse_vllm_metrics
 
 
@@ -28,3 +31,30 @@ def test_vllm_duplicate_and_missing_series():
     with pytest.raises(ValueError, match="duplicate"):
         parse_vllm_metrics("vllm:num_requests_running 1\nvllm:num_requests_running 2")
     assert parse_vllm_metrics("unrelated 1")["provenance"] == "unavailable"
+
+
+def test_measured_vllm_0112_capture():
+    capture = (
+        Path(__file__).resolve().parents[1] / "fixtures/vllm/metrics-sanitized.prom"
+    )
+    result = parse_vllm_metrics(capture.read_text())
+    assert result == {
+        "source": "vllm_prometheus",
+        "provenance": "measured",
+        "series": [
+            {
+                "labels": {"engine": "0", "model_name": "qwen-staging"},
+                "gauges": {
+                    "running_requests": 0,
+                    "waiting_requests": 0,
+                    "kv_cache_fraction": 0,
+                },
+            }
+        ],
+        "rejected_samples": 0,
+    }
+    signals = vllm_infrastructure_signals(
+        result, labels=result["series"][0]["labels"], provenance="measured"
+    )
+    assert signals.kv_cache_utilization.value == 0
+    assert signals.kv_cache_utilization.provenance == "measured"

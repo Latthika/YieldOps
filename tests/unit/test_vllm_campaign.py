@@ -387,7 +387,8 @@ def test_shell_setup_and_cleanup_rehearsal(tmp_path, monkeypatch):
 
     commands_run = steps.read_text().splitlines()
     assert sum("venv env" in line for line in commands_run) == 1
-    assert sum("--require-hashes" in line for line in commands_run) == 1
+    assert sum("--no-deps --require-hashes" in line for line in commands_run) == 1
+    assert "VLLM_ATTENTION_BACKEND=TRITON_ATTN" in (root / "environment.sh").read_text()
     assert "90 env/bin/python -I -m pip check" in commands_run
     assert commands_run.count("180 env/bin/python -IB -") == 2
 

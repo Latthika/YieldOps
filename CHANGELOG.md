@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.6.0
 
-- Prepare the single-T4 vLLM smoke, fixed-window benchmark and detection protocol in
-  `scripts/vllm_campaign/`, with offline rehearsal tests and a separate-disk setup guard.
-  Pin the dated Linux runtime, checkpoint setup, retain server-start failures, and freeze
-  the detection threshold from the completed benchmark. No live GPU measurements are recorded.
+- Add measured vLLM 0.11.2 telemetry and a sanitized parser fixture from a single NVIDIA T4.
+- Report 36 benchmark windows across 12 settings and 30 controlled detection trials, with verified aggregates, charts and limitations in [the results report](docs/VLLM_T4_RESULTS.md).
+- Install the pinned Linux dependencies with pip hash verification and dependency resolution disabled. Use Triton attention as in the measured campaign. Preserve both pre-measurement amendments in the protocol.
+- Align package and OpenAPI version metadata and the application lockfile at v0.6.0.
 
 ## v0.5.0
 

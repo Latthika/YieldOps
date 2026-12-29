@@ -82,7 +82,7 @@ step() {
   touch ".$name.done"
 }
 step venv 120 /usr/bin/python3.11 -m venv env
-step packages 900 env/bin/python -I -m pip --isolated install --require-hashes \
+step packages 900 env/bin/python -I -m pip --isolated install --no-deps --require-hashes \
   --only-binary=:all: --disable-pip-version-check --index-url https://pypi.org/simple -r "$lockfile"
 step pip-check 90 env/bin/python -I -m pip check
 if [[ ! -f .environment.done ]]; then
@@ -108,6 +108,7 @@ export TORCH_HOME="$root/cache/torch-home" RAY_TMPDIR="$root/tmp"
 export CUDA_CACHE_PATH="$root/cache/cuda" TRITON_CACHE_DIR="$root/cache/triton"
 export TORCHINDUCTOR_CACHE_DIR="$root/cache/torch" VLLM_CACHE_ROOT="$root/cache/vllm"
 export HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export VLLM_ATTENTION_BACKEND=TRITON_ATTN
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="/mnt/yieldops/source:/mnt/yieldops/source/src"
 ENV
