@@ -1,5 +1,7 @@
 # YieldOps
 
+[Project website](https://latthika.github.io/YieldOps/)
+
 YieldOps is a prototype for deciding whether an inference configuration is worth using. A faster or cheaper model can still miss a task's quality requirements. YieldOps records latency, token use and failures, compares saved outcomes against explicit constraints, and puts recommendations through human review.
 
 ```mermaid
